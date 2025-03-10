@@ -1,0 +1,137 @@
+/* General Styles */
+.activity-dashboard {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding-top: 80px; /* Adjusted to prevent overlap with navbar */
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #007bff;
+  padding: 15px 20px;
+  color: white;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+  font-size: 16px;
+}
+
+/* Navbar Links */
+.nav-links {
+  display: flex;
+  justify-content: space-evenly;
+  flex-grow: 1;
+}
+
+.navbar-logo {
+  font-weight: normal;
+  font-size: 18px;
+  color: white;
+  text-decoration: none;
+  padding: 10px 20px;
+  transition: background 0.2s ease-in-out;
+}
+
+.navbar-logo:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 5px;
+}
+
+.nav-item {
+  color: white;
+  text-decoration: none;
+  padding: 10px 20px;
+  transition: background 0.2s ease-in-out;
+  font-size: 16px;
+  font-weight: normal;
+}
+
+.nav-item:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 5px;
+}
+
+/* Main Content */
+.activity-content {
+  margin-top: 100px; /* Ensures no overlap with navbar */
+  padding: 20px;
+}
+
+/* Profile Section */
+.profile-section {
+  display: flex;
+  align-items: center;
+  position: relative;
+  gap: 8px;
+  cursor: pointer;
+  padding-right: 20px;
+  user-select: none;
+}
+
+.user-icon {
+  font-size: 2rem;
+}
+
+.user-name {
+  font-size: 16px;
+  font-weight: normal;
+  text-decoration: none;
+}
+
+/* Dropdown Menu */
+.dropdown-menu {
+  position: absolute;
+  top: 60px;
+  right: 0;
+  background: #004a99;
+  color: white;
+  width: 180px;
+  border-radius: 5px;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+  display: none;
+  flex-direction: column;
+  padding: 8px 0;
+  overflow: hidden;
+}
+
+.dropdown-menu.active {
+  display: flex;
+}
+
+.dropdown-item {
+  padding: 12px 15px;
+  display: flex;
+  align-items: center;
+  font-size: 16px;
+  text-align: left;
+  cursor: pointer;
+  color: white;
+  border: none;
+  background: none;
+  width: 100%;
+  text-decoration: none;
+}
+
+.dropdown-item svg {
+  margin-right: 8px;
+  font-size: 18px;
+}
+
+.logout-btn {
+  border: none;
+  width: 100%;
+  text-align: left;
+  background: none;
+  padding: 12px 15px;
+  font-size: 16px;
+  cursor: pointer;
+  color: white;
+}
+
+.logout-btn:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
