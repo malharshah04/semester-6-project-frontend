@@ -7,7 +7,7 @@ import './Home.css';
 
 function Home() {
   useEffect(() => {
-    axios.get('http://localhost:5000/')
+    axios.get('https://semester-6-project-backend.onrender.com/')
       .then(response => {
         console.log(response.data);
       })

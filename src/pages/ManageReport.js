@@ -33,7 +33,7 @@ function ManageReports() {
         return;
       }
 
-      const response = await axios.get("http://localhost:5000/api/admin", {
+      const response = await axios.get("https://semester-6-project-backend.onrender.com/api/admin", {
         headers: { Authorization: `Bearer ${token}` },
       });
 
@@ -57,7 +57,7 @@ function ManageReports() {
         return;
       }
 
-      await axios.delete(`http://localhost:5000/api/users/${userToDelete.userId}`, {
+      await axios.delete(`https://semester-6-project-backend.onrender.com/api/users/${userToDelete.userId}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
 
@@ -82,7 +82,7 @@ function ManageReports() {
         return;
       }
 
-      const response = await axios.put(`http://localhost:5000/api/users/${userId}/complete`, {}, {
+      const response = await axios.put(`https://semester-6-project-backend.onrender.com/api/users/${userId}/complete`, {}, {
         headers: { Authorization: `Bearer ${token}` },
       });
 
