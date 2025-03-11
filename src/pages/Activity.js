@@ -85,6 +85,7 @@ function Activity() {
           <Link to="/profile" className="nav-item">Profile</Link>
           <Link to="/chatrooms" className="nav-item">Chatrooms</Link>
           <Link to="/courses" className="nav-item">Courses</Link>
+           <Link to="/matching" className='nav-item'>Matchmaking</Link>
         </div>
 
         {/* User Profile Section */}

@@ -57,13 +57,13 @@ function ManageReports() {
         return;
       }
 
-      await axios.delete(`https://semester-6-project-backend.onrender.com/api/users/${userToDelete.userId}`, {
+      await axios.delete(`https://semester-6-project-backend.onrender.com/api/reports/${userToDelete.userId}`, {  // <-- Fix: Ensure correct API endpoint
         headers: { Authorization: `Bearer ${token}` },
       });
 
-      setUsers(users.filter(user => user.userId !== userToDelete.userId));
+      setUsers(prevUsers => prevUsers.filter(user => user.userId !== userToDelete.userId));
       setShowSuccessPopup(true);
-      setSuccessMessage("❌ Report deleted successfully!");
+      setSuccessMessage("✅ Report deleted successfully!");
 
       setTimeout(() => setShowSuccessPopup(false), 3000);
     } catch (error) {
@@ -82,7 +82,7 @@ function ManageReports() {
         return;
       }
 
-      const response = await axios.put(`https://semester-6-project-backend.onrender.com/api/users/${userId}/complete`, {}, {
+      const response = await axios.put(`https://semester-6-project-backend.onrender.com/api/reports/${userId}/complete`, {}, {
         headers: { Authorization: `Bearer ${token}` },
       });
 
@@ -177,10 +177,12 @@ function ManageReports() {
                   <td>{user.reportByUserId}</td>
                   <td>{user.status}</td>
                   <td>
+                    
                     <button onClick={() => {
                       setUserToDelete(user);
                       setShowConfirmDelete(true);
-                    }} className="delete-button">Delete</button>
+                    }} className="delete-button">🗑 Delete</button>
+                    
                     <button onClick={() => handleMarkCompleted(user.userId)} className="complete-button">Mark as Completed</button>
                   </td>
                 </tr>
@@ -193,6 +195,14 @@ function ManageReports() {
           </tbody>
         </table>
       </div>
+
+      {showConfirmDelete && (
+        <div className="delete-confirm-popup">
+          <p>⚠ Are you sure you want to delete this report?</p>
+          <button onClick={handleDelete} className="confirm-button">Yes</button>
+          <button onClick={() => setShowConfirmDelete(false)} className="cancel-button">No</button>
+        </div>
+      )}
 
       {showSuccessPopup && (
         <div className="success-popup show">

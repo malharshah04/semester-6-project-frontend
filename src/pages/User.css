@@ -3,6 +3,9 @@
   font-family: Arial, sans-serif;
   text-align: center;
   padding-top: 80px; /* Fix for text getting cut off */
+  font-size: 16px; /* Ensures uniform font size */
+  font-weight: normal; /* Matches navbar items */
+  color: white; /* Matches navbar text color */
 }
 
 /* Navbar */
@@ -18,6 +21,7 @@
   top: 0;
   z-index: 1000;
   font-size: 16px; /* Uniform font size */
+  font-family: Arial, sans-serif; /* Ensures consistency */
 }
 
 /* Navbar Links */
@@ -41,8 +45,6 @@
   background-color: rgba(255, 255, 255, 0.2);
   border-radius: 5px;
 }
-
-
 
 .nav-item {
   color: white;
@@ -79,6 +81,7 @@
   font-size: 16px;
   font-weight: normal;
   text-decoration: none;
+  font-family: Arial, sans-serif; /* Matches navbar items */
 }
 
 /* Dropdown Menu */

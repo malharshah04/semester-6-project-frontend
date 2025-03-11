@@ -72,6 +72,7 @@ function Profile() {
           <Link to="/activity" className="nav-item">Activity</Link>
           <Link to="/chatrooms" className="nav-item">Chatrooms</Link>
           <Link to="/courses" className="nav-item">Courses</Link>
+           <Link to="/matching" className='nav-item'>Matchmaking</Link>
         </div>
 
         <div className="profile-section" onClick={() => setDropdownOpen(!dropdownOpen)} ref={dropdownRef}>
