@@ -13,6 +13,7 @@ import Activity from './pages/Activity'; // New Page
 import Chatroom from './pages/Chatrooms'; // New Page
 import Courses from './pages/Courses'; // New Page
 import NotFound from './pages/NotFound'; // Handles invalid routes
+import Matching from './pages/Matching'; // Import Matching Page
 
 // Function to check if user is authenticated (Token-Based Authentication)
 const isAuthenticated = () => {
@@ -110,6 +111,16 @@ function App() {
           </ProtectedRoute>
         }
       />
+
+
+<Route
+  path="/matching"
+  element={
+    <ProtectedRoute requiredRole="user">
+      <Matching />
+    </ProtectedRoute>
+  }
+/>
 
       {/* 🔹 Admin Routes (Requires Login & 'admin' Role) */}
       <Route
