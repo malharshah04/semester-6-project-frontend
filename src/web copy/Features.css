@@ -1,0 +1,84 @@
+/* General Features Styling */
+.features-container {
+  max-width: 1200px;
+  margin: 50px auto;
+  padding: 20px;
+  background: linear-gradient(to right, #f9f9f9, #e0e0e0);
+  border-radius: 12px;
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.features-title {
+  font-size: 3rem;
+  color: #2c3e50;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+/* Feature Section with Box Styling */
+.feature-section {
+  margin-bottom: 40px;
+  width: 80%; /* Adjust width to make it look like standing boxes */
+  background-color: #ffffff;
+  padding: 20px;
+  border-radius: 12px;
+  border: 2px solid #ddd;
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.feature-section h2 {
+  font-size: 2rem;
+  color: #34495e;
+  margin-bottom: 15px;
+}
+
+.feature-section p {
+  font-size: 1.1rem;
+  color: #555;
+  line-height: 1.8;
+}
+
+.feature-section ul {
+  list-style-type: disc;
+  margin-left: 40px;
+  color: #333;
+}
+
+.feature-section ul li {
+  font-size: 1rem;
+  margin-bottom: 10px;
+}
+
+/* Hover Effect for Feature Section Boxes */
+.feature-section:hover {
+  background-color: #2980b9;
+  color: white;
+  transform: scale(1.05); /* Slight zoom effect */
+}
+
+.feature-section:hover h2,
+.feature-section:hover p,
+.feature-section:hover ul li {
+  color: white; /* Change text color to white on hover */
+}
+
+/* Feature Highlight */
+.feature-highlight {
+  background: #ecf0f1;
+  padding: 10px 15px;
+  border-left: 5px solid #2980b9;
+  margin: 15px 0;
+  border-radius: 5px;
+}
+
+/* Footer Message */
+.footer-message {
+  font-size: 1rem;
+  color: #999;
+  text-align: center;
+  margin-top: 30px;
+}

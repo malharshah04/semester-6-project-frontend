@@ -1,0 +1,46 @@
+.mentor-dashboard {
+    font-family: Arial, sans-serif;
+  }
+  
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #007bff;
+    padding: 15px;
+    color: white;
+  }
+  
+  .navbar-items h2 {
+    margin: 0;
+  }
+  
+  .profile-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .profile-icon {
+    font-size: 1.8rem;
+  }
+  
+  .logout-button {
+    background-color: #ff4d4d;
+    border: none;
+    padding: 8px 12px;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 5px;
+  }
+  
+  .logout-button:hover {
+    background-color: #cc0000;
+  }
+  
+  .dashboard-content {
+    text-align: center;
+    margin-top: 50px;
+  }
+  

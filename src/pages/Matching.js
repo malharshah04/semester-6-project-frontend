@@ -1,143 +1,262 @@
 import React, { useEffect, useState, useRef } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import { motion } from "framer-motion";
-import { FaUserCircle } from "react-icons/fa";
 import axios from "axios";
+import { FaUserCircle, FaSearch } from "react-icons/fa";
+import { MapContainer, TileLayer, Marker, Popup, Circle, useMap } from "react-leaflet";
+import L from "leaflet";
+import "leaflet/dist/leaflet.css";
 import "./Matchmaking.css";
 
 const Matchmaking = () => {
-  const navigate = useNavigate();
-  const [userData, setUserData] = useState(null);
-  const [nearbyUsers, setNearbyUsers] = useState([]);
-  const [error, setError] = useState(null);
-  const [dropdownOpen, setDropdownOpen] = useState(false);
-  const dropdownRef = useRef(null);
+    const navigate = useNavigate();
+    const dropdownRef = useRef(null);
+    const [userData, setUserData] = useState(null);
+    const [nearbyUsers, setNearbyUsers] = useState([]);
+    const [searchArea, setSearchArea] = useState("");
+    const [userLocation, setUserLocation] = useState(null);
+    const [dropdownOpen, setDropdownOpen] = useState(false);
+    const [loading, setLoading] = useState(true);
+    const mapRef = useRef(null);
 
-  // ✅ Extract email from localStorage
-  const getEmailFromLocalStorage = () => {
-    try {
-      const storedData = JSON.parse(localStorage.getItem("userData"));
-      return storedData?.email || null;
-    } catch (error) {
-      console.error("❌ Error parsing userData from localStorage:", error);
-      return null;
-    }
-  };
+    useEffect(() => {
+        fetchUserDataAndMatches();
+    }, []);
 
-  // ✅ Fetch user details and nearby users
-  const fetchUserDataAndMatches = async () => {
-    const token = localStorage.getItem("token");
-    const email = getEmailFromLocalStorage();
+    const fetchUserDataAndMatches = async () => {
+        const token = localStorage.getItem("token");
+        const email = JSON.parse(localStorage.getItem("userData"))?.email;
 
-    if (!token || !email) {
-      console.error("❌ No token or email found in localStorage.");
-      setError("Authentication error. Please log in.");
-      navigate("/login");
-      return;
-    }
+        if (!token || !email) {
+            console.error("No token or email found.");
+            navigate("/login");
+            return;
+        }
 
-    try {
-      console.log(`🔄 Fetching user details for: ${email}`);
-      const response = await axios.get(
-        `https://semester-6-project-backend.onrender.com/api/users/matchmaking/${email}`,
-        { headers: { Authorization: `Bearer ${token}` } }
-      );
+        try {
+            const response = await axios.get(
+                `http://localhost:5000/api/users/matchmaking/${email}`,
+                { headers: { Authorization: `Bearer ${token}` } }
+            );
 
-      console.log("✅ User & Nearby Users Data:", response.data);
-      setUserData(response.data.user); // Current user details
-      setNearbyUsers(response.data.nearbyUsers); // Nearby users with distance
-      setError(null);
-    } catch (error) {
-      console.error("❌ Error fetching data:", error);
-      setError("Failed to fetch user and matchmaking data. Please log in again.");
-      if (error.response?.status === 403) {
+            console.log("User Data:", response.data.user); // Debug user data
+            console.log("Nearby Users:", response.data.nearbyUsers); // Debug nearby users
+
+            setUserData(response.data.user);
+            setNearbyUsers(response.data.nearbyUsers);
+
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition((position) => {
+                    const lat = position.coords.latitude;
+                    const lng = position.coords.longitude;
+
+                    setUserLocation([lat, lng]);
+
+                    axios.put(`http://localhost:5000/api/users/email/${email}`, {
+                        location: { lat, lng }
+                    }, {
+                        headers: { Authorization: `Bearer ${token}` }
+                    })
+                        .then((response) => console.log("Location updated:", response.data))
+                        .catch((error) => console.error("Error updating location:", error));
+
+                    if (mapRef.current) {
+                        mapRef.current.flyTo([lat, lng], mapRef.current.getZoom());
+                    }
+                }, (error) => {
+                    console.error("Error fetching location:", error);
+                    setUserLocation([19.076, 72.8777]); // Default to Mumbai
+                });
+            } else {
+                setUserLocation([19.076, 72.8777]); // Default to Mumbai
+            }
+        } catch (error) {
+            console.error("Error fetching data:", error);
+            navigate("/login");
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    const handleSearch = async () => {
+        console.log("Search Area:", searchArea); // Debug search input
+        if (!searchArea.trim()) {
+            fetchUserDataAndMatches(); // Reset to original nearby users if search is empty
+            return;
+        }
+
+        try {
+            const response = await axios.get(
+                `http://localhost:5000/api/users/search-area-api/${searchArea}`
+            );
+            console.log("Search API Response:", response.data); // Debug API response
+
+            if (response.data && response.data.users) {
+                setNearbyUsers(response.data.users);
+            } else {
+                console.warn("No users found or invalid response format.");
+                setNearbyUsers([]);
+            }
+        } catch (error) {
+            console.error("Error fetching users for area:", error);
+        }
+    };
+
+    const handleConnect = async (otherUserId) => {
+        const token = localStorage.getItem("token");
+        const email = JSON.parse(localStorage.getItem("userData"))?.email;
+
+        if (!token || !email) {
+            console.error("No token or email found.");
+            navigate("/login");
+            return;
+        }
+
+        try {
+            // Use the userId from userData
+            const currentUserId = userData.userId;
+
+            if (!currentUserId) {
+                console.error("Logged-in user ID not found in userData.");
+                return;
+            }
+
+            // Send the follow request
+            const response = await axios.post(
+                `http://localhost:5000/api/users/send-follow-request`,
+                {
+                    currentUserId,
+                    otherUserId,
+                },
+                { headers: { Authorization: `Bearer ${token}` } }
+            );
+
+            console.log("Follow request sent:", response.data);
+
+            // Update the nearbyUsers state to reflect the change
+            const updatedNearbyUsers = nearbyUsers.map((user) =>
+                user.userId === otherUserId
+                    ? {
+                          ...user,
+                          followRequestsReceived: [...user.followRequestsReceived, currentUserId],
+                      }
+                    : user
+            );
+            setNearbyUsers(updatedNearbyUsers);
+
+            // Update the current user's followRequestsSent
+            const updatedUserData = {
+                ...userData,
+                followRequestsSent: [...userData.followRequestsSent, otherUserId],
+            };
+            setUserData(updatedUserData);
+
+            alert("Follow request sent successfully!");
+        } catch (error) {
+            console.error("Error sending follow request:", error);
+            alert("Failed to send follow request.");
+        }
+    };
+
+    const handleLogout = () => {
         localStorage.removeItem("token");
         localStorage.removeItem("userData");
         navigate("/login");
-      }
-    }
-  };
-
-  // 🔄 Fetch data on mount
-  useEffect(() => {
-    fetchUserDataAndMatches();
-  }, []);
-
-  // 🔄 Close dropdown on outside click
-  useEffect(() => {
-    function handleClickOutside(event) {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
-        setDropdownOpen(false);
-      }
-    }
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
     };
-  }, []);
 
-  // ✅ Handle logout
-  const handleLogout = () => {
-    console.log("🚪 Logging out...");
-    localStorage.removeItem("token");
-    localStorage.removeItem("userData");
-    navigate("/login");
-  };
+    const userIcon = L.icon({
+        iconUrl: "https://cdn-icons-png.flaticon.com/512/149/149071.png",
+        iconSize: [32, 32],
+        iconAnchor: [16, 32],
+        popupAnchor: [0, -32],
+    });
 
-  return (
-    <div className="matchmaking-container">
-      <nav className="navbar">
-        <Link to="/user" className="navbar-logo">User Dashboard</Link>
-        <div className="nav-links">
-          <Link to="/profile" className="nav-item">Profile</Link>
-          <Link to="/activity" className="nav-item">Activity</Link>
-          <Link to="/chatrooms" className="nav-item">Chatrooms</Link>
-          <Link to="/courses" className="nav-item">Courses</Link>
+    function MyComponent() {
+        const map = useMap();
+        useEffect(() => {
+            if (userLocation) {
+                map.flyTo(userLocation, map.getZoom());
+            }
+        }, [userLocation, map]);
+        return null;
+    }
+
+    return (
+        <div className="matchmaking-container">
+            <nav className="navbar">
+                <Link to="/user" className="navbar-logo">User Dashboard</Link>
+                <div className="nav-links">
+                    <Link to="/profile" className="nav-item">Profile</Link>
+                    <Link to="/activity" className="nav-item">Activity</Link>
+                    <Link to="/chatrooms" className="nav-item">Chatrooms</Link>
+                    <Link to="/courses" className="nav-item">Courses</Link>
+                    <Link to="/matching" className="nav-item">Matchmaking</Link>
+                </div>
+                <div className="profile-section" ref={dropdownRef} onClick={() => setDropdownOpen(!dropdownOpen)}>
+                    <FaUserCircle className="user-icon" />
+                    <span className="user-name">{userData?.name || "User"}</span>
+                    <div className={`dropdown-menu ${dropdownOpen ? "active" : ""}`}>
+                        <button onClick={handleLogout} className="dropdown-item logout-btn">Logout</button>
+                    </div>
+                </div>
+            </nav>
+
+            {loading ? (
+                <div className="loading">Loading...</div>
+            ) : (
+                <>
+                    {userLocation && (
+                        <MapContainer center={userLocation} zoom={13} className="map" ref={mapRef}>
+                            <TileLayer
+                                url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                                attribution='&copy; OpenStreetMap contributors'
+                            />
+                            <MyComponent />
+                            <Circle center={userLocation} radius={10000} color="blue" fillOpacity={0.1} />
+
+                            <Marker position={userLocation} icon={userIcon}>
+                                <Popup className="user-popup">
+                                    <h3>Your Location</h3>
+                                </Popup>
+                            </Marker>
+
+                            {nearbyUsers.map((user) => (
+                                <Marker
+                                    key={user.email}
+                                    position={[user.location.lat, user.location.lng]}
+                                    icon={userIcon}
+                                >
+                                    <Popup className="user-popup">
+                                        <h3>{user.name}</h3>
+                                        <p><strong>Followers:</strong> {user.followers.length}</p>
+                                        <p><strong>Following:</strong> {user.following.length}</p>
+                                        <p><strong>Bio:</strong> {user.bio || "No bio provided."}</p>
+                                        <p><strong>Skills:</strong> {user.skills.join(", ") || "N/A"}</p>
+                                        <p><strong>Area:</strong> {user.area || "Unknown"}</p>
+                                        <button
+                                            className="connect-button"
+                                            onClick={() => handleConnect(user.userId)}
+                                        >
+                                            Connect
+                                        </button>
+                                    </Popup>
+                                </Marker>
+                            ))}
+                        </MapContainer>
+                    )}
+                    <div className="search-area-container">
+                        <input
+                            type="text"
+                            placeholder="Search by area..."
+                            value={searchArea}
+                            onChange={(e) => setSearchArea(e.target.value)}
+                            className="search-input"
+                        />
+                        <button className="search-btn" onClick={handleSearch}><FaSearch /></button>
+                    </div>
+                </>
+            )}
         </div>
-        <div className="profile-section" onClick={() => setDropdownOpen(!dropdownOpen)} ref={dropdownRef}>
-          <FaUserCircle className="user-icon" />
-          <span className="user-name">{userData?.name || "User"}</span>
-          <div className={`dropdown-menu ${dropdownOpen ? "active" : ""}`}>
-            <button onClick={handleLogout} className="dropdown-item logout-btn">Logout</button>
-          </div>
-        </div>
-      </nav>
-
-      <motion.div initial={{ opacity: 0, y: -50 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }} className="matchmaking-content">
-        <h1 className="matchmaking-title">Matchmaking</h1>
-        <p className="matchmaking-subtitle">Find the perfect skill exchange partner!</p>
-
-        <h2>Nearby Users (Within 10 km)</h2>
-        {error && <p className="error-message">{error}</p>}
-        {nearbyUsers.length > 0 ? (
-          <table className="nearby-users-table">
-            <thead>
-              <tr>
-                <th>Name</th>
-                <th>Distance (km)</th>
-                <th>Skill</th>
-                <th>Action</th>
-              </tr>
-            </thead>
-            <tbody>
-              {nearbyUsers.map((user) => (
-                <tr key={user.email}>
-                  <td>{user.name}</td>
-                  <td>{user.distance.toFixed(2)} km</td>
-                  <td>{user.skill || "N/A"}</td>
-                  <td>
-                    <button className="chat-button">Chat</button>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        ) : (
-          <p>No nearby users found.</p>
-        )}
-      </motion.div>
-    </div>
-  );
+    );
 };
 
 export default Matchmaking;

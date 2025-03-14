@@ -25,7 +25,7 @@ function User() {
     }
 
     try {
-      const response = await axios.get(`https://semester-6-project-backend.onrender.com/api/users/email/${email}`, {
+      const response = await axios.get(`http://localhost:5000/api/users/email/${email}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
 
@@ -71,7 +71,7 @@ function User() {
         console.log("🚀 Sending request:", requestData);
   
         try {
-          const response = await axios.put("https://semester-6-project-backend.onrender.com/api/users/location", requestData, {
+          const response = await axios.put("http://localhost:5000/api/users/location", requestData, {
             headers: { "Content-Type": "application/json" },
           });
   

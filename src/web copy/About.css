@@ -1,0 +1,125 @@
+/* Navbar */
+.navbar {
+  background-color: #2f4f4f;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  box-sizing: border-box;
+}
+
+.navbar-items {
+  display: flex;
+  gap: 15px;
+}
+
+.navbar-link {
+  color: white;
+  text-decoration: none;
+  font-size: 1.2rem;
+  padding: 10px 15px;
+  border-radius: 8px;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+.navbar-link:hover {
+  background-color: #008080;
+  transform: translateY(-2px);
+}
+
+.auth-buttons {
+  display: flex;
+  gap: 15px;
+}
+
+.login-btn,
+.signup-btn {
+  background-color: #48d1cc;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  color: white;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.3s ease, transform 0.2s;
+}
+
+.login-btn:hover {
+  background-color: #20b2aa;
+  transform: scale(1.05);
+}
+
+.signup-btn:hover {
+  background-color: #66cdaa;
+  transform: scale(1.05);
+}
+
+/* About Page */
+.about-page {
+  background: linear-gradient(135deg, #f8f8ff, #e0f7fa);
+  padding-top: 80px; /* Padding to account for fixed navbar */
+  font-family: 'Arial', sans-serif;
+  min-height: 100vh;
+}
+
+.about-title {
+  text-align: center;
+  font-size: 2.5rem;
+  color: #2f4f4f;
+  margin: 40px 0;
+}
+
+.about-content {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.about-content p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #333;
+  margin-bottom: 20px;
+  text-align: justify;
+}
+
+.about-content ul {
+  list-style: circle;
+  padding-left: 20px;
+  color: #333;
+}
+
+.about-content ul li {
+  padding: 8px 0;
+  font-size: 1rem;
+}
+
+.about-content h2 {
+  color: #d84315;
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+  border-bottom: 2px solid #f5f5f5;
+  padding-bottom: 5px;
+}
+
+@media screen and (max-width: 768px) {
+  .about-content {
+    padding: 15px;
+  }
+
+  .about-title {
+    font-size: 2rem;
+  }
+
+  .about-content h2 {
+    font-size: 1.5rem;
+  }
+}

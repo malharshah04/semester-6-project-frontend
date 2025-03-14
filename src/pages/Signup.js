@@ -46,7 +46,7 @@ function Signup() {
         role: "user", // Always send "user" as the role
       };
 
-      const response = await axios.post("https://semester-6-project-backend.onrender.com/api/signup", signupData);
+      const response = await axios.post("http://localhost:5000/api/signup", signupData);
 
       if (response.data.success) {
         setSuccess("Signup successful! Redirecting to login...");
@@ -74,7 +74,7 @@ function Signup() {
         role: "user", // Always send "user" as the role
       };
 
-      const response = await axios.post("https://semester-6-project-backend.onrender.com/api/google-signup", googleSignupData);
+      const response = await axios.post("http://localhost:5000/api/google-signup", googleSignupData);
 
       if (response.data.success) {
         setSuccess("Google Signup successful!");

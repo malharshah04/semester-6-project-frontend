@@ -23,7 +23,7 @@ function Login() {
     e.preventDefault();
   
     try {
-      const response = await axios.post('https://semester-6-project-backend.onrender.com/api/login', { email, password });
+      const response = await axios.post('http://localhost:5000/api/login', { email, password });
   
       if (response.data.success) {
         setSuccess(response.data.message);
@@ -54,7 +54,7 @@ function Login() {
       const user = result.user;
       const idToken = await user.getIdToken(); // Get Firebase ID token
 
-      const response = await axios.post('https://semester-6-project-backend.onrender.com/api/google-login', { token: idToken });
+      const response = await axios.post('http://localhost:5000/api/google-login', { token: idToken });
 
       if (response.data.success) {
         console.log("🔐 Google Token Received:", response.data.token);
