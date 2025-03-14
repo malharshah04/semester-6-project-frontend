@@ -3,10 +3,13 @@
   display: flex;
   flex-direction: column;
   height: 100vh;
+  margin: 0;
+  padding: 0;
   background-color: #f5f5f5;
 }
 
 .navbar {
+  flex-shrink: 0; /* Prevent navbar from shrinking */
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -80,18 +83,21 @@
 }
 
 .dashboard-content {
-  display: flex;
   flex: 1;
-  padding: 20px;
-  gap: 20px;
+  display: flex;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  padding-top: 40px; /* Add space above content */
 }
 
 .follower-list {
   width: 250px;
   background-color: white;
-  border-radius: 10px;
   padding: 20px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  overflow-y: auto;
+  border-right: 1px solid #ddd; /* Add separator */
+  height: 100%; /* Stretch to full height */
 }
 
 .follower-list h2 {
@@ -119,12 +125,13 @@
 
 .chat-area {
   flex: 1;
-  background-color: white;
-  border-radius: 10px;
-  padding: 20px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
   display: flex;
   flex-direction: column;
+  background-color: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  height: 100%; /* Stretch to full height */
 }
 
 .chat-header {
@@ -135,7 +142,7 @@
 
 .messages {
   flex: 1;
-  overflow-y: auto;
+  overflow-y: auto; /* Add scroll if messages overflow */
   padding: 10px;
   display: flex;
   flex-direction: column;
@@ -203,3 +210,4 @@
 .message-input button:hover {
   background-color: #054d43;
 }
+  

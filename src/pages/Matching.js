@@ -34,7 +34,7 @@ const Matchmaking = () => {
 
         try {
             const response = await axios.get(
-                `http://localhost:5000/api/users/matchmaking/${email}`,
+                `https://semester-6-project-backend.onrender.com/api/users/matchmaking/${email}`,
                 { headers: { Authorization: `Bearer ${token}` } }
             );
 
@@ -51,7 +51,7 @@ const Matchmaking = () => {
 
                     setUserLocation([lat, lng]);
 
-                    axios.put(`http://localhost:5000/api/users/email/${email}`, {
+                    axios.put(`https://semester-6-project-backend.onrender.com/api/users/email/${email}`, {
                         location: { lat, lng }
                     }, {
                         headers: { Authorization: `Bearer ${token}` }
@@ -86,7 +86,7 @@ const Matchmaking = () => {
 
         try {
             const response = await axios.get(
-                `http://localhost:5000/api/users/search-area-api/${searchArea}`
+                `https://semester-6-project-backend.onrender.com/api/users/search-area-api/${searchArea}`
             );
             console.log("Search API Response:", response.data); // Debug API response
 
@@ -122,7 +122,7 @@ const Matchmaking = () => {
 
             // Send the follow request
             const response = await axios.post(
-                `http://localhost:5000/api/users/send-follow-request`,
+                `https://semester-6-project-backend.onrender.com/api/users/send-follow-request`,
                 {
                     currentUserId,
                     otherUserId,
@@ -186,10 +186,10 @@ const Matchmaking = () => {
                 <Link to="/user" className="navbar-logo">User Dashboard</Link>
                 <div className="nav-links">
                     <Link to="/profile" className="nav-item">Profile</Link>
-                    <Link to="/activity" className="nav-item">Activity</Link>
+                   
                     <Link to="/chatrooms" className="nav-item">Chatrooms</Link>
                     <Link to="/courses" className="nav-item">Courses</Link>
-                    <Link to="/matching" className="nav-item">Matchmaking</Link>
+                   
                 </div>
                 <div className="profile-section" ref={dropdownRef} onClick={() => setDropdownOpen(!dropdownOpen)}>
                     <FaUserCircle className="user-icon" />

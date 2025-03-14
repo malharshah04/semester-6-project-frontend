@@ -6,6 +6,7 @@ import axios from 'axios';
 import './Courses.css'; // Using the correct CSS file
 
 function Courses() {
+  const isInIframe = window.self !== window.top;
   const navigate = useNavigate();
   const [userName, setUserName] = useState('User'); // Default username
   const [error, setError] = useState(null); // State to handle error messages
@@ -25,7 +26,7 @@ function Courses() {
     }
   
     try {
-      const response = await axios.get(`http://localhost:5000/api/users/email/${email}`, {
+      const response = await axios.get(`https://semester-6-project-backend.onrender.com/api/users/email/${email}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
   
@@ -78,12 +79,12 @@ function Courses() {
   return (
     <div className="courses-dashboard">
       {/* Navbar */}
-      <nav className="navbar">
+      {!isInIframe && <nav className="navbar">Courses Navbar
         <Link to="/user" className="navbar-logo">User Dashboard</Link>
 
         <div className="nav-links">
           <Link to="/profile" className="nav-item">Profile</Link>
-          <Link to="/activity" className="nav-item">Activity</Link>
+          
           <Link to="/chatrooms" className="nav-item">Chatrooms</Link>
            <Link to="/matching" className='nav-item'>Matchmaking</Link>
         </div>
@@ -102,7 +103,7 @@ function Courses() {
             <button onClick={handleLogout} className="dropdown-item logout-btn">Logout</button>
           </div>
         </div>
-      </nav>
+        </nav>}
 
       {/* Main Content */}
       <div className="dashboard-content">

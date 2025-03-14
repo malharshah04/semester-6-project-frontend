@@ -5,7 +5,7 @@ import { FaUserCircle } from 'react-icons/fa';
 import io from 'socket.io-client';
 import './Admin.css'; // Import the separate CSS file
 
-const socket = io('http://localhost:5000');
+const socket = io('https://semester-6-project-backend.onrender.com');
 
 function Admin() {
   const [users, setUsers] = useState([]);
@@ -56,7 +56,7 @@ function Admin() {
         return;
       }
   
-      const response = await axios.get("http://localhost:5000/api/admin", {
+      const response = await axios.get("https://semester-6-project-backend.onrender.com/api/admin", {
         headers: { Authorization: `Bearer ${token}` },
       });
   

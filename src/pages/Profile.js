@@ -5,6 +5,7 @@ import { FaUserCircle } from "react-icons/fa";
 import "./Profile.css";
 
 function Profile() {
+    const isInIframe = window.self !== window.top;
     const navigate = useNavigate();
     const [user, setUser] = useState(null);
     const [progress, setProgress] = useState(0);
@@ -62,7 +63,7 @@ function Profile() {
 
         try {
             console.log("📩 Fetching user data...");
-            const response = await axios.get(`http://localhost:5000/api/users/email/${email}/all`, {
+            const response = await axios.get(`https://semester-6-project-backend.onrender.com/api/users/email/${email}/all`, {
                 headers: { Authorization: `Bearer ${token}` },
             });
 
@@ -94,7 +95,7 @@ function Profile() {
                 try {
                     const token = localStorage.getItem("token");
                     console.log(`Token used for request: ${token}`);
-                    const response = await axios.get(`http://localhost:5000/api/users/id/${userId}`, {
+                    const response = await axios.get(`https://semester-6-project-backend.onrender.com/api/users/id/${userId}`, {
                         headers: { Authorization: `Bearer ${token}` },
                     });
     
@@ -193,7 +194,7 @@ function Profile() {
             console.log("📤 Payload for Update:", updates);
 
             const response = await axios.put(
-                `http://localhost:5000/api/users/email/${email}`,
+                `https://semester-6-project-backend.onrender.com/api/users/email/${email}`,
                 updates,
                 { headers: { Authorization: `Bearer ${token}` } }
             );
@@ -287,7 +288,7 @@ function Profile() {
             console.log(`🚀 Sending request to upload document for ${email}...`);
 
             const response = await axios.post(
-                `http://localhost:5000/api/users/email/${email}/upload`,
+                `https://semester-6-project-backend.onrender.com/api/users/email/${email}/upload`,
                 formData,
                 {
                     headers: {
@@ -333,7 +334,7 @@ function Profile() {
             console.log(`🚀 Accepting follow request from user ID: ${requesterId}...`);
 
             const response = await axios.post(
-                `http://localhost:5000/api/users/accept-follow-request`,
+                `https://semester-6-project-backend.onrender.com/api/users/accept-follow-request`,
                 {
                     userEmail: userEmail,
                     requesterId: requesterId,
@@ -386,7 +387,7 @@ function Profile() {
         try {
             console.log("📩 Fetching verification status...");
             const response = await axios.get(
-                `http://localhost:5000/api/users/verification-status/${email}`,
+                `https://semester-6-project-backend.onrender.com/api/users/verification-status/${email}`,
                 {
                     headers: { Authorization: `Bearer ${token}` },
                 }
@@ -424,10 +425,11 @@ function Profile() {
 
     return (
         <div className="profile-container">
-            <nav className="navbar">
+            
+            {!isInIframe && <nav className="navbar">
                 <Link to="/user" className="navbar-logo">User Dashboard</Link>
                 <div className="nav-links">
-                    <Link to="/activity" className="nav-item">Activity</Link>
+                    
                     <Link to="/chatrooms" className="nav-item">Chatrooms</Link>
                     <Link to="/courses" className="nav-item">Courses</Link>
                     <Link to="/matching" className="nav-item">Matchmaking</Link>
@@ -443,7 +445,7 @@ function Profile() {
                         </div>
                     </div>
                 </div>
-            </nav>
+                </nav>}
 
             <div className="profile-content">
                 <div className="profile-details">

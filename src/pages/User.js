@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { Link } from 'react-router-dom';
 import { FaUserCircle } from 'react-icons/fa';
 import axios from 'axios';
@@ -7,6 +7,7 @@ import './User.css';
 
 function User() {
   const navigate = useNavigate();
+  const location = useLocation(); // Track current page
   const [userName, setUserName] = useState('User');
   const [error, setError] = useState(null);
   const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -25,7 +26,7 @@ function User() {
     }
 
     try {
-      const response = await axios.get(`http://localhost:5000/api/users/email/${email}`, {
+      const response = await axios.get(`https://semester-6-project-backend.onrender.com/api/users/email/${email}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
 
@@ -45,76 +46,35 @@ function User() {
     }
   };
 
-  // Function to update user location
-  const updateUserLocation = async () => {
-    if (!navigator.geolocation) {
-      console.error("❌ Geolocation not supported.");
-      return;
-    }
-  
-    navigator.geolocation.getCurrentPosition(
-      async (position) => {
-        const { latitude, longitude } = position.coords;
-        const userData = JSON.parse(localStorage.getItem("userData"));
-  
-        if (!userData || !userData.email) {
-          console.error("❌ No user email found.");
-          return;
-        }
-  
-        const requestData = {
-          email: userData.email, // ✅ Sending email instead of uid
-          latitude: String(latitude),
-          longitude: String(longitude),
-        };
-  
-        console.log("🚀 Sending request:", requestData);
-  
-        try {
-          const response = await axios.put("http://localhost:5000/api/users/location", requestData, {
-            headers: { "Content-Type": "application/json" },
-          });
-  
-          console.log("✅ Response:", response.data);
-        } catch (error) {
-          console.error("❌ Error updating location:", error.response?.data || error.message);
-        }
-      },
-      (error) => {
-        console.error("❌ Geolocation error:", error.message);
-      },
-      { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
-    );
+  // Function to navigate between pages and update iframe
+  const handleNavClick = (page) => {
+    navigate(page); // ✅ Redirects to the page
   };
-  
-  
-  
-  
 
-  // Fetch user data and update location on component mount
-  useEffect(() => {
-    fetchUserData();
-    updateUserLocation();
-  }, []);
-  const handleLogout = () => {
-    localStorage.removeItem("userData");
-    localStorage.removeItem("token");
-    window.location.href = "/login"; // Redirect to login page
-  };
-  
-  // Handle clicks outside to close dropdown
+  // Close dropdown when clicking outside
   useEffect(() => {
     function handleClickOutside(event) {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
         setDropdownOpen(false);
       }
     }
-
     document.addEventListener('mousedown', handleClickOutside);
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
     };
   }, []);
+
+  // Fetch user data on mount
+  useEffect(() => {
+    fetchUserData();
+  }, []);
+
+  // Handle logout
+  const handleLogout = () => {
+    localStorage.removeItem("userData");
+    localStorage.removeItem("token");
+    window.location.href = "/login"; // Redirect to login page
+  };
 
   return (
     <div className="user-dashboard">
@@ -122,33 +82,54 @@ function User() {
         <Link to="/user" className="navbar-logo">User Dashboard</Link>
 
         <div className="nav-links">
-          <Link to="/profile" className="nav-item">Profile</Link>
-          <Link to="/activity" className="nav-item">Activity</Link>
-          <Link to="/chatrooms" className="nav-item">Chatrooms</Link>
-          <Link to="/courses" className="nav-item">Courses</Link>
-          <Link to="/matching" className='nav-item'>Matchmaking</Link>
+          <span
+            className={`nav-item ${location.pathname === "/profile" ? "active" : ""}`}
+            onClick={() => handleNavClick("/profile")}
+          >
+            Profile
+          </span>
+          <span
+            className={`nav-item ${location.pathname === "/chatrooms" ? "active" : ""}`}
+            onClick={() => handleNavClick("/chatrooms")}
+          >
+            Chatrooms
+          </span>
+          <span
+            className={`nav-item ${location.pathname === "/courses" ? "active" : ""}`}
+            onClick={() => handleNavClick("/courses")}
+          >
+            Courses
+          </span>
+          <span
+            className={`nav-item ${location.pathname === "/matching" ? "active" : ""}`}
+            onClick={() => handleNavClick("/matching")}
+          >
+            Matchmaking
+          </span>
         </div>
 
-        <div
-          className="profile-section"
-          onClick={() => setDropdownOpen(!dropdownOpen)}
-          ref={dropdownRef}
-        >
+        {/* Profile Dropdown */}
+        <div className="profile-section" onClick={() => setDropdownOpen(!dropdownOpen)} ref={dropdownRef}>
           <FaUserCircle className="user-icon" />
           <span className="user-name">{userName}</span>
 
-          <div className={`dropdown-menu ${dropdownOpen ? 'active' : ''}`}>
-            <button onClick={handleLogout} className="dropdown-item logout-btn">Logout</button>
-          </div>
+          {dropdownOpen && (
+            <div className="dropdown-menu">
+              <button onClick={handleLogout} className="dropdown-item logout-btn">Logout</button>
+            </div>
+          )}
         </div>
       </nav>
 
-      <div className="dashboard-content">
-        <h1>Welcome, {userName}!</h1>
-        <p>Manage your profile, check activity, chat, or create new content.</p>
-        
-        {error && <p className="error-message">{error}</p>}
-      </div>
+      {/* Dashboard Content - Divided View */}
+      <div className="iframe-container">
+  <iframe src="/chatrooms" className="chatrooms-iframe" title="Chatrooms"></iframe>
+
+  <div className="right-side">
+    <iframe src="/profile" className="profile-iframe" title="Profile"></iframe>
+    <iframe src="/courses" className="courses-iframe" title="Courses"></iframe>
+  </div>
+</div>
     </div>
   );
 }

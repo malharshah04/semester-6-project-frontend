@@ -5,8 +5,9 @@ import axios from "axios";
 import "./Chatrooms.css";
 
 function Chatrooms() {
+    const isInIframe = window.self !== window.top;
     const navigate = useNavigate();
-    const location = useLocation(); // Get current route
+    const location = useLocation();
     const [userName, setUserName] = useState("User");
     const [dropdownOpen, setDropdownOpen] = useState(false);
     const dropdownRef = useRef(null);
@@ -14,9 +15,9 @@ function Chatrooms() {
     const [selectedFollower, setSelectedFollower] = useState(null);
     const [messages, setMessages] = useState([]);
     const [newMessage, setNewMessage] = useState("");
-    const [currentUserId, setCurrentUserId] = useState(null); // Current user's ID
-    const [selectedFollowerId, setSelectedFollowerId] = useState(null); // Selected follower's ID
-    const messagesEndRef = useRef(null); // Ref for auto-scrolling to the latest message
+    const [currentUserId, setCurrentUserId] = useState(null);
+    const [selectedFollowerId, setSelectedFollowerId] = useState(null);
+    const messagesEndRef = useRef(null);
 
     /** 📩 Fetch user data and user ID */
     const fetchUserData = async () => {
@@ -33,7 +34,7 @@ function Chatrooms() {
         }
 
         try {
-            console.log(`🌍 Sending request to API: http://localhost:5000/api/users/email/${email}`);
+            console.log(`🌍 Sending request to API: https://semester-6-project-backend.onrender.com/api/users/email/${email}`);
             const response = await axios.get(
                 `http://localhost:5000/api/users/email/${email}`,
                 { headers: { Authorization: `Bearer ${token}` } }
@@ -71,7 +72,7 @@ function Chatrooms() {
         try {
             console.log(`🌍 Sending request to API: http://localhost:5000/api/users/userId/${email}`);
             const response = await axios.get(
-                `http://localhost:5000/api/users/userId/${email}`,
+                `https://semester-6-project-backend.onrender.com/api/users/userId/${email}`,
                 { headers: { Authorization: `Bearer ${token}` } }
             );
 
@@ -84,7 +85,7 @@ function Chatrooms() {
             }
 
             setCurrentUserId(userId);
-            localStorage.setItem("currentUserId", userId); // Store userId in local storage
+            localStorage.setItem("currentUserId", userId);
             console.log("🆔 Current User ID Set:", userId);
         } catch (error) {
             console.error("❌ Error fetching user ID:", error);
@@ -105,7 +106,7 @@ function Chatrooms() {
         try {
             console.log(`🌍 Sending request to API: http://localhost:5000/api/users/email/${email}/followers`);
             const response = await axios.get(
-                `http://localhost:5000/api/users/email/${email}/followers`,
+                `https://semester-6-project-backend.onrender.com/api/users/email/${email}/followers`,
                 { headers: { Authorization: `Bearer ${token}` } }
             );
 
@@ -113,7 +114,6 @@ function Chatrooms() {
             console.log("✅ Followers:", followersList);
             setFollowers(followersList);
 
-            // Store follower IDs in local storage
             const followerIds = followersList.map((follower) => follower.userId);
             localStorage.setItem("followerIds", JSON.stringify(followerIds));
             console.log("🆔 Follower IDs Stored:", followerIds);
@@ -124,17 +124,19 @@ function Chatrooms() {
 
     /** 💬 Fetch messages between users */
     const fetchMessages = async () => {
-        if (!currentUserId || !selectedFollowerId) return;
-
+        if (!currentUserId || !selectedFollowerId) {
+            console.log("❌ No follower selected. Skipping fetchMessages.");
+            return;
+        }
         try {
             console.log(`🌍 Fetching messages between ${currentUserId} and ${selectedFollowerId}`);
-            const response = await axios.get(`http://localhost:5000/api/chat/messages`, {
+            const response = await axios.get(`https://semester-6-project-backend.onrender.com/api/chat/messages`, {
                 params: { userId1: selectedFollowerId, userId2: currentUserId },
             });
 
             console.log("✅ Messages:", response.data.messages);
             setMessages(response.data.messages);
-            scrollToBottom(); // Scroll to the bottom after fetching messages
+            scrollToBottom();
         } catch (error) {
             console.error("❌ Error fetching messages:", error);
         }
@@ -153,7 +155,7 @@ function Chatrooms() {
 
         try {
             console.log("📩 Sending message:", message);
-            await axios.post(`http://localhost:5000/api/chat/messages`, message);
+            await axios.post(`https://semester-6-project-backend.onrender.com/api/chat/messages`, message);
             setNewMessage("");
             fetchMessages(); // Fetch messages immediately after sending
         } catch (error) {
@@ -170,28 +172,51 @@ function Chatrooms() {
         const savedFollowerId = localStorage.getItem("selectedFollowerId");
         if (savedFollowerId) {
             setSelectedFollowerId(savedFollowerId);
-            const savedFollower = followers.find((f) => f._id === savedFollowerId);
+            const savedFollower = followers.find((f) => f.userId === savedFollowerId);
             if (savedFollower) {
                 setSelectedFollower(savedFollower);
             }
         }
     }, []);
 
+    /** 🔄 Clear localStorage before unload */
+    useEffect(() => {
+        const clearLocalStorage = () => {
+            localStorage.removeItem("selectedFollowerId");
+        };
+
+        window.addEventListener('beforeunload', clearLocalStorage);
+
+        return () => {
+            window.removeEventListener('beforeunload', clearLocalStorage);
+        };
+    }, []);
+
     /** 🔄 Polling for new messages */
     useEffect(() => {
-        if (!selectedFollowerId) return;
+        if (!selectedFollowerId) {
+            console.log("❌ No follower selected. Skipping polling.");
+            return;
+        }
 
         const interval = setInterval(fetchMessages, 5000); // Poll every 5 seconds
         return () => clearInterval(interval);
     }, [selectedFollowerId, currentUserId]);
 
+    /** Clear messages when no follower is selected */
+    useEffect(() => {
+        if (!selectedFollowerId) {
+            setMessages([]); // Clear messages when no follower is selected
+        }
+    }, [selectedFollowerId]);
+
     /** 👤 Handle follower click */
     const handleFollowerClick = (follower) => {
         console.log("👤 Follower clicked:", follower);
+        localStorage.removeItem("selectedFollowerId");
         setSelectedFollower(follower);
-        setSelectedFollowerId(follower.userId); // Use follower.userId instead of follower._id
+        setSelectedFollowerId(follower.userId); // Set selectedFollowerId
         localStorage.setItem("selectedFollowerId", follower.userId);
-        fetchMessages(); // Fetch messages when a follower is clicked
     };
 
     /** 🔑 Handle logout */
@@ -222,17 +247,22 @@ function Chatrooms() {
         return date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
     };
 
+    /** Fetch messages when selectedFollowerId changes */
+    useEffect(() => {
+        if (selectedFollowerId) {
+            fetchMessages(); // Fetch messages only after selectedFollowerId is set
+        }
+    }, [selectedFollowerId]);
+
     return (
         <div className="activity-dashboard">
             {/* Navbar */}
-            <nav className="navbar">
+            {!isInIframe && <nav className="navbar">
                 <Link to="/user" className="navbar-logo">User Dashboard</Link>
                 <div className="nav-links">
                     <Link to="/profile" className={`nav-item ${location.pathname === "/profile" ? "active" : ""}`}>Profile</Link>
-                    <Link to="/activity" className={`nav-item ${location.pathname === "/activity" ? "active" : ""}`}>Activity</Link>
                     <Link to="/courses" className={`nav-item ${location.pathname === "/courses" ? "active" : ""}`}>Courses</Link>
-                    <Link to="/matching" className={`nav-item ${location.pathname === "/matching" ? "active" : ""}`}>Matchmaking</Link>
-
+                    <Link to="/matching" className={`nav-item ${location.pathname === "/matching" ? "active" : ""}`}>Matching</Link>
                     {/* Profile Dropdown */}
                     <div className="profile-section" ref={dropdownRef}>
                         <FaUserCircle className="user-icon" onClick={() => setDropdownOpen(!dropdownOpen)} />
@@ -246,7 +276,7 @@ function Chatrooms() {
                         )}
                     </div>
                 </div>
-            </nav>
+            </nav>}
 
             {/* Main Content */}
             <div className="dashboard-content">
@@ -268,7 +298,7 @@ function Chatrooms() {
                         <h2>Chat with {selectedFollower ? selectedFollower.name : "Select a follower"}</h2>
                     </div>
                     <div className="messages">
-                        {messages.map((message, index) => (
+                        {selectedFollowerId && messages.map((message, index) => (
                             <div key={index} className={`message ${message.senderId === currentUserId ? "sent" : "received"}`}>
                                 <div className="message-content">
                                     <p>{message.text}</p>
