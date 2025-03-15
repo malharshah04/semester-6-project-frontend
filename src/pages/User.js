@@ -1,28 +1,20 @@
-import React, { useEffect, useState, useRef, useMemo } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
-import { Link } from 'react-router-dom';
-import { FaUserCircle } from 'react-icons/fa';
-import axios from 'axios';
-import './User.css';
+import React, { useEffect, useState, useRef } from "react";
+import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
+import { FaUserCircle } from "react-icons/fa";
+import axios from "axios";
+import "./User.css";
 
 function User() {
   const navigate = useNavigate();
-  const location = useLocation();
-  const [userName, setUserName] = useState('User');
+  const [userName, setUserName] = useState("User");
   const [error, setError] = useState(null);
   const [dropdownOpen, setDropdownOpen] = useState(false);
-  const [activePage, setActivePage] = useState("/profile"); // Default active page
+  const [bottomIframeSrc, setBottomIframeSrc] = useState("/courses"); // Default is "Courses"
 
   const dropdownRef = useRef(null);
 
-  // Memoize iframe sources to prevent unnecessary reloads
-  const iframeSources = useMemo(() => ({
-    chatrooms: "/chatrooms",
-    profile: "/profile",
-    courses: "/courses",
-  }), []);
-
-  // Fetch user data only once when component mounts
+  // Fetch user data on mount
   useEffect(() => {
     const fetchUserData = async () => {
       const token = localStorage.getItem("token");
@@ -36,9 +28,12 @@ function User() {
       }
 
       try {
-        const response = await axios.get(`https://semester-6-project-backend.onrender.com/api/users/email/${email}`, {
-          headers: { Authorization: `Bearer ${token}` },
-        });
+        const response = await axios.get(
+          `https://semester-6-project-backend.onrender.com/api/users/email/${email}`,
+          {
+            headers: { Authorization: `Bearer ${token}` },
+          }
+        );
 
         console.log("User data:", response.data);
         setUserName(response.data.name);
@@ -61,10 +56,8 @@ function User() {
 
   // Handle navigation updates
   const handleNavClick = (page) => {
-    if (activePage !== page) {
-      setActivePage(page);
-      navigate(page); // Ensure proper routing
-    }
+    setBottomIframeSrc(page); // ✅ Set iframe source dynamically for the bottom section
+    navigate(page); // ✅ Update route
   };
 
   // Close dropdown when clicking outside
@@ -74,9 +67,9 @@ function User() {
         setDropdownOpen(false);
       }
     }
-    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener("mousedown", handleClickOutside);
     return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener("mousedown", handleClickOutside);
     };
   }, []);
 
@@ -87,37 +80,42 @@ function User() {
     navigate("/login"); // Redirect to login page
   };
 
-  // Ensure right-side iframe always has a valid src
-  const rightIframeSrc = iframeSources[activePage.replace("/", "")] || "/profile"; // Default to profile if invalid page
-
   return (
     <div className="user-dashboard">
       <nav className="navbar">
-        <Link to="/user" className="navbar-logo">User Dashboard</Link>
+        <Link to="/user" className="navbar-logo">
+          User Dashboard
+        </Link>
 
         <div className="nav-links">
-          <span className={`nav-item ${activePage === "/profile" ? "active" : ""}`} onClick={() => handleNavClick("/profile")}>
+          <span className="nav-item" onClick={() => handleNavClick("/profile")}>
             Profile
           </span>
-          <span className={`nav-item ${activePage === "/chatrooms" ? "active" : ""}`} onClick={() => handleNavClick("/chatrooms")}>
+          <span className="nav-item" onClick={() => handleNavClick("/chatrooms")}>
             Chatrooms
           </span>
-          <span className={`nav-item ${activePage === "/courses" ? "active" : ""}`} onClick={() => handleNavClick("/courses")}>
+          <span className="nav-item" onClick={() => handleNavClick("/courses")}>
             Courses
           </span>
-          <span className={`nav-item ${activePage === "/matching" ? "active" : ""}`} onClick={() => handleNavClick("/matching")}>
+          <span className="nav-item" onClick={() => handleNavClick("/matching")}>
             Matchmaking
           </span>
         </div>
 
         {/* Profile Dropdown */}
-        <div className="profile-section" onClick={() => setDropdownOpen(!dropdownOpen)} ref={dropdownRef}>
+        <div
+          className="profile-section"
+          onClick={() => setDropdownOpen(!dropdownOpen)}
+          ref={dropdownRef}
+        >
           <FaUserCircle className="user-icon" />
           <span className="user-name">{userName}</span>
 
           {dropdownOpen && (
             <div className="dropdown-menu">
-              <button onClick={handleLogout} className="dropdown-item logout-btn">Logout</button>
+              <button onClick={handleLogout} className="dropdown-item logout-btn">
+                Logout
+              </button>
             </div>
           )}
         </div>
@@ -126,11 +124,12 @@ function User() {
       {/* Dashboard Content - Fixed Iframes */}
       <div className="iframe-container">
         {/* Left Side: Chatrooms (Fixed, always visible) */}
-        <iframe src={iframeSources.chatrooms} className="chatrooms-iframe" title="Chatrooms"></iframe>
+        <iframe src="/chatrooms" className="chatrooms-iframe" title="Chatrooms"></iframe>
 
-        {/* Right Side: Dynamic Content (Changes based on activePage) */}
+        {/* Right Side: Profile (Fixed) & Courses/Matchmaking (Dynamic) */}
         <div className="right-side">
-          <iframe src={rightIframeSrc} className="dynamic-iframe" title="Dynamic Content"></iframe>
+          <iframe src="/profile" className="profile-iframe" title="Profile"></iframe>
+          <iframe src={bottomIframeSrc} className="courses-iframe" title="Bottom Content"></iframe>
         </div>
       </div>
     </div>
