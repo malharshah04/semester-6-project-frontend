@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef, useMemo, useCallback } from 'react';
+import React, { useEffect, useState, useRef, useMemo } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { Link } from 'react-router-dom';
 import { FaUserCircle } from 'react-icons/fa';
@@ -11,7 +11,7 @@ function User() {
   const [userName, setUserName] = useState('User');
   const [error, setError] = useState(null);
   const [dropdownOpen, setDropdownOpen] = useState(false);
-  const [activePage, setActivePage] = useState("/profile"); // Default to Profile
+  const [activePage, setActivePage] = useState("/profile"); // Default active page
 
   const dropdownRef = useRef(null);
 
@@ -59,13 +59,13 @@ function User() {
     fetchUserData();
   }, [navigate]);
 
-  // Handle navigation updates (Fixes chatroom issue)
-  const handleNavClick = useCallback((page) => {
+  // Handle navigation updates
+  const handleNavClick = (page) => {
     if (activePage !== page) {
       setActivePage(page);
-      navigate(page); // Ensure it updates the URL
+      navigate(page); // Ensure proper routing
     }
-  }, [navigate, activePage]);
+  };
 
   // Close dropdown when clicking outside
   useEffect(() => {
@@ -120,13 +120,14 @@ function User() {
         </div>
       </nav>
 
-      {/* Dashboard Content - Conditional Iframes (Only 3) */}
+      {/* Dashboard Content - Fixed Iframes */}
       <div className="iframe-container">
-        {activePage === "/chatrooms" && <iframe src={iframeSources.chatrooms} className="chatrooms-iframe" title="Chatrooms"></iframe>}
-        
+        {/* Left Side: Chatrooms (Fixed, always visible) */}
+        <iframe src={iframeSources.chatrooms} className="chatrooms-iframe" title="Chatrooms"></iframe>
+
+        {/* Right Side: Dynamic Content (Changes based on activePage) */}
         <div className="right-side">
-          {activePage === "/profile" && <iframe src={iframeSources.profile} className="profile-iframe" title="Profile"></iframe>}
-          {activePage === "/courses" && <iframe src={iframeSources.courses} className="courses-iframe" title="Courses"></iframe>}
+          <iframe src={iframeSources[activePage.replace("/", "")]} className="dynamic-iframe" title="Dynamic Content"></iframe>
         </div>
       </div>
     </div>
