@@ -19,7 +19,7 @@ function User() {
   const iframeSources = useMemo(() => ({
     chatrooms: "/chatrooms",
     profile: "/profile",
-    courses: "/courses"
+    courses: "/courses",
   }), []);
 
   // Fetch user data only once when component mounts
@@ -87,6 +87,9 @@ function User() {
     navigate("/login"); // Redirect to login page
   };
 
+  // Ensure right-side iframe always has a valid src
+  const rightIframeSrc = iframeSources[activePage.replace("/", "")] || "/profile"; // Default to profile if invalid page
+
   return (
     <div className="user-dashboard">
       <nav className="navbar">
@@ -127,7 +130,7 @@ function User() {
 
         {/* Right Side: Dynamic Content (Changes based on activePage) */}
         <div className="right-side">
-          <iframe src={iframeSources[activePage.replace("/", "")]} className="dynamic-iframe" title="Dynamic Content"></iframe>
+          <iframe src={rightIframeSrc} className="dynamic-iframe" title="Dynamic Content"></iframe>
         </div>
       </div>
     </div>
