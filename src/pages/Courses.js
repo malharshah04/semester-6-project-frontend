@@ -79,7 +79,7 @@ function Courses() {
   return (
     <div className="courses-dashboard">
       {/* Navbar */}
-      {!isInIframe && <nav className="navbar">Courses Navbar
+      {!isInIframe && <nav className="navbar">
         <Link to="/user" className="navbar-logo">User Dashboard</Link>
 
         <div className="nav-links">
