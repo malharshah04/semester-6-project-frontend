@@ -132,3 +132,11 @@ body {
   overflow: auto; /* Enable scrolling */
   transform: scale(1);
 }
+.profile-section a:focus, 
+.profile-section a:active, 
+.profile-section span:focus, 
+.profile-section span:active {
+  outline: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}

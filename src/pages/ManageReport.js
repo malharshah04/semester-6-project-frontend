@@ -131,6 +131,7 @@ function ManageReports() {
       <nav className="navbar">
         <div className="navbar-items">
           <Link to="/admin" className="navbar-link">Dashboard</Link>
+          <Link to="/verified" className="navbar-link">Verification Requests</Link>
         </div>
         <div className="profile-section" ref={profileRef} onClick={() => setShowDropdown(!showDropdown)}>
           <FaUserCircle className="profile-icon" />

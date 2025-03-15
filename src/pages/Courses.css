@@ -21,7 +21,6 @@ body {
   height: 70px; /* Ensures consistent height */
 }
 
-/* Navbar Links */
 .nav-links {
   display: flex;
   justify-content: space-evenly;
@@ -140,8 +139,8 @@ body {
 }
 
 /* Dashboard Containers */
-.dashboard-content, 
-.activity-content, 
+.dashboard-content,
+.activity-content,
 .courses-content {
   margin-top: 100px; /* Prevents overlap with fixed navbar */
   padding: 30px 20px;
@@ -149,16 +148,16 @@ body {
   min-height: 80vh;
 }
 
-.dashboard-content h1, 
-.activity-content h2, 
+.dashboard-content h1,
+.activity-content h2,
 .courses-content h2 {
   font-size: 28px;
   color: #333;
   margin-bottom: 10px;
 }
 
-.dashboard-content p, 
-.activity-content p, 
+.dashboard-content p,
+.activity-content p,
 .courses-content p {
   font-size: 18px;
   color: #555;
@@ -252,8 +251,8 @@ body {
     width: 100%;
   }
 
-  .dashboard-content, 
-  .activity-content, 
+  .dashboard-content,
+  .activity-content,
   .courses-content {
     margin-top: 140px; /* Extra margin for mobile */
   }
@@ -263,12 +262,138 @@ body {
     justify-content: center;
   }
 
-  .course-list, .activity-list {
+  .course-list,
+  .activity-list {
     flex-direction: column;
     align-items: center;
   }
 
-  .course-card, .activity-card {
+  .course-card,
+  .activity-card {
     width: 90%;
   }
+}
+
+/* Video Rows */
+.video-row {
+  display: flex;
+  overflow-x: auto;
+  gap: 15px;
+  padding: 10px;
+  white-space: nowrap;
+  scroll-behavior: smooth;
+}
+
+.video-card {
+  width: 180px;
+  background: #fff;
+  padding: 10px;
+  border-radius: 8px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.2s ease-in-out;
+  flex: 0 0 auto;
+}
+
+.video-card:hover {
+  transform: scale(1.05);
+}
+
+.video-thumbnail {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+/* Skill Sections */
+/* Skill Sections */
+/* Skill Sections */
+/* Skill Sections */
+.skill-section {
+  width: 100%;
+  margin-bottom: 40px;
+}
+
+.skill-section h2 {
+  font-size: 24px;
+  color: #333;
+  border-bottom: 2px solid #007bff;
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+/* Video Row */
+.video-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); /* Auto-adjusting grid */
+  gap: 20px; /* Space between video cards */
+}
+
+/* Video Card */
+.video-card {
+  background: #fff;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease-in-out;
+  cursor: pointer;
+  text-align: center;
+}
+
+.video-card:hover {
+  transform: scale(1.02);
+}
+
+.video-thumbnail {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+.video-card h3 {
+  font-size: 18px;
+  margin: 10px 0 5px;
+  color: #007bff;
+}
+
+.video-card p {
+  font-size: 14px;
+  color: #666;
+}
+
+/* Video Popup */
+.video-popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.video-popup-content {
+  position: relative;
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.video-popup iframe {
+  width: 800px;
+  height: 450px;
+}
+
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 24px;
+  cursor: pointer;
+  color: #333;
 }

@@ -110,6 +110,7 @@ function Admin() {
         <div className="navbar-items">
           <Link to="/admin" className="navbar-link">Dashboard</Link>
           <Link to="/managereport" className="navbar-link">Manage Reports</Link>
+          <Link to="/verified" className="navbar-link">Verification Requests</Link>
         </div>
         <div className="profile-section" ref={profileRef} onClick={toggleDropdown}>
           <FaUserCircle className="profile-icon" />

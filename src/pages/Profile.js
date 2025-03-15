@@ -20,6 +20,7 @@ function Profile() {
     const [selectedSkills, setSelectedSkills] = useState([]);
     const [bio, setBio] = useState("");
     const [selectedFile, setSelectedFile] = useState(null);
+    const [selectedImage, setSelectedImage] = useState(null);
     const [verificationStatus, setVerificationStatus] = useState(null);
     const [dropdownOpen, setDropdownOpen] = useState(false);
     const dropdownRef = useRef(null);
@@ -46,6 +47,9 @@ function Profile() {
         "Machine Learning", "Data Analysis", "UI/UX Design", "Project Management",
         "Cloud Computing", "DevOps", "Blockchain Development", "Cybersecurity"
     ];
+    const [profilePicture, setProfilePicture] = useState("");
+
+
 
     // Fetch user data from the server
     const fetchUserData = async () => {
@@ -211,7 +215,7 @@ function Profile() {
             alert("❌ Failed to update profile.");
         }
     };
-
+    
     // Handle input changes
     const handleInputChange = (e) => {
         const { name, value } = e.target;
@@ -384,6 +388,109 @@ function Profile() {
         navigate("/login");
     };
 
+    const handleUploadImage = async () => {
+        if (!selectedImage) {
+            console.error("❌ No image selected.");
+            alert("❌ Please select an image to upload.");
+            return;
+        }
+
+        // Convert image to Base64
+        const convertToBase64 = (file) => {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.readAsDataURL(file);
+                reader.onload = () => resolve(reader.result.split(",")[1]); // Get only Base64 part
+                reader.onerror = (error) => reject(error);
+            });
+        };
+
+        try {
+            const base64Image = await convertToBase64(selectedImage);
+
+            const token = localStorage.getItem("token");
+            const userDataString = localStorage.getItem("userData");
+            const userData = userDataString ? JSON.parse(userDataString) : null;
+            const email = userData?.email;
+
+            if (!email) {
+                console.error("❌ Email is missing.");
+                alert("❌ Email not found! Please log in again.");
+                navigate("/login");
+                return;
+            }
+
+            if (!token) {
+                console.error("❌ No token found.");
+                alert("❌ No token found. Please log in again.");
+                navigate("/login");
+                return;
+            }
+
+            const requestBody = {
+                file: base64Image,
+                fileName: selectedImage.name,
+            };
+
+            console.log("📄 Sending JSON Payload:", requestBody);
+
+            console.log(`🚀 Sending request to upload image for ${email}...`);
+
+            const response = await axios.post(
+                `https://semester-6-project-backend.onrender.com/api/users/email/${email}/upload-image`,
+                requestBody,
+                {
+                    headers: {
+                        Authorization: `Bearer ${token}`,
+                        "Content-Type": "application/json",
+                    },
+                }
+            );
+
+            console.log("✅ Upload Success:", response.data);
+            alert("✅ Image uploaded successfully!");
+
+            setSelectedImage(null);
+        } catch (error) {
+            console.error("❌ Error uploading image:", error.response?.data || error.message);
+            alert("❌ Failed to upload image.");
+        }
+    };
+
+    const handleImageChange = (event) => {
+        const file = event.target.files?.[0]; // Get the first file safely
+        if (file && (file.type === "image/jpeg" || file.type === "image/png" || file.type === "image/gif")) {
+            setSelectedImage(file);
+            console.log("📸 Image selected:", file.name);
+        } else {
+            console.error("❌ Invalid image type:", file?.type);
+            alert("❌ Only JPEG, PNG, and GIF images are allowed.");
+        }
+    };
+    const fetchProfilePicture = async () => {
+        try {
+          const userData = JSON.parse(localStorage.getItem("userData"));
+          const email = userData?.email;
+    
+          if (!email) {
+            console.error("❌ No email found in local storage.");
+            return;
+          }
+    
+          const response = await axios.get(`https://semester-6-project-backend.onrender.com/api/users/email/${email}/get-profile-picture`);
+          
+          if (response.data.success) {
+            setProfilePicture(response.data.fileUrl);
+          } else {
+            setProfilePicture("https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png");
+          }
+        } catch (error) {
+          console.error("❌ Error fetching signed URL:", error);
+          setProfilePicture("https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png");
+        }
+      };
+    
+      
     // Check verification status
     const checkVerificationStatus = async () => {
         const token = localStorage.getItem("token");
@@ -428,6 +535,7 @@ function Profile() {
     // Fetch user data and verification status on component mount
     useEffect(() => {
         fetchUserData();
+        fetchProfilePicture(); // Initial fetch
         checkVerificationStatus();
     }, [navigate]);
 
@@ -471,7 +579,7 @@ function Profile() {
             <div className="profile-content">
                 <div className="profile-details">
                     <h2>Profile</h2>
-                    <img src={user?.profilePicture || "/default-profile.png"} alt="Profile" className="profile-pic" />
+                    <img src={user?.profilePicture || "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png"} alt="Profile" className="profile-pic" />
                     <div className="social-counts">
                         <p>Followers: {followersDetails.length}</p>
                         <p>Following: {followingDetails.length}</p>
@@ -674,7 +782,10 @@ function Profile() {
                             Upload
                         </button>
                     </div>
-
+                    <div className="file-upload-section">
+                <input type="file" onChange={handleImageChange} accept="image/jpeg, image/png, image/gif" />
+                <button className="upload-button" onClick={handleUploadImage}>Upload Image</button>
+            </div>
                     <div className="verification-section">
                         <h3>Verification Status:</h3>
                         {verificationStatus === null ? (

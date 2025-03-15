@@ -8,16 +8,17 @@ import Signup from './pages/Signup';
 import User from './pages/User';
 import Admin from './pages/Admin';
 import ManageReport from './pages/ManageReport';
-import Profile from './pages/Profile'; // New Page
-import Activity from './pages/Activity'; // New Page
-import Chatroom from './pages/Chatrooms'; // New Page
-import Courses from './pages/Courses'; // New Page
-import NotFound from './pages/NotFound'; // Handles invalid routes
-import Matching from './pages/Matching'; // Import Matching Page
+import Profile from './pages/Profile';
+import Activity from './pages/Activity';
+import Chatroom from './pages/Chatrooms';
+import Courses from './pages/Courses';
+import NotFound from './pages/NotFound';
+import Matching from './pages/Matching';
+import Verified from './pages/Verified'; // ✅ Import Verified Page
 
 // Function to check if user is authenticated (Token-Based Authentication)
 const isAuthenticated = () => {
-  return !!localStorage.getItem('token'); // Returns true if token exists
+  return !!localStorage.getItem('token');
 };
 
 // Function to get user role from localStorage
@@ -26,7 +27,7 @@ const getUserRole = () => {
     const userData = JSON.parse(localStorage.getItem('userData'));
     return userData ? userData.role : null;
   } catch (error) {
-    return null; // Handles JSON parsing errors
+    return null;
   }
 };
 
@@ -53,7 +54,7 @@ const ProtectedRoute = ({ children, requiredRole }) => {
     checkAuth();
   }, []);
 
-  if (authStatus.isLoading) return <div>Loading...</div>; // Prevents flickering
+  if (authStatus.isLoading) return <div>Loading...</div>;
   if (!authStatus.isAuthenticated) return <Navigate to="/login" replace />;
   if (requiredRole && authStatus.userRole !== requiredRole) return <Navigate to="/" replace />;
 
@@ -63,14 +64,14 @@ const ProtectedRoute = ({ children, requiredRole }) => {
 function App() {
   return (
     <Routes>
-      {/* 🔹 Public Routes (Accessible Without Login) */}
+      {/* 🔹 Public Routes */}
       <Route path="/" element={<Home />} />
       <Route path="/about" element={<About />} />
       <Route path="/features" element={<Features />} />
       <Route path="/login" element={<Login />} />
       <Route path="/signup" element={<Signup />} />
 
-      {/* 🔹 User Routes (Requires Login & 'user' Role) */}
+      {/* 🔹 User Routes */}
       <Route
         path="/user"
         element={
@@ -111,18 +112,16 @@ function App() {
           </ProtectedRoute>
         }
       />
+      <Route
+        path="/matching"
+        element={
+          <ProtectedRoute requiredRole="user">
+            <Matching />
+          </ProtectedRoute>
+        }
+      />
 
-
-<Route
-  path="/matching"
-  element={
-    <ProtectedRoute requiredRole="user">
-      <Matching />
-    </ProtectedRoute>
-  }
-/>
-
-      {/* 🔹 Admin Routes (Requires Login & 'admin' Role) */}
+      {/* 🔹 Admin Routes */}
       <Route
         path="/admin"
         element={
@@ -136,6 +135,14 @@ function App() {
         element={
           <ProtectedRoute requiredRole="admin">
             <ManageReport />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/verified"
+        element={
+          <ProtectedRoute requiredRole="admin">
+            <Verified /> {/* ✅ Added Verified Page */}
           </ProtectedRoute>
         }
       />
