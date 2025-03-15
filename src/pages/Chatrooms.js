@@ -36,7 +36,7 @@ function Chatrooms() {
         try {
             console.log(`🌍 Sending request to API: https://semester-6-project-backend.onrender.com/api/users/email/${email}`);
             const response = await axios.get(
-                `http://localhost:5000/api/users/email/${email}`,
+                `https://semester-6-project-backend.onrender.com/api/users/email/${email}`,
                 { headers: { Authorization: `Bearer ${token}` } }
             );
 
@@ -70,7 +70,7 @@ function Chatrooms() {
         }
 
         try {
-            console.log(`🌍 Sending request to API: http://localhost:5000/api/users/userId/${email}`);
+            console.log(`🌍 Sending request to API: https://semester-6-project-backend.onrender.com/api/users/userId/${email}`);
             const response = await axios.get(
                 `https://semester-6-project-backend.onrender.com/api/users/userId/${email}`,
                 { headers: { Authorization: `Bearer ${token}` } }
@@ -104,7 +104,7 @@ function Chatrooms() {
         }
 
         try {
-            console.log(`🌍 Sending request to API: http://localhost:5000/api/users/email/${email}/followers`);
+            console.log(`🌍 Sending request to API: https://semester-6-project-backend.onrender.com/api/users/email/${email}/followers`);
             const response = await axios.get(
                 `https://semester-6-project-backend.onrender.com/api/users/email/${email}/followers`,
                 { headers: { Authorization: `Bearer ${token}` } }
@@ -247,12 +247,18 @@ function Chatrooms() {
         return date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
     };
 
-    /** Fetch messages when selectedFollowerId changes */
-    useEffect(() => {
-        if (selectedFollowerId) {
-            fetchMessages(); // Fetch messages only after selectedFollowerId is set
-        }
-    }, [selectedFollowerId]);
+    /** Group messages by date */
+    const groupMessagesByDate = (messages) => {
+        const groupedMessages = {};
+        messages.forEach((message) => {
+            const date = new Date(message.timestamp).toLocaleDateString(); // Get the date in a readable format
+            if (!groupedMessages[date]) {
+                groupedMessages[date] = [];
+            }
+            groupedMessages[date].push(message);
+        });
+        return groupedMessages;
+    };
 
     return (
         <div className="activity-dashboard">
@@ -298,16 +304,30 @@ function Chatrooms() {
                         <h2>Chat with {selectedFollower ? selectedFollower.name : "Select a follower"}</h2>
                     </div>
                     <div className="messages">
-                        {selectedFollowerId && messages.map((message, index) => (
-                            <div key={index} className={`message ${message.senderId === currentUserId ? "sent" : "received"}`}>
-                                <div className="message-content">
-                                    <p>{message.text}</p>
-                                    <span className="message-time">{formatTime(message.timestamp)}</span>
-                                </div>
-                            </div>
-                        ))}
-                        <div ref={messagesEndRef} /> {/* Auto-scroll to this element */}
-                    </div>
+  {selectedFollowerId &&
+    Object.entries(groupMessagesByDate(messages)).map(([date, messagesForDate]) => (
+      <div key={date}>
+        {/* Display the date */}
+        <div className="message-date">{date}</div>
+
+        {/* Render messages for this date */}
+        {messagesForDate.map((message, index) => (
+          <div
+            key={index}
+            className={`message ${
+              message.senderId === currentUserId ? "sent" : "received"
+            }`}
+          >
+            <div className="message-content">
+              <p>{message.text}</p>
+              <span className="message-time">{formatTime(message.timestamp)}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    ))}
+  <div ref={messagesEndRef} /> {/* Auto-scroll to this element */}
+</div>
                     {selectedFollower && (
                         <div className="message-input">
                             <input type="text" value={newMessage} onChange={(e) => setNewMessage(e.target.value)} placeholder="Type a message..." />

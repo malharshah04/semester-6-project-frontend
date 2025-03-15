@@ -249,66 +249,87 @@ function Profile() {
     // Handle document upload
     const handleUploadDocument = async () => {
         if (!selectedFile) {
-            console.error("❌ No file selected in state.");
+            console.error("❌ No file selected.");
             alert("❌ Please select a file to upload.");
             return;
         }
-
+    
         if (selectedFile.type !== "application/pdf") {
             console.error("❌ Invalid file type:", selectedFile.type);
             alert("❌ Only PDF files are allowed.");
             return;
         }
-
+    
         console.log("📤 Uploading File:", selectedFile.name);
-
-        const formData = new FormData();
-        formData.append("file", selectedFile);
-
-        const token = localStorage.getItem("token");
-        const userDataString = localStorage.getItem("userData");
-        const userData = userDataString ? JSON.parse(userDataString) : null;
-        const email = userData?.email;
-
-        if (!email) {
-            console.error("❌ Email is undefined or null.");
-            alert("❌ Email not found! Please log in again.");
-            navigate("/login");
-            return;
-        }
-
-        if (!token) {
-            console.error("❌ No token found.");
-            alert("❌ No token found. Please log in again.");
-            navigate("/login");
-            return;
-        }
-
+    
+        // ✅ Convert File to Base64
+        const convertToBase64 = (file) => {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.readAsDataURL(file);
+                reader.onload = () => resolve(reader.result.split(",")[1]); // Get only Base64 part
+                reader.onerror = (error) => reject(error);
+            });
+        };
+    
         try {
+            const base64File = await convertToBase64(selectedFile);
+    
+            const token = localStorage.getItem("token");
+            const userDataString = localStorage.getItem("userData");
+            const userData = userDataString ? JSON.parse(userDataString) : null;
+            const email = userData?.email;
+    
+            if (!email) {
+                console.error("❌ Email is missing.");
+                alert("❌ Email not found! Please log in again.");
+                navigate("/login");
+                return;
+            }
+    
+            if (!token) {
+                console.error("❌ No token found.");
+                alert("❌ No token found. Please log in again.");
+                navigate("/login");
+                return;
+            }
+    
+            // ✅ Send JSON payload instead of FormData
+            const requestBody = {
+                file: base64File,
+                fileName: selectedFile.name,
+            };
+    
+            console.log("📄 Sending JSON Payload:", requestBody);
+    
             console.log(`🚀 Sending request to upload document for ${email}...`);
-
+    
             const response = await axios.post(
                 `https://semester-6-project-backend.onrender.com/api/users/email/${email}/upload`,
-                formData,
+                requestBody,
                 {
                     headers: {
                         Authorization: `Bearer ${token}`,
-                        "Content-Type": "multipart/form-data",
+                        "Content-Type": "application/json",
                     },
                 }
             );
-
+    
             console.log("✅ Upload Success:", response.data);
             alert("✅ Document uploaded successfully!");
-
-            // Reset file selection after upload
+    
             setSelectedFile(null);
         } catch (error) {
             console.error("❌ Error uploading document:", error.response?.data || error.message);
             alert("❌ Failed to upload document.");
         }
     };
-
+    
+    
+      
+    
+    
+ 
     // Handle accepting follow requests
     const handleAcceptRequest = async (requesterId) => {
         const token = localStorage.getItem("token");
@@ -672,5 +693,5 @@ function Profile() {
         </div>
     );
 }
-
+    
 export default Profile;
