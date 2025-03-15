@@ -16,13 +16,11 @@ function User() {
   const dropdownRef = useRef(null);
 
   // Memoize iframe sources to prevent unnecessary reloads
-  const iframeSources = useMemo(() => {
-    return {
-      chatrooms: "/chatrooms",
-      profile: "/profile",
-      courses: "/courses"
-    };
-  }, []);
+  const iframeSources = useMemo(() => ({
+    chatrooms: "/chatrooms",
+    profile: "/profile",
+    courses: "/courses"
+  }), []);
 
   // Fetch user data only once when component mounts
   useEffect(() => {
@@ -63,9 +61,11 @@ function User() {
 
   // Handle navigation updates (Fixes chatroom issue)
   const handleNavClick = useCallback((page) => {
-    setActivePage(page);
-    navigate(page); // Ensure it updates the URL
-  }, [navigate]);
+    if (activePage !== page) {
+      setActivePage(page);
+      navigate(page); // Ensure it updates the URL
+    }
+  }, [navigate, activePage]);
 
   // Close dropdown when clicking outside
   useEffect(() => {
@@ -84,7 +84,7 @@ function User() {
   const handleLogout = () => {
     localStorage.removeItem("userData");
     localStorage.removeItem("token");
-    window.location.href = "/login"; // Redirect to login page
+    navigate("/login"); // Redirect to login page
   };
 
   return (
@@ -120,13 +120,13 @@ function User() {
         </div>
       </nav>
 
-      {/* Dashboard Content - Fixed Iframes (Only 3) */}
+      {/* Dashboard Content - Conditional Iframes (Only 3) */}
       <div className="iframe-container">
-        <iframe src={iframeSources.chatrooms} className="chatrooms-iframe" title="Chatrooms"></iframe>
-
+        {activePage === "/chatrooms" && <iframe src={iframeSources.chatrooms} className="chatrooms-iframe" title="Chatrooms"></iframe>}
+        
         <div className="right-side">
-          <iframe src={iframeSources.profile} className="profile-iframe" title="Profile"></iframe>
-          <iframe src={iframeSources.courses} className="courses-iframe" title="Courses"></iframe>
+          {activePage === "/profile" && <iframe src={iframeSources.profile} className="profile-iframe" title="Profile"></iframe>}
+          {activePage === "/courses" && <iframe src={iframeSources.courses} className="courses-iframe" title="Courses"></iframe>}
         </div>
       </div>
     </div>
