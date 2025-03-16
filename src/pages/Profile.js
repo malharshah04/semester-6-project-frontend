@@ -329,7 +329,147 @@ function Profile() {
         }
     };
     
+    // Handle removing a follower
+    const handleRemoveFollower = async (followerId) => {
+        const token = localStorage.getItem("token");
+        const userDataString = localStorage.getItem("userData");
+        const userData = userDataString ? JSON.parse(userDataString) : null;
+        const email = userData?.email;
     
+        if (!email) {
+            console.error("❌ Email is undefined or null.");
+            alert("❌ Email not found! Please log in again.");
+            navigate("/login");
+            return;
+        }
+    
+        if (!token) {
+            console.error("❌ No token found.");
+            alert("❌ No token found. Please log in again.");
+            navigate("/login");
+            return;
+        }
+    
+        try {
+            console.log(`🚀 Removing follower with ID: ${followerId} for user: ${email}...`);
+    
+            const response = await axios.post(
+                `https://semester-6-project-backend.onrender.com/api/users/remove-follower`,
+                {
+                    userEmail: email,
+                    followerId: followerId,
+                },
+                {
+                    headers: {
+                        Authorization: `Bearer ${token}`,
+                    },
+                }
+            );
+    
+            console.log("✅ Follower removed:", response.data);
+            alert("✅ Follower removed successfully!");
+    
+            await fetchUserData(); // Refresh user data after removal
+        } catch (error) {
+            console.error("❌ Error removing follower:", error.response?.data || error.message);
+            alert("❌ Failed to remove follower.");
+        }
+    };
+    
+
+// Handle removing a following
+const handleRemoveFollowing = async (followingId) => {
+    const token = localStorage.getItem("token");
+    const userDataString = localStorage.getItem("userData");
+    const userData = userDataString ? JSON.parse(userDataString) : null;
+    const email = userData?.email;
+
+    if (!email) {
+        console.error("❌ Email is undefined or null.");
+        alert("❌ Email not found! Please log in again.");
+        navigate("/login");
+        return;
+    }
+
+    if (!token) {
+        console.error("❌ No token found.");
+        alert("❌ No token found. Please log in again.");
+        navigate("/login");
+        return;
+    }
+
+    try {
+        console.log(`🚀 Removing following with ID: ${followingId}...`);
+
+        const response = await axios.post(
+            `https://semester-6-project-backend.onrender.com/api/users/remove-following`,
+            {
+                userEmail: email,
+                followingId: followingId,
+            },
+            {
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                },
+            }
+        );
+
+        console.log("✅ Following removed:", response.data);
+        alert("✅ Following removed successfully!");
+
+        await fetchUserData();
+    } catch (error) {
+        console.error("❌ Error removing following:", error.response?.data || error.message);
+        alert("❌ Failed to remove following.");
+    }
+};
+
+// Handle removing a follow request
+const handleRemoveFollowRequest = async (requesterId) => {
+    const token = localStorage.getItem("token");
+    const userDataString = localStorage.getItem("userData");
+    const userData = userDataString ? JSON.parse(userDataString) : null;
+    const email = userData?.email;
+
+    if (!email) {
+        console.error("❌ Email is undefined or null.");
+        alert("❌ Email not found! Please log in again.");
+        navigate("/login");
+        return;
+    }
+
+    if (!token) {
+        console.error("❌ No token found.");
+        alert("❌ No token found. Please log in again.");
+        navigate("/login");
+        return;
+    }
+
+    try {
+        console.log(`🚀 Removing follow request from user ID: ${requesterId}...`);
+
+        const response = await axios.post(
+            `https://semester-6-project-backend.onrender.com/api/users/remove-follow-request`,
+            {
+                userEmail: email,
+                requesterId: requesterId,
+            },
+            {
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                },
+            }
+        );
+
+        console.log("✅ Follow request removed:", response.data);
+        alert("✅ Follow request removed successfully!");
+
+        await fetchUserData();
+    } catch (error) {
+        console.error("❌ Error removing follow request:", error.response?.data || error.message);
+        alert("❌ Failed to remove follow request.");
+    }
+};  
       
     
     
@@ -592,76 +732,101 @@ function Profile() {
                         <p>Requests: {followRequestsReceived.length}</p>
                     </div>
                     {/* Social Tables */}
-                    <div className="social-tables">
-                        <h3>Followers</h3>
-                        {followersDetails && followersDetails.length > 0 ? (
-                            <table>
-                                <thead>
-                                    <tr>
-                                        <th>Name</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {followerNames.map((name, index) => (
-                                        <tr key={followersDetails[index]}>
-                                            <td>{name}</td>
-                                        </tr>
-                                    ))}
-                                </tbody>
-                            </table>
-                        ) : (
-                            <p>No followers.</p>
-                        )}
+                    // Inside the social-tables section of the return statement
+<div className="social-tables">
+    <h3>Followers</h3>
+    {followersDetails && followersDetails.length > 0 ? (
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {followerNames.map((name, index) => (
+                    <tr key={followersDetails[index]}>
+                        <td>{name}</td>
+                        <td>
+                            <button
+                                className="remove-button"
+                                onClick={() => handleRemoveFollower(followersDetails[index])}
+                            >
+                                Remove
+                            </button>
+                        </td>
+                    </tr>
+                ))}
+            </tbody>
+        </table>
+    ) : (
+        <p>No followers.</p>
+    )}
 
-                        <h3>Following</h3>
-                        {followingDetails && followingDetails.length > 0 ? (
-                            <table>
-                                <thead>
-                                    <tr>
-                                        <th>Name</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {followingNames.map((name, index) => (
-                                        <tr key={followingDetails[index]}>
-                                            <td>{name}</td>
-                                        </tr>
-                                    ))}
-                                </tbody>
-                            </table>
-                        ) : (
-                            <p>No following.</p>
-                        )}
+    <h3>Following</h3>
+    {followingDetails && followingDetails.length > 0 ? (
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {followingNames.map((name, index) => (
+                    <tr key={followingDetails[index]}>
+                        <td>{name}</td>
+                        <td>
+                            <button
+                                className="remove-button"
+                                onClick={() => handleRemoveFollowing(followingDetails[index])}
+                            >
+                                Remove
+                            </button>
+                        </td>
+                    </tr>
+                ))}
+            </tbody>
+        </table>
+    ) : (
+        <p>No following.</p>
+    )}
 
-                        <h3>Follow Requests</h3>
-                        {followRequestsReceived && followRequestsReceived.length > 0 ? (
-                            <table>
-                                <thead>
-                                    <tr>
-                                        <th>Name</th>
-                                        <th>Action</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {requestUserNames.map((name, index) => (
-                                        <tr key={followRequestsReceived[index]}>
-                                            <td>{name}</td>
-                                            <td>
-                                                <button
-                                                    className="accept-button"
-                                                    onClick={() => handleAcceptRequest(followRequestsReceived[index])}
-                                                >
-                                                    Accept
-                                                </button>
-                                            </td>
-                                        </tr>
-                                    ))}
-                                </tbody>
-                            </table>
-                        ) : (
-                            <p>No follow requests received.</p>
-                        )}
-                    </div>
+    <h3>Follow Requests</h3>
+    {followRequestsReceived && followRequestsReceived.length > 0 ? (
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {requestUserNames.map((name, index) => (
+                    <tr key={followRequestsReceived[index]}>
+                        <td>{name}</td>
+                        <td>
+                            <button
+                                className="accept-button"
+                                onClick={() => handleAcceptRequest(followRequestsReceived[index])}
+                            >
+                                Accept
+                            </button>
+                            <button
+                                className="remove-button"
+                                onClick={() => handleRemoveFollowRequest(followRequestsReceived[index])}
+                            >
+                                Remove
+                            </button>
+                        </td>
+                    </tr>
+                ))}
+            </tbody>
+        </table>
+    ) : (
+        <p>No follow requests received.</p>
+    )}
+</div>
                     <h2>Bio: {bio || "Not provided"}</h2>
                     <h2>Interests: {selectedInterests.join(", ") || "Not provided"}</h2>
                     <h2>Hobbies: {selectedHobbies.join(", ") || "Not provided"}</h2>
