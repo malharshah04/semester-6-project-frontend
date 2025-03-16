@@ -96,6 +96,7 @@ function Courses() {
             <Link to="/profile" className="nav-item">Profile</Link>
             <Link to="/chatrooms" className="nav-item">Chatrooms</Link>
             <Link to="/matching" className="nav-item">Matchmaking</Link>
+            <Link to="/createpost" className="nav-item">Create/Manage</Link>
           </div>
 
           {/* User Profile Section */}

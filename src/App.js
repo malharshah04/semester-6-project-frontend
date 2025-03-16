@@ -15,6 +15,10 @@ import Courses from './pages/Courses';
 import NotFound from './pages/NotFound';
 import Matching from './pages/Matching';
 import Verified from './pages/Verified'; // ✅ Import Verified Page
+import CreatePost from './pages/CreatePost';
+
+// Add this route under User Routes
+
 
 // Function to check if user is authenticated (Token-Based Authentication)
 const isAuthenticated = () => {
@@ -89,6 +93,14 @@ function App() {
         }
       />
       <Route
+  path="/createpost"
+  element={
+    <ProtectedRoute requiredRole="user">
+      <CreatePost />
+    </ProtectedRoute>
+  }
+/>
+      <Route
         path="/activity"
         element={
           <ProtectedRoute requiredRole="user">
@@ -150,6 +162,7 @@ function App() {
       {/* 🔹 Handle 404 Not Found */}
       <Route path="*" element={<NotFound />} />
     </Routes>
+    
   );
 }
 

@@ -1,4 +1,4 @@
-/* General Styling */
+/* Global Styles */
 * {
   margin: 0;
   padding: 0;
@@ -6,137 +6,326 @@
 }
 
 body {
-  overflow: auto; /* Enable scrolling */
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f0f0f0; /* Light grey background */
+  overflow: visible;
+}
+
+html {
+  overflow: visible;
 }
 
 .user-dashboard {
+  width: 100%;
   display: flex;
   flex-direction: column;
-  height: 100vh;
-  background: linear-gradient(135deg, #1e3c72, #2a5298);
-  color: white;
-  overflow: auto; /* Enable scrolling */
+  align-items: center;
+  padding: 20px;
 }
 
-/* Navbar */
+/* Navbar Styles */
 .navbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 12px 25px;
-  background: linear-gradient(135deg, #0a192f, #1e3a5f);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-  height: 60px;
   width: 100%;
-  position: fixed; /* Fix navbar at the top */
+  background-color: #333;
+  color: white;
+  padding: 10px;
+  border-radius: 5px;
+  position: fixed;
   top: 0;
-  left: 0;
-  z-index: 1000; /* Ensure navbar is above other content */
+  z-index: 1000;
 }
 
 .navbar-logo {
-  font-size: 1.6rem;
-  font-weight: bold;
-  color: #f8f9fa;
+  color: white;
   text-decoration: none;
+  font-size: 18px;
+  padding: 10px 20px;
+  transition: background 0.2s ease-in-out;
+}
+
+.navbar-logo:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 5px;
 }
 
 .nav-links {
   display: flex;
-  gap: 22px;
+  align-items: center;
+  gap: 20px;
 }
 
 .nav-item {
+  margin: 0 10px;
   cursor: pointer;
-  color: #f8f9fa;
-  font-size: 1.1rem;
-  padding: 8px 15px;
-  border-radius: 5px;
-  transition: background 0.3s ease;
+  color: white;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.3s ease;
 }
 
 .nav-item:hover {
-  background: rgba(77, 184, 255, 0.2);
-  color: #4db8ff;
+  color: #ccc;
 }
 
-/* Active Page Highlight */
-.nav-item.active {
-  background: #ff6f61;
-  color: white;
-  border-radius: 5px;
-}
-
-/* Profile Section */
 .profile-section {
   display: flex;
   align-items: center;
-  gap: 12px;
   cursor: pointer;
-  padding: 10px 15px;
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 8px;
+  position: relative;
 }
 
 .user-icon {
-  font-size: 1.8rem;
-  color: #4db8ff;
+  font-size: 24px;
+  margin-right: 5px;
+  color: #007bff;
 }
 
 .user-name {
-  font-size: 1.1rem;
+  font-size: 16px;
+  font-weight: 500;
+  color: white;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 40px;
+  right: 10px;
+  background-color: #333;
+  padding: 10px;
+  border-radius: 5px;
+  display: flex;
+  flex-direction: column;
+  z-index: 10;
+}
+
+.dropdown-item {
+  padding: 10px;
+  border: none;
+  background-color: transparent;
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+  text-decoration: none;
+  transition: background 0.3s ease;
+}
+
+.dropdown-item:hover {
+  background-color: #444;
+}
+
+.logout-btn {
+  width: 100%;
+  color: #ff4d4d;
+}
+
+/* Matching Link Styles */
+.matching-link {
+  margin: 20px 0;
+  text-align: center;
+  width: 100%;
+}
+
+.matching-link a {
+  color: #007bff;
+  text-decoration: none;
+  font-size: 18px;
   font-weight: bold;
 }
 
-/* Iframe Container */
-.iframe-container {
-  display: flex;
-  width: 100%;
-  height: calc(100vh - 60px); /* Adjusted height to account for navbar */
-  margin-top: 60px; /* Space for the fixed navbar */
-  overflow: hidden; /* Prevent unnecessary page scroll */
+.matching-link a:hover {
+  text-decoration: underline;
 }
 
-/* Left Side (Chatrooms) */
-.chatrooms-iframe {
-  width: 50%;
-  height: 100%;
-  border: none;
-  overflow: auto; /* Enable scrolling inside iframe */
-  transform: scale(1);
+/* Feed Section */
+.feed {
+  width: 90vw; /* Makes feed section span full width */
+  max-width: 90vw;
+  margin: 40px 0; /* Removes side margins */
+  padding: 20px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
 }
 
-/* Right Side (Profile & Courses) */
-.right-side {
+.feed h2 {
+  font-size: 24px;
+  color: #333;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.feed-container {
   display: flex;
   flex-direction: column;
-  width: 50%;
-  height: 100%; /* Ensure it takes full height */
-  overflow: auto; /* Enable scrolling inside the section */
+  gap: 20px;
 }
 
-/* Profile Iframe (Top) */
-.profile-iframe {
-  width: 100%;
-  height: 50%;
-  border: none;
-  overflow: auto; /* Enable scrolling */
-  transform: scale(1);
+/* Posts Section */
+.posts-section,
+.followers-posts-section {
+  width: 90vw; /* Makes feed section span full width */
+  max-width: 90vw;
+  margin: 40px 0; /* Removes side margins */
+  padding: 20px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
 }
 
-/* Courses Iframe (Bottom) */
-.courses-iframe {
-  width: 100%;
-  height: 50%;
-  border: none;
-  overflow: auto; /* Enable scrolling */
-  transform: scale(1);
+.posts-section h2,
+.followers-posts-section h2 {
+  font-size: 24px;
+  color: #333;
+  margin-bottom: 20px;
+  text-align: center;
 }
-.profile-section a:focus, 
-.profile-section a:active, 
-.profile-section span:focus, 
-.profile-section span:active {
-  outline: none !important;
-  border: none !important;
-  box-shadow: none !important;
+
+/* Post Styles */
+.post {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  padding: 15px;
+  margin-bottom: 15px;
+}
+
+.post-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.post-header .user-icon {
+  font-size: 24px;
+  color: #007bff;
+}
+
+.post-header .username {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.post-media {
+  margin-bottom: 15px;
+}
+
+.post-media img,
+.post-media iframe {
+  width: 80vw; /* Full viewport width */
+  max-width: 80vw; /* Stretches fully */
+  height: auto; /* Maintain aspect ratio */
+  min-height: 300px; /* Ensures visibility */
+  border-radius: 8px;
+}
+
+.post-description {
+  font-size: 14px;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.post-hashtags {
+  font-size: 14px;
+  color: #007bff;
+  margin-bottom: 10px;
+}
+
+/* Like and Comment Buttons */
+.post-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.post-actions button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  color: #333;
+}
+
+.post-actions button:hover {
+  color: #007bff;
+}
+
+/* Comment Popup */
+.comment-popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.comment-popup-content {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  width: 400px;
+  max-width: 90%;
+}
+
+.comment-popup-content textarea {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.comment-popup-content button {
+  margin-top: 10px;
+  padding: 8px 16px;
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.comment-popup-content button:hover {
+  background: #0056b3;
+}
+
+.post-date {
+  font-size: 12px;
+  color: #666;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    gap: 10px;
+    padding: 15px;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .posts-section,s
+  .followers-posts-section {
+    padding: 20px;
+  }
+
+  .post-media img,
+  .post-media iframe {
+    width: 100%; /* Ensures full width on mobile */
+    min-height: 300px; /* Adjust height for smaller screens */
+  }
 }

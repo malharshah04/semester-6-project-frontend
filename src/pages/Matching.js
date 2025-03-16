@@ -189,15 +189,24 @@ const Matchmaking = () => {
                    
                     <Link to="/chatrooms" className="nav-item">Chatrooms</Link>
                     <Link to="/courses" className="nav-item">Courses</Link>
-                   
+                    <Link to="/createpost" className="nav-item">Create/Manage</Link>
                 </div>
-                <div className="profile-section" ref={dropdownRef} onClick={() => setDropdownOpen(!dropdownOpen)}>
-                    <FaUserCircle className="user-icon" />
-                    <span className="user-name">{userData?.name || "User"}</span>
-                    <div className={`dropdown-menu ${dropdownOpen ? "active" : ""}`}>
-                        <button onClick={handleLogout} className="dropdown-item logout-btn">Logout</button>
-                    </div>
-                </div>
+                <div
+                         className="profile-section"
+                         onClick={() => setDropdownOpen(!dropdownOpen)}
+                         ref={dropdownRef}
+                       >
+                         <FaUserCircle className="user-icon" />
+                         <span className="user-name">{userData?.name}</span>
+               
+                         {dropdownOpen && (
+                           <div className="dropdown-menu">
+                             <button onClick={handleLogout} className="dropdown-item logout-btn">
+                               Logout
+                             </button>
+                           </div>
+                         )}
+                       </div>
             </nav>
 
             {loading ? (

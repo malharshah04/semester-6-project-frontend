@@ -269,6 +269,7 @@ function Chatrooms() {
                     <Link to="/profile" className={`nav-item ${location.pathname === "/profile" ? "active" : ""}`}>Profile</Link>
                     <Link to="/courses" className={`nav-item ${location.pathname === "/courses" ? "active" : ""}`}>Courses</Link>
                     <Link to="/matching" className={`nav-item ${location.pathname === "/matching" ? "active" : ""}`}>Matching</Link>
+                    <Link to="/createpost" className={`nav-item ${location.pathname === "/createpost" ? "active" : ""}`}>Create/Manage</Link>
                     {/* Profile Dropdown */}
                     <div className="profile-section" ref={dropdownRef}>
                         <FaUserCircle className="user-icon" onClick={() => setDropdownOpen(!dropdownOpen)} />

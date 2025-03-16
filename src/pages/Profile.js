@@ -562,17 +562,23 @@ function Profile() {
                     <Link to="/chatrooms" className="nav-item">Chatrooms</Link>
                     <Link to="/courses" className="nav-item">Courses</Link>
                     <Link to="/matching" className="nav-item">Matchmaking</Link>
+                    <Link to="/createpost" className="nav-item">Create/Manage</Link>
                     <div
-                        className="profile-section"
-                        onClick={() => setDropdownOpen(!dropdownOpen)}
-                        ref={dropdownRef}
-                    >
-                        <FaUserCircle className="user-icon" />
-                        <span className="user-name">{user?.name || "User"}</span>
-                        <div className={`dropdown-menu ${dropdownOpen ? 'active' : ''}`}>
-                            <button onClick={handleLogout} className="dropdown-item logout-btn">Logout</button>
-                        </div>
-                    </div>
+                              className="profile-section"
+                              onClick={() => setDropdownOpen(!dropdownOpen)}
+                              ref={dropdownRef}
+                            >
+                              <FaUserCircle className="user-icon" />
+                              <span className="user-name">{user?.name}</span>
+                    
+                              {dropdownOpen && (
+                                <div className="dropdown-menu">
+                                  <button onClick={handleLogout} className="dropdown-item logout-btn">
+                                    Logout
+                                  </button>
+                                </div>
+                              )}
+                            </div>
                 </div>
                 </nav>}
 
