@@ -34,7 +34,7 @@ const Matchmaking = () => {
 
         try {
             const response = await axios.get(
-                `https://semester-6-project-backend.onrender.com/api/users/matchmaking/${email}`,
+                `http://localhost:5000/api/users/matchmaking/${email}`,
                 { headers: { Authorization: `Bearer ${token}` } }
             );
 
@@ -51,7 +51,7 @@ const Matchmaking = () => {
 
                     setUserLocation([lat, lng]);
 
-                    axios.put(`https://semester-6-project-backend.onrender.com/api/users/email/${email}`, {
+                    axios.put(`http://localhost:5000/api/users/email/${email}`, {
                         location: { lat, lng }
                     }, {
                         headers: { Authorization: `Bearer ${token}` }
@@ -86,7 +86,7 @@ const Matchmaking = () => {
 
         try {
             const response = await axios.get(
-                `https://semester-6-project-backend.onrender.com/api/users/search-area-api/${searchArea}`
+                `http://localhost:5000/api/users/search-area-api/${searchArea}`
             );
             console.log("Search API Response:", response.data); // Debug API response
 
@@ -122,7 +122,7 @@ const Matchmaking = () => {
 
             // Send the follow request
             const response = await axios.post(
-                `https://semester-6-project-backend.onrender.com/api/users/send-follow-request`,
+                `http://localhost:5000/api/users/send-follow-request`,
                 {
                     currentUserId,
                     otherUserId,

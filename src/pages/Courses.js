@@ -27,7 +27,7 @@ function Courses() {
     }
 
     try {
-      const response = await axios.get(`https://semester-6-project-backend.onrender.com/api/users/email/${email}`, {
+      const response = await axios.get(`http://localhost:5000/api/users/email/${email}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
 
@@ -47,7 +47,7 @@ function Courses() {
   const fetchVideos = async () => {
     try {
       console.log("📡 Fetching videos from server...");
-      const response = await axios.get("https://semester-6-project-backend.onrender.com/api/videos");
+      const response = await axios.get("http://localhost:5000/api/videos");
 
       if (response.data.success) {
         setVideos(response.data.videos);

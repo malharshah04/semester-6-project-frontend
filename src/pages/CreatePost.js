@@ -35,7 +35,7 @@ const CreatePost = () => {
 
       try {
         const response = await axios.get(
-          `https://semester-6-project-backend.onrender.com/api/users/email/${email}`,
+          `http://localhost:5000/api/users/email/${email}`,
           {
             headers: { Authorization: `Bearer ${token}` },
           }
@@ -74,7 +74,7 @@ const CreatePost = () => {
         console.log("Extracted email:", email); // Debugging log
   
         const response = await axios.get(
-          `https://semester-6-project-backend.onrender.com/api/users/email/${email}/posts`
+          `http://localhost:5000/api/users/email/${email}/posts`
         );
   
         // Ensure the response contains the `posts` array
@@ -150,7 +150,7 @@ const CreatePost = () => {
   
       // Toggle like for the post
       const response = await axios.post(
-        `https://semester-6-project-backend.onrender.com/api/users/email/${email}/like-post`,
+        `http://localhost:5000/api/users/email/${email}/like-post`,
         {
           postId: postId,
         }
@@ -201,7 +201,7 @@ const CreatePost = () => {
   
       // Add the comment to the post
       const response = await axios.post(
-        `https://semester-6-project-backend.onrender.com/api/users/email/${email}/add-comment`,
+        `http://localhost:5000/api/users/email/${email}/add-comment`,
         {
           postId: postId,
           comment: post.newComment,
@@ -248,7 +248,7 @@ const CreatePost = () => {
       const email = userData.email;
   
       const response = await axios.post(
-        `https://semester-6-project-backend.onrender.com/api/users/email/${email}/upload-file`,
+        `http://localhost:5000/api/users/email/${email}/upload-file`,
         {
           file: file.file, // Base64-encoded file
           fileName: file.fileName, // File name
@@ -280,7 +280,7 @@ const CreatePost = () => {
     
         const email = userData.email;
       const response = await axios.post(
-        `https://semester-6-project-backend.onrender.com/api/users/email/${email}/preview-post`,
+        `http://localhost:5000/api/users/email/${email}/preview-post`,
         {
           filePath: filePath,
         }
@@ -332,7 +332,7 @@ const CreatePost = () => {
   
     try {
       await axios.post(
-        `https://semester-6-project-backend.onrender.com/api/users/email/${email}/create-post`,
+        `http://localhost:5000/api/users/email/${email}/create-post`,
         {
           filePath: filePath,
           description: description,
@@ -343,7 +343,7 @@ const CreatePost = () => {
       alert("Post created successfully!");
       // Refresh the feed after posting
       const response = await axios.get(
-        `https://semester-6-project-backend.onrender.com/api/users/email/${email}/posts`
+        `http://localhost:5000/api/users/email/${email}/posts`
       );
       setPosts(response.data);
     } catch (error) {

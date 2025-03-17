@@ -30,7 +30,7 @@ function User() {
       try {
         // Fetch user details by email
         const userResponse = await axios.get(
-          `https://semester-6-project-backend.onrender.com/api/users/email/${email}`,
+          `http://localhost:5000/api/users/email/${email}`,
           {
             headers: { Authorization: `Bearer ${token}` },
           }
@@ -42,7 +42,7 @@ function User() {
 
         // Fetch posts for the user
         const postsResponse = await axios.get(
-          `https://semester-6-project-backend.onrender.com/api/users/email/${email}/posts`,
+          `http://localhost:5000/api/users/email/${email}/posts`,
           {
             headers: { Authorization: `Bearer ${token}` },
           }
@@ -56,7 +56,7 @@ function User() {
 
         // Fetch followers
         const followersResponse = await axios.get(
-          `https://semester-6-project-backend.onrender.com/api/users/email/${email}/all`, // Assuming this endpoint returns followers
+          `http://localhost:5000/api/users/email/${email}/all`, // Assuming this endpoint returns followers
           {
             headers: { Authorization: `Bearer ${token}` },
           }
@@ -73,7 +73,7 @@ console.log(followerIds);
           const promises = followerIds.map(async (userId) => {
             try {
               const userResponse = await axios.get(
-                `https://semester-6-project-backend.onrender.com/api/users/${userId}`,
+                `http://localhost:5000/api/users/${userId}`,
                 {
                   headers: { Authorization: `Bearer ${token}` },
                 }
@@ -84,7 +84,7 @@ console.log(followerIds);
 
                 // Fetch posts for the follower using the email
                 const followerPostsResponse = await axios.get(
-                  `https://semester-6-project-backend.onrender.com/api/users/email/${followerEmail}/posts`,
+                  `http://localhost:5000/api/users/email/${followerEmail}/posts`,
                   {
                     headers: { Authorization: `Bearer ${token}` },
                   }
@@ -154,7 +154,7 @@ console.log(followerIds);
 
     try {
       await axios.post(
-        `https://semester-6-project-backend.onrender.com/api/users/email/${email}/like-post`,
+        `http://localhost:5000/api/users/email/${email}/like-post`,
         { postId },
         {
           headers: { Authorization: `Bearer ${token}` },
@@ -207,7 +207,7 @@ console.log(followerIds);
 
       // Add the comment to the post
       const response = await axios.post(
-        `https://semester-6-project-backend.onrender.com/api/users/email/${email}/add-comment`,
+        `http://localhost:5000/api/users/email/${email}/add-comment`,
         {
           postId: postId,
           comment: post.newComment,

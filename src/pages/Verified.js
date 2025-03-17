@@ -39,7 +39,7 @@ function Verified() {
 
   const fetchDocuments = async () => {
     try {
-      const response = await axios.get("https://semester-6-project-backend.onrender.com/api/admin/fetch-documents");
+      const response = await axios.get("http://localhost:5000/api/admin/fetch-documents");
       if (response.data.success) {
         setDocuments(response.data.documents);
       }
@@ -50,7 +50,7 @@ function Verified() {
 
   const handleVerify = async (email) => {
     try {
-      const response = await axios.post("https://semester-6-project-backend.onrender.com/api/admin/verify-document", { email });
+      const response = await axios.post("http://localhost:5000/api/admin/verify-document", { email });
 
       if (response.data.success) {
         alert("✅ Document Verified!");
