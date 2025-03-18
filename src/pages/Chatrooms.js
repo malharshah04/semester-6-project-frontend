@@ -631,7 +631,10 @@ const renderMessages = () => {
       {/* Display Skills in Global Mode */}
       {chatMode === "global" && (
         <div className="skills-list">
-          <h3>Skills</h3>
+          <h3>Skills
+            
+          </h3>
+          
           {skills.length === 0 ? (
             <div className="no-skills">No skills available</div>
           ) : (
@@ -642,6 +645,7 @@ const renderMessages = () => {
                 onClick={() => setSelectedSkill(skill)}
               >
                 <FaGlobe className="skill-icon" />
+                
                 <span className="skill-name">{skill}</span>
               </div>
             ))

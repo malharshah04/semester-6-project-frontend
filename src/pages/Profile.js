@@ -717,6 +717,8 @@ const handleRemoveFollowRequest = async (requesterId) => {
             <div className="profile-content">
                 <div className="profile-details">
                     <h2>Profile</h2>
+                    <p></p>
+                    <p></p>
                     <img src={user?.profilePicture || "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png"} alt="Profile" className="profile-pic" />
                     <div className="social-counts">
                         <p>Followers: {followersDetails.length}</p>
@@ -724,7 +726,7 @@ const handleRemoveFollowRequest = async (requesterId) => {
                         <p>Requests: {followRequestsReceived.length}</p>
                     </div>
                     {/* Social Tables */}
-                    // Inside the social-tables section of the return statement
+                   
 <div className="social-tables">
     <h3>Followers</h3>
     {followersDetails && followersDetails.length > 0 ? (
@@ -828,7 +830,7 @@ const handleRemoveFollowRequest = async (requesterId) => {
 
                 <div className="update-profile">
                     <h1>Update Profile</h1>
-
+<p></p><h3></h3>
                     <div className="progress-container">
                         <h3>Profile Completion</h3>
                         <div className="progress-bar">
