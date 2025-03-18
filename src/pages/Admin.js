@@ -5,7 +5,7 @@ import { FaUserCircle } from 'react-icons/fa';
 import io from 'socket.io-client';
 import './Admin.css'; // Import the separate CSS file
 
-const socket = io('https://semester-6-project-backend.onrender.com');
+const socket = io('https://semester-6-project-backend.onrender.com/');
 
 function Admin() {
   const [users, setUsers] = useState([]);

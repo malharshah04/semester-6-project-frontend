@@ -25,47 +25,53 @@ const Matchmaking = () => {
     const fetchUserDataAndMatches = async () => {
         const token = localStorage.getItem("token");
         const email = JSON.parse(localStorage.getItem("userData"))?.email;
-
+    
         if (!token || !email) {
             console.error("No token or email found.");
             navigate("/login");
             return;
         }
-
+    
         try {
             const response = await axios.get(
-                `https://semester-6-project-backend.onrender.com/api/users/matchmaking/${email}`,
+                `https://semester-6-project-backend.onrender.com/api/users/matchmaking/${email}`, // ✅ Removed incorrect backtick
                 { headers: { Authorization: `Bearer ${token}` } }
             );
-
+    
             console.log("User Data:", response.data.user); // Debug user data
             console.log("Nearby Users:", response.data.nearbyUsers); // Debug nearby users
-
+    
             setUserData(response.data.user);
             setNearbyUsers(response.data.nearbyUsers);
-
+    
             if (navigator.geolocation) {
-                navigator.geolocation.getCurrentPosition((position) => {
-                    const lat = position.coords.latitude;
-                    const lng = position.coords.longitude;
-
-                    setUserLocation([lat, lng]);
-
-                    axios.put(`https://semester-6-project-backend.onrender.com/api/users/email/${email}`, {
-                        location: { lat, lng }
-                    }, {
-                        headers: { Authorization: `Bearer ${token}` }
-                    })
-                        .then((response) => console.log("Location updated:", response.data))
-                        .catch((error) => console.error("Error updating location:", error));
-
-                    if (mapRef.current) {
-                        mapRef.current.flyTo([lat, lng], mapRef.current.getZoom());
+                navigator.geolocation.getCurrentPosition(
+                    async (position) => {
+                        const lat = position.coords.latitude;
+                        const lng = position.coords.longitude;
+    
+                        setUserLocation([lat, lng]);
+    
+                        try {
+                            const locationUpdate = await axios.put(
+                                `https://semester-6-project-backend.onrender.com/api/users/email/${email}`,
+                                { location: { lat, lng } },
+                                { headers: { Authorization: `Bearer ${token}` } } // ✅ Correct placement of headers
+                            );
+                            console.log("Location updated:", locationUpdate.data);
+                        } catch (error) {
+                            console.error("Error updating location:", error);
+                        }
+    
+                        if (mapRef.current) {
+                            mapRef.current.flyTo([lat, lng], mapRef.current.getZoom());
+                        }
+                    },
+                    (error) => {
+                        console.error("Error fetching location:", error);
+                        setUserLocation([19.076, 72.8777]); // Default to Mumbai
                     }
-                }, (error) => {
-                    console.error("Error fetching location:", error);
-                    setUserLocation([19.076, 72.8777]); // Default to Mumbai
-                });
+                );
             } else {
                 setUserLocation([19.076, 72.8777]); // Default to Mumbai
             }
@@ -76,6 +82,7 @@ const Matchmaking = () => {
             setLoading(false);
         }
     };
+    
 
     const handleSearch = async () => {
         console.log("Search Area:", searchArea); // Debug search input
@@ -86,7 +93,7 @@ const Matchmaking = () => {
 
         try {
             const response = await axios.get(
-                `https://semester-6-project-backend.onrender.com/api/users/search-area-api/${searchArea}`
+                `/api/users/search-area-api/${searchArea}`
             );
             console.log("Search API Response:", response.data); // Debug API response
 
@@ -197,7 +204,7 @@ const Matchmaking = () => {
                     <button className="navbar-link logout-button" onClick={() => {
                                 localStorage.removeItem('userData');
                                 navigate('/login');
-                              }}> {userData.name} | Logout</button>
+                              }}> {userData?.name} | Logout</button>
                   </div>
             </nav>
 
