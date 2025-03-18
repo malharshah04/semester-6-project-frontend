@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Routes, Route, Navigate } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import LoadingScreen from './pages/LoadingScreen';
 import Home from './pages/Home';
 import About from './pages/About';
 import Features from './pages/Features';
@@ -13,18 +14,13 @@ import Chatroom from './pages/Chatrooms';
 import Courses from './pages/Courses';
 import NotFound from './pages/NotFound';
 import Matching from './pages/Matching';
-import Verified from './pages/Verified'; // ✅ Import Verified Page
+import Verified from './pages/Verified';
 import CreatePost from './pages/CreatePost';
 
-// Add this route under User Routes
-
-
-// Function to check if user is authenticated (Token-Based Authentication)
 const isAuthenticated = () => {
   return !!localStorage.getItem('token');
 };
 
-// Function to get user role from localStorage
 const getUserRole = () => {
   try {
     const userData = JSON.parse(localStorage.getItem('userData'));
@@ -34,7 +30,6 @@ const getUserRole = () => {
   }
 };
 
-// Protected Route Component (for Authentication & Role-Based Access)
 const ProtectedRoute = ({ children, requiredRole }) => {
   const [authStatus, setAuthStatus] = useState({
     isAuthenticated: false,
@@ -65,96 +60,116 @@ const ProtectedRoute = ({ children, requiredRole }) => {
 };
 
 function App() {
+  const location = useLocation(); // ✅ Get current path
+  const [loading, setLoading] = useState(localStorage.getItem('hasLoaded') ? false : true); // ✅ Check if loaded before
+
+  useEffect(() => {
+    if (loading) {
+      setTimeout(() => {
+        setLoading(false);
+        localStorage.setItem('hasLoaded', 'true'); // ✅ Store flag to prevent replaying video
+      }, 5000); // Adjust time based on video length
+    }
+  }, [loading]);
+
   return (
     <Routes>
-      {/* 🔹 Public Routes */}
-      <Route path="/" element={<Home />} />
-      <Route path="/about" element={<About />} />
-      <Route path="/features" element={<Features />} />
-      <Route path="/login" element={<Login />} />
-      <Route path="/signup" element={<Signup />} />
+      {/* ✅ Only show LoadingScreen when first visiting `/` */}
+      {loading && location.pathname === '/' ? (
+        <Route path="/" element={<LoadingScreen />} />
+      ) : (
+        <>
+          {/* Public Routes */}
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/features" element={<Features />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/signup" element={<Signup />} />
 
-      {/* 🔹 User Routes */}
-      <Route
-        path="/user"
-        element={
-          <ProtectedRoute requiredRole="user">
-            <User />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/profile"
-        element={
-          <ProtectedRoute requiredRole="user">
-            <Profile />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-  path="/createpost"
-  element={
-    <ProtectedRoute requiredRole="user">
-      <CreatePost />
-    </ProtectedRoute>
-  }
-/>
-      
-      <Route
-        path="/chatrooms"
-        element={
-          <ProtectedRoute requiredRole="user">
-            <Chatroom />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/courses"
-        element={
-          <ProtectedRoute requiredRole="user">
-            <Courses />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/matching"
-        element={
-          <ProtectedRoute requiredRole="user">
-            <Matching />
-          </ProtectedRoute>
-        }
-      />
+          {/* User Routes */}
+          <Route
+            path="/user"
+            element={
+              <ProtectedRoute requiredRole="user">
+                <User />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/profile"
+            element={
+              <ProtectedRoute requiredRole="user">
+                <Profile />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/createpost"
+            element={
+              <ProtectedRoute requiredRole="user">
+                <CreatePost />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/chatrooms"
+            element={
+              <ProtectedRoute requiredRole="user">
+                <Chatroom />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/courses"
+            element={
+              <ProtectedRoute requiredRole="user">
+                <Courses />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/matching"
+            element={
+              <ProtectedRoute requiredRole="user">
+                <Matching />
+              </ProtectedRoute>
+            }
+          />
 
-      {/* 🔹 Admin Routes */}
-      <Route
-        path="/admin"
-        element={
-          <ProtectedRoute requiredRole="admin">
-            <Admin />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/managereport"
-        element={
-          <ProtectedRoute requiredRole="admin">
-            <ManageReport />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/verified"
-        element={
-          <ProtectedRoute requiredRole="admin">
-            <Verified /> {/* ✅ Added Verified Page */}
-          </ProtectedRoute>
-        }
-      />
+          {/* Admin Routes */}
+          <Route
+            path="/admin"
+            element={
+              <ProtectedRoute requiredRole="admin">
+                <Admin />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/managereport"
+            element={
+              <ProtectedRoute requiredRole="admin">
+                <ManageReport />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/verified"
+            element={
+              <ProtectedRoute requiredRole="admin">
+                <Verified />
+              </ProtectedRoute>
+            }
+          />
 
-      {/* 🔹 Handle 404 Not Found */}
-      <Route path="*" element={<NotFound />} />
+  <Route path="/loading" element={<LoadingScreen />} /> {/* ✅ Add LoadingScreen route */}
+  <Route path="/" element={<Home />} />
+
+          {/* 404 Not Found */}
+          <Route path="*" element={<NotFound />} />
+        </>
+      )}
     </Routes>
-    
   );
 }
 

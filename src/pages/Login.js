@@ -10,8 +10,11 @@ function Login() {
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
   const [countdown, setCountdown] = useState(0);
+   const [passwordVisible, setPasswordVisible] = useState(false);
   const navigate = useNavigate();
-
+  const togglePasswordVisibility = () => {
+    setPasswordVisible(!passwordVisible);
+  };
   // Add floating elements for extra craziness
   useEffect(() => {
     const createFloatingElement = () => {
@@ -171,16 +174,30 @@ function Login() {
                 className="input-field" 
               />
             </div>
-            <div className="form-group">
+            <div className="password-input-container">
+              <div className='form-group'>
               <label>Password:</label>
               <input 
-                type="password" 
+              type={passwordVisible ? "text" : "password"}
+                
                 value={password} 
                 onChange={(e) => setPassword(e.target.value)} 
                 required 
                 placeholder="Enter your password" 
                 className="input-field" 
-              />
+              /></div>
+              <button 
+                  type="button" 
+                  className="password-toggle-btn"
+                  onClick={togglePasswordVisibility}
+                  aria-label={passwordVisible ? "Hide password" : "Show password"}
+                >
+                  {passwordVisible ? (
+                    <span className="hide-password-icon">Hide</span>
+                  ) : (
+                    <span className="show-password-icon">Show</span>
+                  )}
+                </button> 
             </div>
             <button type="submit" className="login-button">Login</button>
           </form>

@@ -357,7 +357,7 @@ function Profile() {
                 `https://semester-6-project-backend.onrender.com/api/users/remove-follower`,
                 {
                     userEmail: email,
-                    followerId: followerId,
+                    followerId: followerId,  // 🔥 Fix: Use "followerId" instead of "otherUserId"
                 },
                 {
                     headers: {
@@ -375,6 +375,7 @@ function Profile() {
             alert("❌ Failed to remove follower.");
         }
     };
+    
     
 
 // Handle removing a following

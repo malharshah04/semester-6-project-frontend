@@ -167,9 +167,9 @@ function Signup() {
                   aria-label={passwordVisible ? "Hide password" : "Show password"}
                 >
                   {passwordVisible ? (
-                    <span className="hide-password-icon">Hide</span>
+                    <span className="hide-passwor">Hide</span>
                   ) : (
-                    <span className="show-password-icon">Show</span>
+                    <span className="show-passwor">Show</span>
                   )}
                 </button>
               </div>

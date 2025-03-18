@@ -61,7 +61,11 @@ body {
   left: 0;
   width: 100%;
   height: 100%;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cg fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath opacity='.5' d='M96 95h4v1h-4v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9zm-1 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm9-10v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm9-10v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm9-10v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  background-image: url('bg.png');
+  background-size: contain; /* ✅ Show full image without cropping */
+  background-position: center; /* ✅ Center the image */
+  background-repeat:repeat; /* ✅ Prevent repetition */
+  transform: scale(1.1); 
   z-index: -1;
 }
 
@@ -70,16 +74,16 @@ body {
   font-weight: 900;
   text-align: center;
   margin: 30px 0;
-  background: linear-gradient(to right,#8e0e00, #1f1c18);
+  background: linear-gradient(90deg, #2d3748 0%, #2d3748 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   text-transform: uppercase;
   letter-spacing: 8px;
-  animation: textGlow 3s infinite, pulse 4s infinite;
+  
   transform-style: preserve-3d;
   position: relative;
-  text-shadow: 0 0 20px rgba(74, 144, 226, 0.8);
+ 
 }
 
 .features-title::before {
@@ -119,27 +123,7 @@ body {
   /* Removed the float animation */
 }
 
-.feature-section:nth-child(odd) {
-  transform-origin: left center;
-  /* Removed animation-duration */
-}
 
-.feature-section:nth-child(even) {
-  transform-origin: right center;
-  /* Removed animation-duration */
-}
-
-.feature-section::before {
-  content: "";
-  position: absolute;
-  top: -150%;
-  left: -50%;
-  width: 200%;
-  height: 200%;
-  background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
-  transform: rotate(45deg);
-  transition: all 0.7s;
-}
 
 .feature-section h2 {
   font-size: 2.5rem;
@@ -194,26 +178,7 @@ body {
 }
 
 /* Hover Effect for Feature Section Boxes */
-.feature-section:hover {
-  transform: translateZ(50px) rotate(5deg) scale(1.1);
-  background: linear-gradient(135deg, rgba(0, 0, 0, 0.8), rgba(76, 0, 130, 0.8));
-  box-shadow: 0 0 50px rgba(255, 0, 255, 0.8);
-  z-index: 10;
-}
 
-.feature-section:hover::before {
-  top: -50%;
-  left: -100%;
-}
-
-.feature-section:hover h2 {
-  color: #ff00ff;
-  animation: textGlow 2s infinite;
-}
-
-.feature-section:hover p {
-  color: #ffffff;
-}
 
 /* Feature Highlight */
 .feature-highlight {
@@ -284,29 +249,23 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: rgba(0, 0, 0, 0.8);
+  background: #ECF0F1; /* ✅ Fixed solid color */
   border-radius: 30px;
   margin-bottom: 30px;
-  border: 2px solid;
-  border-image: linear-gradient(90deg, #ff00);/* Navbar styling (continued) */
-    box-shadow: 0 0 20px rgba(255, 0, 255, 0.5);
-    backdrop-filter: blur(10px);
-    position: relative;
-    z-index: 100;
-  }
-  
-  .navbar::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(45deg, transparent 20%, rgba(255, 255, 255, 0.1), transparent 80%);
-    animation: gradientShift 3s infinite;
-    z-index: -1;
-    border-radius: 30px;
-  }
+  border: 2px solid #ECF0F1; /* ✅ Fixed solid border */
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1); /* ✅ Subtle shadow */
+  backdrop-filter: none; /* ✅ Removed blur effect */
+  position: fixed; /* ✅ Stays at the top */
+  top: 0;
+  left: 0;
+  z-index: 1000; /* ✅ Ensure it stays above all elements */
+}
+
+/* ✅ Remove animated gradient effect */
+.navbar::before {
+  display: none;
+}
+
   
   .navbar-items {
     display: flex;

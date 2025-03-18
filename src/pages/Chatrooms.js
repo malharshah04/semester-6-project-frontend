@@ -306,27 +306,33 @@ function Chatrooms() {
 
     /** 📩 Fetch user data on mount */
     useEffect(() => {
-        fetchUserData();
-        fetchUserId(); // This will fetch followers after setting user ID
-        
-        const savedChatMode = localStorage.getItem("chatMode");
-        if (savedChatMode) {
-            setChatMode(savedChatMode);
-            // If chat mode is global, fetch global messages
-            if (savedChatMode === "global") {
-                fetchGlobalMessages();
-            }
-        } else {
-            // Default to global chat if no mode is saved
-            fetchGlobalMessages();
-        }
-        
-        const savedFollowerId = localStorage.getItem("selectedFollowerId");
-        if (savedFollowerId) {
-            setSelectedFollowerId(savedFollowerId);
-        }
-    }, []);
-
+      fetchUserData();
+      fetchUserId(); // This will also fetch followers after setting user ID
+  
+      // ✅ Default to Global Chat
+      setChatMode("global");
+  
+      // ✅ Fetch and Select First Available Skill Automatically
+      const fetchInitialSkills = async () => {
+          try {
+              console.log("🌍 Fetching skills...");
+              const token = localStorage.getItem("token");
+              const response = await axios.get("https://semester-6-project-backend.onrender.com/api/skills", {
+                  headers: { Authorization: `Bearer ${token}` },
+              });
+  
+              const availableSkills = response.data.skills || [];
+              setSkills(availableSkills);
+  
+              
+          } catch (error) {
+              console.error("❌ Error fetching skills:", error);
+          }
+      };
+  
+      fetchInitialSkills(); // ✅ Fetch skills on mount
+  }, []);
+  
     // Set up a polling interval to refresh followers list
     useEffect(() => {
         if (selectedFollowerId) {

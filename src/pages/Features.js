@@ -4,9 +4,13 @@ import './Features.css';
 
 function Features() {
   return (
+    
     <div className="features-container">
       {/* Navbar from About.js */}
       <nav className="navbar about-navbar">
+         <Link to="/loading">
+                <img src="/brand.png" alt="Brand Logo" className="brand-logo" />
+              </Link>
         <div className="navbar-items">
           <Link to="/" className="navbar-link">Home</Link>
           <Link to="/about" className="navbar-link">About</Link>

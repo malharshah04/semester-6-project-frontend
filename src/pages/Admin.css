@@ -10,7 +10,7 @@
 .navbar {
     display: flex;
     justify-content: space-between;
-    background: linear-gradient(90deg, #ff00cc 0%, #333399 100%);
+    background: linear-gradient(90deg, #efc01 0%, #333399 100%);
     padding: 1rem;
     color: white;
     position: fixed;

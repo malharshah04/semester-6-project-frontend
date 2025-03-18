@@ -16,19 +16,51 @@ body {
 }
 
 /* Navbar */
+/* ✅ Updated Navbar */
 .navbar {
-  background-color: rgba(45, 55, 72, 0.95);
-  display: grid;
-  grid-template-columns: 1fr 2fr 1fr;
+  display: flex;
   align-items: center;
+  justify-content: space-between;
   padding: 15px 30px;
-  position: fixed;
-  width: 100%;
-  top: 0;
-  z-index: 1000;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  box-sizing: border-box;
-  backdrop-filter: blur(10px);
+  background: #ecf0f1; /* ✅ Changed to fixed color */
+  position: fixed; /* ✅ Navbar stays fixed */
+  width: 100%; /* ✅ Full width */
+  top: 0; /* ✅ Sticks to the top */
+  left: 0;
+  z-index: 1000; /* ✅ Ensures it stays above other content */
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+
+/* ✅ Style the Brand Image */
+.navbar-left {
+  display: flex;
+  align-items: center;
+}
+
+/* ✅ Brand Logo Styles */
+/* ✅ Brand Logo Styles */
+.brand-logo {
+  height: 50px; /* Adjust size */
+  width: auto;
+  margin-right: 15px; /* Spacing */
+  padding-left: 20px; /* ✅ Added left padding */
+  transform: scale(3); /* ✅ Always zoomed in */
+  transition: transform 0.3s ease-in-out; /* Smooth effect */
+}
+
+
+
+/* ✅ Style Navbar Items */
+.navbar-items {
+  display: flex;
+  gap: 20px;
+}
+
+/* ✅ Auth Buttons */
+.auth-buttons {
+  display: flex;
+  gap: 15px;
 }
 
 /* Logo */
@@ -95,16 +127,18 @@ body {
   text-decoration: none;
   transition: all 0.3s ease;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  background: linear-gradient(45deg, #ff3366, #ff6633);
 }
 
 .login-btn {
-  background-color: transparent;
+ 
+  background: linear-gradient(45deg, #ff3366, #ff6633);
   border: 2px solid #4fd1c5;
   color: #4fd1c5;
 }
 
 .signup-btn {
-  background-color: #4fd1c5;
+  background: linear-gradient(45deg, #ff3366, #ff6633);
   color: white;
   border: 2px solid #4fd1c5;
 }
@@ -131,7 +165,15 @@ body {
   position: relative;
   border-bottom: none;
   overflow: hidden;
+
+  /* ✅ Updated Background Image */
+  background-image: url('bg.png');
+  background-size: contain; /* ✅ Show full image without cropping */
+  background-position: center; /* ✅ Center the image */
+  background-repeat:repeat; /* ✅ Prevent repetition */
+  transform: scale(1.1); /* ✅ Zoom out the image */
 }
+
 
 .hero-section:before {
   content: '';
@@ -147,7 +189,7 @@ body {
   font-size: 4rem;
   font-weight: 800;
   margin-bottom: 1.5rem;
-  background: linear-gradient(90deg, #2d3748 0%, #4fd1c5 100%);
+  background: linear-gradient(90deg, #2d3748 0%,#2d3748 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   text-shadow: none;
@@ -217,6 +259,7 @@ body {
   background: linear-gradient(135deg, #fff 0%, #f7fafc 100%);
   padding: 100px 20px;
   text-align: center;
+  
 }
 
 .section-title {

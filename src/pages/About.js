@@ -6,10 +6,15 @@ function About() {
   return (
     <div className="about-page">
       <nav className="navbar about-navbar">
+      <Link to="/loading">
+                  <img src="/brand.png" alt="Brand Logo" className="brand-logo" />
+                </Link> 
         <div className="navbar-items">
-          <Link to="/" className="navbar-link">Home</Link>
-          <Link to="/about" className="navbar-link active">About</Link>
-          <Link to="/features" className="navbar-link">Features</Link>
+           
+               <Link to="/" className="navbar-link">Home</Link>
+               <Link to="/about" className="navbar-link">About</Link>
+               <Link to="/features" className="navbar-link">Features</Link>
+             
         </div>
         <div className="auth-buttons">
           <Link to="/login" className="login-btn">Login</Link>

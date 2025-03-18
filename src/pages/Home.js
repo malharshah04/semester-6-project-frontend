@@ -31,16 +31,24 @@ function Home() {
 
   return (
     <div className="home-container">
-      <nav className={`navbar ${isScrolled ? 'scrolled' : ''}`}>
-        <div className="navbar-items">
-          <Link to="/" className="navbar-link">Home</Link>
-          <Link to="/about" className="navbar-link">About</Link>
-          <Link to="/features" className="navbar-link">Features</Link>
-        </div>
-        <div className="auth-buttons">
-          <Link to="/login" className="login-btn">Login</Link>
-          <Link to="/signup" className="signup-btn">Sign Up</Link>
-        </div>
+  <nav className={`navbar ${isScrolled ? 'scrolled' : ''}`}>
+    <div className="navbar-left">
+      {/* ✅ Add Brand Image */}
+      <Link to="/loading">
+        <img src="/brand.png" alt="Brand Logo" className="brand-logo" />
+      </Link>
+    </div>
+    <div className="navbar-items">
+      <Link to="/" className="navbar-link">Home</Link>
+      <Link to="/about" className="navbar-link">About</Link>
+      <Link to="/features" className="navbar-link">Features</Link>
+    </div>
+    <div className="auth-buttons">
+      <Link to="/login" className="login-btn">Login</Link>
+      <Link to="/signup" className="signup-btn">Sign Up</Link>
+    </div>
+  
+
       </nav>
 
       <HomeContent />

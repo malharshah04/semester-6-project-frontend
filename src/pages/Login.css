@@ -102,6 +102,7 @@
   overflow: hidden;
   z-index: 1;
   color: white;
+  transform: translateY(-5px);
 }
 
 .login-btn::before, .signup-btn::before {
@@ -118,7 +119,7 @@
 }
 
 .login-btn {
-  background: linear-gradient(45deg, #ff3366, #ff6633);
+  background: linear-gradient(45deg, #ff6b6b, #ff6b6b);
   box-shadow: 0 5px 15px rgba(255, 51, 102, 0.4);
 }
 
@@ -150,7 +151,7 @@
   justify-content: center;
   align-items: center;
   min-height: 100vh;
-  background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+  background:fixed #ECF0F1;
   background-size: 400% 400%;
   animation: backgroundShift 15s ease infinite;
   font-family: 'Poppins', sans-serif;
@@ -166,13 +167,8 @@
   position: absolute;
   width: 100%;
   height: 100%;
-  background: repeating-radial-gradient(
-    circle at 30% 30%,
-    rgba(255, 255, 255, 0.1) 0%,
-    rgba(255, 255, 255, 0.05) 10%,
-    rgba(255, 255, 255, 0) 20%
-  );
-  animation: pulse 8s infinite alternate;
+  background:fixed #ECF0F1;
+  
 }
 
 /* CRAZY Login Container */
@@ -215,7 +211,7 @@
   margin-bottom: 30px;
   position: relative;
   display: inline-block;
-  background: linear-gradient(90deg, #ff6b6b, #6b6bff, #6bff6b, #ff6bff);
+  background:fixed #00ccff;
   background-size: 300% 300%;
   animation: backgroundShift 5s ease infinite;
   -webkit-background-clip: text;
@@ -262,7 +258,7 @@ label {
   text-align: left;
   width: 100%;
   max-width: 360px;
-  background: linear-gradient(90deg, #6b6bff, #6bffff);
+  background: linear-gradient(90deg, #6b6bff, #6b6bff);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -320,38 +316,25 @@ label {
   border: none;
   border-radius: 50px;
   cursor: pointer;
-  background: linear-gradient(90deg, #ff6b6b, #ff6bff);
+  background: linear-gradient(90deg, #ff6b6b, #ff6b6b);
   background-size: 200%;
   color: white;
   text-transform: uppercase;
   letter-spacing: 2px;
   position: relative;
   overflow: hidden;
-  transition: all 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
-  box-shadow: 
-    0 10px 20px rgba(255, 107, 107, 0.4),
-    0 6px 6px rgba(0, 0, 0, 0.1),
-    0 0 0 2px rgba(255, 255, 255, 0.3);
-  animation: pulse 2s infinite;
-}
+ 
 
-.login-button::before {
-  content: '';
-  position: absolute;
-  top: -50%;
-  left: -50%;
-  width: 200%;
-  height: 200%;
-  background: linear-gradient(
-    45deg,
-    transparent,
-    rgba(255, 255, 255, 0.3),
-    transparent
-  );
-  transform: rotate(45deg);
-  animation: shine 3s infinite;
 }
-
+.show-password-icon, .hide-password-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding-top: 20px ;
+  color: #6b6bff;
+}
 @keyframes shine {
   0% {
     left: -50%;
@@ -427,19 +410,19 @@ label {
 
 /* CRAZY Success and Error Messages */
 .success-message {
-  color: #00ff00;
+  color: #000000;
   font-size: 1.1rem;
   margin-top: 15px;
-  text-shadow: 0 0 5px rgba(0, 255, 0, 0.5);
+
   font-weight: bold;
   position: relative;
-  animation: pulse 2s infinite;
+ 
   padding: 10px;
   border-radius: 10px;
   background: rgba(0, 255, 0, 0.1);
   backdrop-filter: blur(5px);
   -webkit-backdrop-filter: blur(5px);
-  box-shadow: 0 0 10px rgba(0, 255, 0, 0.3);
+ 
 }
 
 .error-message {
@@ -468,8 +451,8 @@ label {
 .redirect-countdown {
   font-size: 1.2rem;
   margin-top: 20px;
-  color: white;
-  text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+  color: rgb(0, 0, 0);
+ 
   display: flex;
   justify-content: center;
   align-items: center;
@@ -478,7 +461,7 @@ label {
 
 .redirect-countdown span {
   display: inline-block;
-  background: linear-gradient(90deg, #ff6b6b, #6b6bff);
+  background:black;
   color: white;
   border-radius: 50%;
   width: 30px;
@@ -569,9 +552,7 @@ label {
   100% { transform: rotateY(0) scale(1); opacity: 1; }
 }
 
-.login-container {
-  animation: spinIn 1.2s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
+
 
 /* CRAZY cursor effects */
 .login-button, .google-login-btn {
