@@ -37,7 +37,7 @@ function App() {
       setTimeout(() => {
         setShowLoading(false);
         sessionStorage.setItem('hasVisited', 'true');
-      }, 4000);
+      }, 2000);
     }
   }, [location.pathname]);
 
