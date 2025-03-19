@@ -17,153 +17,56 @@ import Matching from './pages/Matching';
 import Verified from './pages/Verified';
 import CreatePost from './pages/CreatePost';
 
-const isAuthenticated = () => {
-  return !!localStorage.getItem('token');
-};
-
-const getUserRole = () => {
-  try {
-    const userData = JSON.parse(localStorage.getItem('userData'));
-    return userData ? userData.role : null;
-  } catch (error) {
-    return null;
-  }
-};
-
-const ProtectedRoute = ({ children, requiredRole }) => {
-  const [authStatus, setAuthStatus] = useState({
-    isAuthenticated: false,
-    userRole: null,
-    isLoading: true,
-  });
-
-  useEffect(() => {
-    const checkAuth = () => {
-      const token = localStorage.getItem('token');
-      const userRole = getUserRole();
-
-      if (token && userRole) {
-        setAuthStatus({ isAuthenticated: true, userRole, isLoading: false });
-      } else {
-        setAuthStatus({ isAuthenticated: false, userRole: null, isLoading: false });
-      }
-    };
-
-    checkAuth();
-  }, []);
-
-  if (authStatus.isLoading) return <div>Loading...</div>;
-  if (!authStatus.isAuthenticated) return <Navigate to="/login" replace />;
-  if (requiredRole && authStatus.userRole !== requiredRole) return <Navigate to="/" replace />;
-
-  return children;
-};
-
 function App() {
-  const location = useLocation(); // ✅ Get current path
-  const [loading, setLoading] = useState(localStorage.getItem('hasLoaded') ? false : true); // ✅ Check if loaded before
+  const location = useLocation();
+  const [showLoading, setShowLoading] = useState(false);
 
   useEffect(() => {
-    if (loading) {
+    const fromImageClick = sessionStorage.getItem('playedFromImage');
+    const hasVisited = sessionStorage.getItem('hasVisited');
+
+    if (location.pathname === '/loading' && !fromImageClick) {
+      sessionStorage.removeItem('hasVisited'); // Allow re-accessing loading screen via hyperlink
+      setShowLoading(true);
       setTimeout(() => {
-        setLoading(false);
-        localStorage.setItem('hasLoaded', 'true'); // ✅ Store flag to prevent replaying video
-      }, 5000); // Adjust time based on video length
+        setShowLoading(false);
+        window.location.href = '/';
+      }, 4000);
+    } else if (!hasVisited && location.pathname === '/') {
+      setShowLoading(true);
+      setTimeout(() => {
+        setShowLoading(false);
+        sessionStorage.setItem('hasVisited', 'true');
+      }, 4000);
     }
-  }, [loading]);
+  }, [location.pathname]);
 
   return (
     <Routes>
-      {/* ✅ Only show LoadingScreen when first visiting `/` */}
-      {loading && location.pathname === '/' ? (
-        <Route path="/" element={<LoadingScreen />} />
+      {showLoading ? (
+        <Route path="*" element={<LoadingScreen />} />
       ) : (
         <>
           {/* Public Routes */}
           <Route path="/" element={<Home />} />
+          <Route path="/loading" element={<LoadingScreen />} />
           <Route path="/about" element={<About />} />
           <Route path="/features" element={<Features />} />
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<Signup />} />
 
           {/* User Routes */}
-          <Route
-            path="/user"
-            element={
-              <ProtectedRoute requiredRole="user">
-                <User />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/profile"
-            element={
-              <ProtectedRoute requiredRole="user">
-                <Profile />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/createpost"
-            element={
-              <ProtectedRoute requiredRole="user">
-                <CreatePost />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/chatrooms"
-            element={
-              <ProtectedRoute requiredRole="user">
-                <Chatroom />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/courses"
-            element={
-              <ProtectedRoute requiredRole="user">
-                <Courses />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/matching"
-            element={
-              <ProtectedRoute requiredRole="user">
-                <Matching />
-              </ProtectedRoute>
-            }
-          />
+          <Route path="/user" element={<User />} />
+          <Route path="/profile" element={<Profile />} />
+          <Route path="/createpost" element={<CreatePost />} />
+          <Route path="/chatrooms" element={<Chatroom />} />
+          <Route path="/courses" element={<Courses />} />
+          <Route path="/matching" element={<Matching />} />
 
           {/* Admin Routes */}
-          <Route
-            path="/admin"
-            element={
-              <ProtectedRoute requiredRole="admin">
-                <Admin />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/managereport"
-            element={
-              <ProtectedRoute requiredRole="admin">
-                <ManageReport />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/verified"
-            element={
-              <ProtectedRoute requiredRole="admin">
-                <Verified />
-              </ProtectedRoute>
-            }
-          />
-
-  <Route path="/loading" element={<LoadingScreen />} /> {/* ✅ Add LoadingScreen route */}
-  <Route path="/" element={<Home />} />
+          <Route path="/admin" element={<Admin />} />
+          <Route path="/managereport" element={<ManageReport />} />
+          <Route path="/verified" element={<Verified />} />
 
           {/* 404 Not Found */}
           <Route path="*" element={<NotFound />} />

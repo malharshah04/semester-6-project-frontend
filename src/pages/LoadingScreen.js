@@ -5,21 +5,27 @@ const LoadingScreen = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    // Redirect to Home after 5 seconds (or when video ends)
-    const timer = setTimeout(() => {
-      navigate('/');
-    }, 5000); // Adjust time based on video length
+    const hasPlayedFromImage = sessionStorage.getItem('playedFromImage');
 
-    return () => clearTimeout(timer);
+    if (!hasPlayedFromImage) {
+      sessionStorage.setItem('playedFromImage', 'true');
+    }
+
+    // Redirect to home after 4 seconds (reduce video time)
+    const timeout = setTimeout(() => {
+      navigate('/');
+    }, 2000); // Adjust video time if needed
+
+    return () => clearTimeout(timeout);
   }, [navigate]);
 
   return (
     <div style={{ width: '100vw', height: '100vh', overflow: 'hidden' }}>
       <video 
-        src="/loading.mp4" 
+        src="/loading.mp4#t=0,4" // Trim video to 4 seconds
         autoPlay 
         muted 
-        onEnded={() => navigate('/')}
+        playsInline
         style={{ width: '100%', height: '100%', objectFit: 'cover' }}
       />
     </div>
