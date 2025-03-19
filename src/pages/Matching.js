@@ -24,7 +24,8 @@ const Matchmaking = () => {
 
     const fetchUserDataAndMatches = async () => {
         const token = localStorage.getItem("token");
-        const email = JSON.parse(localStorage.getItem("userData"))?.email;
+        const userData = JSON.parse(localStorage.getItem("userData"));
+        const email = userData?.email;
     
         if (!token || !email) {
             console.error("No token or email found.");
@@ -32,71 +33,88 @@ const Matchmaking = () => {
             return;
         }
     
+        console.log("Fetching data for email:", email);
+        console.log("API URL:", `https://semester-6-project-backend.onrender.com/api/users/matchmaking/${email}`);
+        console.log("Authorization Header:", `Bearer ${token}`);
+    
+        // 🌍 Fetch user's location first
+        let userCoords = null;
+    
+        if (navigator.geolocation) {
+            try {
+                userCoords = await new Promise((resolve, reject) => {
+                    navigator.geolocation.getCurrentPosition(
+                        (position) => {
+                            const lat = position.coords.latitude;
+                            const lng = position.coords.longitude;
+                            console.log("Fetched Location:", lat, lng);
+                            resolve({ lat, lng });
+                        },
+                        (error) => {
+                            console.error("Error fetching location:", error);
+                            resolve({ lat: 19.076, lng: 72.8777 }); // Default to Mumbai
+                        }
+                    );
+                });
+    
+                setUserLocation([userCoords.lat, userCoords.lng]); // ✅ Set state correctly
+    
+                // 🔹 Update backend with location
+                await axios.put(
+                    `https://semester-6-project-backend.onrender.com/api/users/email/${email}`,
+                    { location: userCoords },
+                    { headers: { Authorization: `Bearer ${token}` } }
+                );
+    
+            } catch (error) {
+                console.error("Error updating location:", error.response?.data || error);
+            }
+        } else {
+            userCoords = { lat: 19.076, lng: 72.8777 };
+            setUserLocation([userCoords.lat, userCoords.lng]); // Default if geolocation fails
+        }
+    
+        // 🔹 Now fetch matchmaking data
         try {
             const response = await axios.get(
-                `https://semester-6-project-backend.onrender.com/api/users/matchmaking/${email}`, // ✅ Removed incorrect backtick
+                `https://semester-6-project-backend.onrender.com/api/users/matchmaking/${email}`,
                 { headers: { Authorization: `Bearer ${token}` } }
             );
     
-            console.log("User Data:", response.data.user); // Debug user data
-            console.log("Nearby Users:", response.data.nearbyUsers); // Debug nearby users
-    
+            console.log("API Response:", response.data);
             setUserData(response.data.user);
             setNearbyUsers(response.data.nearbyUsers);
-    
-            if (navigator.geolocation) {
-                navigator.geolocation.getCurrentPosition(
-                    async (position) => {
-                        const lat = position.coords.latitude;
-                        const lng = position.coords.longitude;
-    
-                        setUserLocation([lat, lng]);
-    
-                        try {
-                            const locationUpdate = await axios.put(
-                                `https://semester-6-project-backend.onrender.com/api/users/email/${email}`,
-                                { location: { lat, lng } },
-                                { headers: { Authorization: `Bearer ${token}` } } // ✅ Correct placement of headers
-                            );
-                            console.log("Location updated:", locationUpdate.data);
-                        } catch (error) {
-                            console.error("Error updating location:", error);
-                        }
-    
-                        if (mapRef.current) {
-                            mapRef.current.flyTo([lat, lng], mapRef.current.getZoom());
-                        }
-                    },
-                    (error) => {
-                        console.error("Error fetching location:", error);
-                        setUserLocation([19.076, 72.8777]); // Default to Mumbai
-                    }
-                );
-            } else {
-                setUserLocation([19.076, 72.8777]); // Default to Mumbai
-            }
         } catch (error) {
-            console.error("Error fetching data:", error);
+            console.error("Error fetching data:", error.response?.data || error);
             navigate("/login");
         } finally {
             setLoading(false);
         }
     };
-    
-
+        
     const handleSearch = async () => {
         console.log("Search Area:", searchArea); // Debug search input
+    
         if (!searchArea.trim()) {
             fetchUserDataAndMatches(); // Reset to original nearby users if search is empty
             return;
         }
-
+    
+        const token = localStorage.getItem("token");
+        if (!token) {
+            console.error("No token found.");
+            navigate("/login");
+            return;
+        }
+    
         try {
             const response = await axios.get(
-                `/api/users/search-area-api/${searchArea}`
+                `https://semester-6-project-backend.onrender.com/api/users/search-area-api/${encodeURIComponent(searchArea)}`,
+                { headers: { Authorization: `Bearer ${token}` } }
             );
-            console.log("Search API Response:", response.data); // Debug API response
-
+    
+            console.log("Search API Response:", response.data);
+    
             if (response.data && response.data.users) {
                 setNearbyUsers(response.data.users);
             } else {
@@ -104,10 +122,11 @@ const Matchmaking = () => {
                 setNearbyUsers([]);
             }
         } catch (error) {
-            console.error("Error fetching users for area:", error);
+            console.error("Error fetching users for area:", error.response?.data || error);
+            alert("No users found in this area or invalid search query.");
         }
     };
-
+    
     const handleConnect = async (otherUserId) => {
         const token = localStorage.getItem("token");
         const email = JSON.parse(localStorage.getItem("userData"))?.email;
