@@ -17,7 +17,7 @@ const Matchmaking = () => {
     const [dropdownOpen, setDropdownOpen] = useState(false);
     const [loading, setLoading] = useState(true);
     const mapRef = useRef(null);
-
+    const [searchSkill, setSearchSkill] = useState(""); 
     useEffect(() => {
         fetchUserDataAndMatches();
     }, []);
@@ -93,10 +93,11 @@ const Matchmaking = () => {
     };
         
     const handleSearch = async () => {
-        console.log("Search Area:", searchArea); // Debug search input
-    
-        if (!searchArea.trim()) {
-            fetchUserDataAndMatches(); // Reset to original nearby users if search is empty
+        console.log("Search Area:", searchArea);
+        console.log("Search Skill:", searchSkill);
+        
+        if (!searchArea.trim() && !searchSkill.trim()) {
+            fetchUserDataAndMatches();
             return;
         }
     
@@ -109,7 +110,7 @@ const Matchmaking = () => {
     
         try {
             const response = await axios.get(
-                `https://semester-6-project-backend.onrender.com/api/users/search-area-api/${encodeURIComponent(searchArea)}`,
+                `https://semester-6-project-backend.onrender.com/api/users/search?area=${encodeURIComponent(searchArea)}&skill=${encodeURIComponent(searchSkill)}`,
                 { headers: { Authorization: `Bearer ${token}` } }
             );
     
@@ -122,10 +123,11 @@ const Matchmaking = () => {
                 setNearbyUsers([]);
             }
         } catch (error) {
-            console.error("Error fetching users for area:", error.response?.data || error);
-            alert("No users found in this area or invalid search query.");
+            console.error("Error fetching users for search query:", error.response?.data || error);
+            alert("No users found for this area or skill.");
         }
     };
+    
     
     const handleConnect = async (otherUserId) => {
         const token = localStorage.getItem("token");
@@ -271,15 +273,23 @@ const Matchmaking = () => {
                         </MapContainer>
                     )}
                     <div className="search-area-container">
-                        <input
-                            type="text"
-                            placeholder="Search by area..."
-                            value={searchArea}
-                            onChange={(e) => setSearchArea(e.target.value)}
-                            className="search-input"
-                        />
-                        <button className="search-btn" onClick={handleSearch}><FaSearch /></button>
-                    </div>
+    <input
+        type="text"
+        placeholder="Search by area..."
+        value={searchArea}
+        onChange={(e) => setSearchArea(e.target.value)}
+        className="search-input"
+    />
+    <input
+        type="text"
+        placeholder="Search by skill..."
+        value={searchSkill}
+        onChange={(e) => setSearchSkill(e.target.value)}
+        className="search-input"
+    />
+    <button className="search-btn" onClick={handleSearch}><FaSearch /></button>
+</div>
+
                 </>
             )}
         </div>

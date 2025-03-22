@@ -31,22 +31,76 @@ function Profile() {
         "Sports", "Cooking", "Traveling", "Reading", "Fitness", "Writing",
         "Cycling", "Swimming", "Meditation", "Acting", "Yoga", "Fishing",
         "Gardening", "Singing", "Technology", "Food Tasting", "Volunteering",
-        "Hiking", "Biking", "Origami", "Astrophysics", "Calligraphy"
+        "Hiking", "Biking", "Origami", "Astrophysics", "Calligraphy",
+        "Podcasting", "Archery", "Martial Arts", "Scuba Diving", "Astronomy",
+        "Bird Watching", "Woodworking", "Metalworking", "Leathercraft",
+        "Car Restoration", "3D Printing", "Chess", "Baking", "Stand-up Comedy",
+        "Storytelling", "Videography", "Parkour", "Adventure Sports",
+        "Board Games", "Public Speaking", "Vlogging", "Tattoo Art",
+        "Graffiti Art", "Home Brewing", "Journaling", "Fashion Designing",
+        "Pottery", "Glass Blowing", "Knife Making", "Whittling", "Rock Climbing",
+        "Candle Making", "Knitting", "Weaving", "Sculpting", "Acting",
+        "Metal Detecting", "RC Vehicles", "Soap Making", "Survival Training",
+        "Storm Chasing", "Geocaching", "Cosplaying", "Manga Drawing",
+        "Blacksmithing", "Astrophotography", "Fossil Hunting", "Urban Exploration"
     ];
-
+    
     const interestsList = [
         "AI & ML", "Blockchain", "Startups", "Business", "Marketing",
         "Finance", "Psychology", "Self-Development", "Science",
         "Space Exploration", "Health & Nutrition", "Crypto", "Economics",
         "Investing", "Education", "Social Media", "Gaming Industry",
-        "Cybersecurity", "Robotics", "Biotechnology", "Neuroscience"
+        "Cybersecurity", "Robotics", "Biotechnology", "Neuroscience",
+        "Augmented Reality", "Virtual Reality", "Human-Computer Interaction",
+        "Philosophy", "Renewable Energy", "Genetic Engineering",
+        "Sustainable Development", "Political Science", "Legal Tech",
+        "Smart Cities", "Quantum Computing", "Digital Ethics",
+        "Behavioral Economics", "Astrobiology", "Climate Change",
+        "Futurology", "Space Colonization", "Public Policy", "UX Research",
+        "Cognitive Science", "Psychometrics", "Artificial General Intelligence",
+        "Metaverse", "Drones and UAVs", "Astroengineering", "Biohacking",
+        "Transhumanism", "E-Sports", "Neural Interfaces", "Cryptoeconomics",
+        "Green Technology", "Cyber Warfare", "Feminist Economics",
+        "Algorithmic Trading", "Gene Therapy", "CRISPR", "Personal Finance",
+        "Crowdfunding", "Philanthropy", "Supply Chain Optimization",
+        "Material Science", "Alternative Medicine", "Nanotechnology"
     ];
-
+    
     const skillsList = [
         "JavaScript", "React", "Node.js", "Python", "Java", "C++", "SQL",
         "Machine Learning", "Data Analysis", "UI/UX Design", "Project Management",
-        "Cloud Computing", "DevOps", "Blockchain Development", "Cybersecurity"
+        "Cloud Computing", "DevOps", "Blockchain Development", "Cybersecurity",
+        "TypeScript", "Next.js", "Angular", "Vue.js", "Django", "Flask",
+        "FastAPI", "Rust", "Go", "Swift", "Kotlin", "Flutter", "React Native",
+        "GraphQL", "PostgreSQL", "MongoDB", "Firebase", "Docker", "Kubernetes",
+        "Terraform", "Ansible", "Jenkins", "GitHub Actions", "Power BI",
+        "Tableau", "Apache Spark", "Hadoop", "Airflow", "ETL", "Data Warehousing",
+        "Computer Vision", "Natural Language Processing", "Reinforcement Learning",
+        "TensorFlow", "PyTorch", "Keras", "OpenCV", "Robotics Programming",
+        "Embedded Systems", "Internet of Things (IoT)", "Raspberry Pi", "Arduino",
+        "Shell Scripting", "Web Scraping", "Networking Protocols",
+        "Cryptography", "Penetration Testing", "Digital Forensics",
+        "Cloud Security", "Game Development", "Unity", "Unreal Engine",
+        "3D Modeling", "Motion Graphics", "Video Editing", "SEO",
+        "Social Media Marketing", "Google Ads", "Financial Modeling",
+        "Stock Market Analysis", "Risk Management", "Quantum Computing Basics",
+        "Automated Testing", "CI/CD Pipelines", "Agile Methodologies",
+        "IT Governance", "Performance Optimization", "Serverless Computing",
+        "Cyber Risk Assessment", "Digital Marketing Strategy",
+        "Hardware Programming", "Reverse Engineering", "Smart Contract Development",
+        "Software Architecture", "API Development", "Graph Theory",
+        "Mathematical Optimization", "Tensor Calculations", "Microservices Design",
+        "Full Stack Development", "Firmware Development", "Edge Computing",
+        "WebAssembly", "Computer-Aided Design (CAD)", "Cloud Security Auditing",
+        "Ethical Hacking", "Threat Intelligence", "Speech Processing",
+        "Bioinformatics", "High-Performance Computing (HPC)", "Parallel Computing",
+        "Augmented Analytics", "Predictive Analytics", "Data Engineering",
+        "UI Component Libraries", "No-Code/Low-Code Development",
+        "Automation Scripting", "Business Intelligence Tools", "Quantum Cryptography",
+        "Mobile Security", "Autonomous Systems Development", "Neural Networks",
+        "Finite Element Analysis (FEA)", "Digital Twins", "Photogrammetry"
     ];
+        
     const [profilePicture, setProfilePicture] = useState("");
 
 
