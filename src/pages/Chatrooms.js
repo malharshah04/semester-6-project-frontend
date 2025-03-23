@@ -3,7 +3,7 @@ import { useNavigate, Link, useLocation } from "react-router-dom";
 import { FaUserCircle, FaGlobe, FaUserFriends } from "react-icons/fa";
 import axios from "axios";
 import "./Chatrooms.css";
-
+import { FaPhone, FaVideo, FaTimes } from "react-icons/fa";
 function Chatrooms() {
     const isInIframe = window.self !== window.top;
     const navigate = useNavigate();
@@ -23,7 +23,7 @@ function Chatrooms() {
     const [isLoading, setIsLoading] = useState(false);
     const [selectedSkill, setSelectedSkill] = useState(null);
     const [skills, setSkills] = useState([]); // State to store fetched skills
-
+    const [showClearChatPopup, setShowClearChatPopup] = useState(false);
     /** 📩 Fetch user data and user ID */
     const fetchUserData = async () => {
         console.log("🚀 Fetching user data...");
@@ -303,7 +303,25 @@ function Chatrooms() {
             }
         }
     };
-
+    const clearChat = async () => {
+      if (!selectedFollowerId || !currentUserId) return;
+      try {
+          const response = await axios.delete("https://semester-6-project-backend.onrender.com/api/chat/clear", {
+              data: { userId1: currentUserId, userId2: selectedFollowerId },
+              headers: { Authorization: `Bearer ${localStorage.getItem("token")}` }
+          });
+          if (response.status === 200) {
+              setMessages([]);
+              setShowClearChatPopup(false);
+              alert("Chat cleared successfully!");
+          } else {
+              alert("Failed to clear chat. Please try again.");
+          }
+      } catch (error) {
+          console.error("Error clearing chat:", error);
+          alert("An error occurred while clearing chat.");
+      }
+  };
     /** 📩 Fetch user data on mount */
     useEffect(() => {
       fetchUserData();
@@ -410,7 +428,34 @@ function Chatrooms() {
             fetchFollowers(); // Fetch followers only when selection changes
         }
     };
-    
+    useEffect(() => {
+      const handleClickOutside = (event) => {
+          if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+              setDropdownOpen(false);
+          }
+      };
+      document.addEventListener("mousedown", handleClickOutside);
+      return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+  useEffect(() => {
+    let interval;
+    if (chatMode === "global" && selectedSkill) {
+      // Fetch global messages immediately when the skill is selected
+      fetchGlobalMessages(selectedSkill);
+  
+      // Set up an interval to fetch global messages every 5 seconds
+      interval = setInterval(() => {
+        fetchGlobalMessages(selectedSkill);
+      }, 5000); // 5 seconds
+    }
+  
+    // Clear the interval when the component unmounts or the skill changes
+    return () => {
+      if (interval) {
+        clearInterval(interval);
+      }
+    };
+  }, [chatMode, selectedSkill]); // Depend on chatMode and selectedSkill
    
     /** 🌐 Handle switch to global chat */
     const handleGlobalChatClick = async () => {
@@ -683,21 +728,59 @@ const renderMessages = () => {
 
     {/* Chat Content */}
     <div className="chat-content">
-      <div className="chat-header">
-        {chatMode === "direct" && selectedFollower ? (
-          <h3>Chat with {selectedFollower.name}</h3>
-        ) : chatMode === "global" ? (
-          <h3>Global Chat - {selectedSkill || "Select a skill"}</h3>
-        ) : (
-          <h3>Select a follower to chat</h3>
-        )}
+  <div className="chat-header">
+    {chatMode === "direct" && selectedFollower ? (
+      <h3>Chat with {selectedFollower.name}</h3>
+    ) : chatMode === "global" ? (
+      <div className="global-chat-header">
+        <h3>Global Chat - {selectedSkill || "Select a skill"}</h3>
+          
       </div>
+    ) : (
+      <h3>Select a follower to chat</h3>
+    )}
+  </div>
+  {showClearChatPopup && (
+                <div className="clear-chat-popup">
+                    <p>Are you sure you want to clear the chat?</p>
+                    <button onClick={clearChat}>Yes</button>
+                    <button onClick={() => setShowClearChatPopup(false)}>No</button>
+                </div>
+            )}
 
       {/* Messages Container */}
       <div className="messages-container">
-        {renderMessages()}
-        <div ref={messagesEndRef} />
+  {/* Navbar for Direct Chat */}
+  {chatMode === "direct" && selectedFollower && (
+    <div className="chat-navbar">
+      <div className="chat-navbar-content">
+        <div className="follower-name">{selectedFollower.name}</div>
+        <div className="chat-navbar-icons">
+          <button className="icon-button" onClick={() => console.log("Audio call clicked")}>
+            <FaPhone /> {/* Audio call icon */}
+          </button>
+          <button className="icon-button" onClick={() => console.log("Video call clicked")}>
+            <FaVideo /> {/* Video call icon */}
+          </button>
+          <button className="icon-button clear-chat-button" onClick={() => setShowClearChatPopup(true)}>
+      <FaTimes />
+  </button>
+                      {dropdownOpen && (
+              <div className="dropdown-menu">
+                <button className="dropdown-item" onClick={() => console.log("Clear chat clicked")}>
+                  Clear Chat
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
       </div>
+  )}
+
+  {/* Messages */}
+  {renderMessages()}
+  <div ref={messagesEndRef} />
+</div>
 
       {/* Message Input */}
       <div className="message-input">

@@ -8,7 +8,129 @@
   overflow: hidden; /* Change from auto to hidden to prevent outer scrolling */
   position: relative;
 }
+/* Chat Navbar */
+.chat-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: white;
+  padding: 10px 20px;
+  border-bottom: 1px solid #eaeaea;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
 
+.chat-navbar-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chat-navbar-icons {
+  display: flex;
+  gap: 15px;
+}
+.global-chat-header {
+  display: flex;
+  justify-content: space-between; /* Align items to the sides */
+  align-items: center;
+  width: 100%; /* Ensure it takes full width */
+}
+.clear-chat-popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  padding: 20px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+  text-align: center;
+  width: 300px;
+  z-index: 1000;
+}
+
+.clear-chat-popup p {
+  font-size: 16px;
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.clear-chat-popup button {
+  margin: 10px;
+  padding: 8px 15px;
+  cursor: pointer;
+  border: none;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+.clear-chat-popup button:first-child {
+  background: red;
+  color: white;
+}
+
+.clear-chat-popup button:last-child {
+  background: gray;
+  color: white;
+}
+
+/* Icon Button */
+.icon-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  color: #075e54; /* Default icon color */
+  padding: 5px;
+  transition: color 0.3s ease;
+}
+
+.icon-button:hover {
+  color: #128c7e; /* Hover color for icons */
+}
+
+/* Clear Chat Icon (X) */
+.icon-button.clear-chat-button {
+  color: #ff4d4d; /* Red color for the X icon */
+}
+
+.icon-button.clear-chat-button:hover {
+  color: #cc0000; /* Darker red on hover */
+}
+.dropdown {
+  position: relative;
+}
+.dropdown-menu {
+  position: absolute;
+  top: 40px;
+  right: 0;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+  min-width: 150px;
+  padding: 10px 0;
+  display: block; /* Ensure it's always available */
+  opacity: 1; /* Ensure it's visible */
+}
+
+
+
+.dropdown-item {
+  padding: 10px;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  color: #333;
+  transition: background-color 0.2s;
+}
+
+.dropdown-item:hover {
+  background-color: #f0f8ff;
+}
 /* Adding a subtle gradient background pattern */
 .chatrooms-container::before {
   content: '';
@@ -329,6 +451,7 @@ h3 {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  font-size: larger;
 }
 
 /* Enhanced Chat Content */
@@ -359,7 +482,7 @@ h3 {
   top: 0;
   z-index: 10;
   background-color: white;
-  padding: 15px 25px;
+  padding: 80px 25px 10px;
   border-bottom: 1px solid #eaeaea;
   font-size: 22px;
   font-weight: 600;
@@ -368,7 +491,7 @@ h3 {
 .messages-container {
   flex: 1;
   overflow-y: auto; /* This enables scrolling only in the messages area */
-  padding: 15px 25px;
+  padding: 15px 25px 275px;
   scroll-behavior: smooth;
   height: 100%; /* Take up all available space */
   max-height: calc(100vh - 180px); /* Adjust based on your header and input heights */
