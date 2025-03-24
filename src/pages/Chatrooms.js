@@ -24,6 +24,10 @@ function Chatrooms() {
     const [selectedSkill, setSelectedSkill] = useState(null);
     const [skills, setSkills] = useState([]); // State to store fetched skills
     const [showClearChatPopup, setShowClearChatPopup] = useState(false);
+    const [showProfilePopup, setShowProfilePopup] = useState(false);
+const [profileData, setProfileData] = useState(null);
+const [profilePicture, setProfilePicture] = useState("default-avatar.png");
+
     /** 📩 Fetch user data and user ID */
     const fetchUserData = async () => {
         console.log("🚀 Fetching user data...");
@@ -39,9 +43,9 @@ function Chatrooms() {
         }
 
         try {
-            console.log(`🌍 Sending request to API: https://semester-6-project-backend.onrender.com/api/users/email/${email}`);
+            console.log(`🌍 Sending request to API: http://localhost:5000/api/users/email/${email}`);
             const response = await axios.get(
-                `https://semester-6-project-backend.onrender.com/api/users/email/${email}`,
+                `http://localhost:5000/api/users/email/${email}`,
                 { headers: { Authorization: `Bearer ${token}` } }
             );
 
@@ -51,6 +55,7 @@ function Chatrooms() {
             if (!name) {
                 console.error("❌ Name is missing in API response!");
                 return;
+                
             }
 
             setUserName(name);
@@ -59,7 +64,9 @@ function Chatrooms() {
             console.error("❌ Error fetching user:", error);
             navigate("/login");
         }
+          
     };
+
 
     /** 📩 Fetch user ID from a separate API endpoint */
     const fetchUserId = async () => {
@@ -75,9 +82,9 @@ function Chatrooms() {
         }
     
         try {
-            console.log(`🌍 Sending request to API: https://semester-6-project-backend.onrender.com/api/users/userId/${email}`);
+            console.log(`🌍 Sending request to API: http://localhost:5000/api/users/userId/${email}`);
             const response = await axios.get(
-                `https://semester-6-project-backend.onrender.com/api/users/userId/${email}`,
+                `http://localhost:5000/api/users/userId/${email}`,
                 { headers: { Authorization: `Bearer ${token}` } }
             );
     
@@ -100,41 +107,61 @@ function Chatrooms() {
     
     /** 👥 Fetch followers with their user IDs */
     const fetchFollowers = async () => {
-        console.log("🚀 Fetching followers...");
-        
-        const token = localStorage.getItem("token");
-        const userData = JSON.parse(localStorage.getItem("userData"));
-        const email = userData?.email;
-    
-        if (!token || !email) {
-            console.error("❌ No token or email found.");
-            return;
-        }
-    
-        try {
-            const response = await axios.get(
-                `https://semester-6-project-backend.onrender.com/api/users/email/${email}/followers`,
-                { headers: { Authorization: `Bearer ${token}` } }
-            );
-    
-            const followersList = response.data.followers || [];
-            console.log("✅ Followers:", followersList);
-            setFollowers(followersList);
-    
-            const followerIds = followersList.map((follower) => follower.userId);
-            localStorage.setItem("followerIds", JSON.stringify(followerIds));
-    
-            // Maintain selected follower
-            if (selectedFollowerId) {
-                const updatedFollower = followersList.find(f => f.userId === selectedFollowerId);
-                if (updatedFollower) {
-                    setSelectedFollower(updatedFollower);
-                }
-            }
-        } catch (error) {
-            console.error("❌ Error fetching followers:", error);
-        }
-    };
+      console.log("🚀 Fetching followers...");
+      
+      const token = localStorage.getItem("token");
+      const userData = JSON.parse(localStorage.getItem("userData"));
+      const email = userData?.email;
+  
+      if (!token || !email) {
+          console.error("❌ No token or email found.");
+          return;
+      }
+  
+      try {
+          // Step 1: Fetch the followers list
+          const response = await axios.get(
+              `http://localhost:5000/api/users/email/${email}/followers`,
+              { headers: { Authorization: `Bearer ${token}` } }
+          );
+  
+          let followersList = response.data.followers || [];
+          console.log("✅ Followers:", followersList);
+  
+          // Step 2: Fetch profile images for each follower
+          const updatedFollowers = await Promise.all(
+              followersList.map(async (follower) => {
+                  try {
+                      const imgResponse = await axios.get(
+                          `http://localhost:5000/api/users/profileImage/${follower.userId}`
+                      );
+                      return { ...follower, profilePicture: imgResponse.data.profilePicture || "default-avatar.png" };
+                  } catch (err) {
+                      console.error(`❌ Error fetching profile image for ${follower.userId}:`, err);
+                      return { ...follower, profilePicture: "default-avatar.png" }; // Use default if error occurs
+                  }
+              })
+          );
+  
+          // Step 3: Update the state with followers and profile images
+          setFollowers(updatedFollowers);
+  
+          // Save follower IDs in local storage
+          const followerIds = updatedFollowers.map((follower) => follower.userId);
+          localStorage.setItem("followerIds", JSON.stringify(followerIds));
+  
+          // Maintain selected follower with updated profile image
+          if (selectedFollowerId) {
+              const updatedFollower = updatedFollowers.find(f => f.userId === selectedFollowerId);
+              if (updatedFollower) {
+                  setSelectedFollower(updatedFollower);
+              }
+          }
+      } catch (error) {
+          console.error("❌ Error fetching followers:", error);
+      }
+  };
+  
     
 
     /** 💬 Fetch direct messages between users */
@@ -148,7 +175,7 @@ function Chatrooms() {
     
         try {
             console.log(`🌍 Fetching messages between ${currentUserId} and ${idToUse}`);
-            const response = await axios.get(`https://semester-6-project-backend.onrender.com/api/chat/messages`, {
+            const response = await axios.get(`http://localhost:5000/api/chat/messages`, {
                 params: { userId1: idToUse, userId2: currentUserId },
             });
     
@@ -177,7 +204,7 @@ function Chatrooms() {
             console.log(`🌍 Fetching messages for skill: ${selectedSkill}`);
             const token = localStorage.getItem("token");
             const response = await axios.get(
-                `https://semester-6-project-backend.onrender.com/api/global/messages/${selectedSkill}`,
+                `http://localhost:5000/api/global/messages/${selectedSkill}`,
                 { headers: { Authorization: `Bearer ${token}` } }
             );
     
@@ -205,7 +232,7 @@ function Chatrooms() {
     
             try {
                 console.log("📩 Sending direct message:", message);
-                await axios.post(`https://semester-6-project-backend.onrender.com/api/chat/messages`, message);
+                await axios.post(`http://localhost:5000/api/chat/messages`, message);
                 setNewMessage("");
                 fetchDirectMessages(); // Fetch messages immediately after sending
             } catch (error) {
@@ -228,7 +255,7 @@ function Chatrooms() {
             try {
                 console.log(`📩 Sending message to skill: ${selectedSkill}`, message);
                 const token = localStorage.getItem("token");
-                await axios.post(`https://semester-6-project-backend.onrender.com/api/global/messages/${selectedSkill}`, message, {
+                await axios.post(`http://localhost:5000/api/global/messages/${selectedSkill}`, message, {
                     headers: { Authorization: `Bearer ${token}` }
                 });
                 setNewMessage("");
@@ -303,10 +330,11 @@ function Chatrooms() {
             }
         }
     };
+    
     const clearChat = async () => {
       if (!selectedFollowerId || !currentUserId) return;
       try {
-          const response = await axios.delete("https://semester-6-project-backend.onrender.com/api/chat/clear", {
+          const response = await axios.delete("http://localhost:5000/api/chat/clear", {
               data: { userId1: currentUserId, userId2: selectedFollowerId },
               headers: { Authorization: `Bearer ${localStorage.getItem("token")}` }
           });
@@ -322,6 +350,36 @@ function Chatrooms() {
           alert("An error occurred while clearing chat.");
       }
   };
+  const fetchProfileData = async (userId) => {
+    try {
+        const token = localStorage.getItem("token");
+
+        if (!userId) {
+            console.error("❌ No userId provided for fetching profile data.");
+            return null;
+        }
+
+        const response = await axios.get(
+            `http://localhost:5000/api/users/profile/${userId}`,
+            { headers: { Authorization: `Bearer ${token}` } }
+        );
+
+        if (response.data) {
+            console.log("✅ Profile Data:", response.data);
+            setProfileData(response.data);
+            return response.data; // ✅ Return full profile data
+        } else {
+            console.error("❌ No profile data received!");
+            return null;
+        }
+    } catch (error) {
+        console.error("❌ Error fetching profile data:", error);
+        return null;
+    }
+};
+
+
+
     /** 📩 Fetch user data on mount */
     useEffect(() => {
       fetchUserData();
@@ -335,7 +393,7 @@ function Chatrooms() {
           try {
               console.log("🌍 Fetching skills...");
               const token = localStorage.getItem("token");
-              const response = await axios.get("https://semester-6-project-backend.onrender.com/api/skills", {
+              const response = await axios.get("http://localhost:5000/api/skills", {
                   headers: { Authorization: `Bearer ${token}` },
               });
   
@@ -350,7 +408,46 @@ function Chatrooms() {
   
       fetchInitialSkills(); // ✅ Fetch skills on mount
   }, []);
-  
+  const fetchUserProfileImage = async () => {
+    console.log("🚀 Fetching user profile image...");
+
+    const token = localStorage.getItem("token");
+    const userId = localStorage.getItem("currentUserId");  // Get userId from localStorage
+
+    if (!token || !userId) {
+        console.error("❌ No token or userId found.");
+        return;
+    }
+
+    console.log(`📩 Fetching image for userId: ${userId}`);  // ✅ Debugging
+
+    try {
+        const response = await axios.get(
+            `http://localhost:5000/api/users/profileImage/${userId}`,
+            { headers: { Authorization: `Bearer ${token}` } }
+        );
+
+        if (response.data && response.data.profilePicture) {
+            console.log("✅ Profile Image:", response.data.profilePicture);
+            setProfilePicture(response.data.profilePicture);
+        } else {
+            console.warn("⚠️ No profile image found, using default.");
+            setProfilePicture("default-avatar.png");
+        }
+    } catch (error) {
+        console.error(`❌ Error fetching profile image for userId ${userId}:`, error);
+        setProfilePicture("default-avatar.png"); // Fallback image
+    }
+};
+
+
+useEffect(() => {
+  fetchUserId().then(() => {
+      fetchUserProfileImage(); // ✅ Fetch profile image after getting userId
+  });
+}, []);
+
+
     // Set up a polling interval to refresh followers list
     useEffect(() => {
         if (selectedFollowerId) {
@@ -418,16 +515,39 @@ function Chatrooms() {
     }, [selectedFollowerId, chatMode]);
 
     /** 👤 Handle follower click */
-    const handleFollowerClick = (follower) => {
-        if (selectedFollowerId !== follower.userId) {
-            console.log("👤 New follower selected:", follower.name);
-            setSelectedFollower(follower);
-            setSelectedFollowerId(follower.userId);
-            localStorage.setItem("selectedFollowerId", follower.userId);
-            setChatMode("direct");
-            fetchFollowers(); // Fetch followers only when selection changes
-        }
-    };
+    const handleFollowerClick = async (follower) => {
+      console.log("👤 New follower selected:", follower.name);
+      setSelectedFollower(follower);
+      setSelectedFollowerId(follower.userId);
+      localStorage.setItem("selectedFollowerId", follower.userId);
+      setChatMode("direct");
+  
+      // Fetch updated profile data
+      const profile = await fetchProfileData(follower.userId);
+  
+      if (profile) {
+          // ✅ Update followers list dynamically with all new profile data
+          setFollowers((prevFollowers) =>
+              prevFollowers.map((f) =>
+                  f.userId === follower.userId 
+                      ? { ...f, ...profile }  // ✅ Replace all profile data
+                      : f
+              )
+          );
+  
+          // ✅ Also update selectedFollower with the new profile data
+          setSelectedFollower((prevSelected) => ({
+              ...prevSelected,
+              ...profile
+          }));
+      }
+  
+      setShowProfilePopup(true);
+  };
+  
+  
+  
+  
     useEffect(() => {
       const handleClickOutside = (event) => {
           if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
@@ -467,7 +587,7 @@ function Chatrooms() {
         try {
             console.log("🌍 Fetching skills...");
             const token = localStorage.getItem("token");
-            const response = await axios.get("https://semester-6-project-backend.onrender.com/api/skills", {
+            const response = await axios.get("http://localhost:5000/api/skills", {
                 headers: { Authorization: `Bearer ${token}` },
             });
     
@@ -648,12 +768,22 @@ const renderMessages = () => {
         <Link to="/createpost" className={`nav-item ${location.pathname === "/createpost" ? "active" : ""}`}>Create/Manage</Link>
         {/* Profile Dropdown */}
         <div className="profile-section navbar-link">
-          <FaUserCircle className="profile-icon" />
-          <button className="navbar-link logout-button" onClick={() => {
+    <img 
+        src={profilePicture} 
+        alt="Profile" 
+        className="navbar-profile-pic" 
+    />
+    <button 
+        className="navbar-link logout-button" 
+        onClick={() => {
             localStorage.removeItem('userData');
             navigate('/login');
-          }}> {userName} | Logout</button>
-        </div>
+        }}
+    >
+        {userName} | Logout
+    </button>
+</div>
+
       </div>
     </nav>
   )}
@@ -706,23 +836,29 @@ const renderMessages = () => {
 
       {/* Display Followers in Direct Mode */}
       {chatMode === "direct" && (
-        <div className="followers-list">
-          <h3>Followers</h3>
-          {followers.length === 0 ? (
-            <div className="no-followers">No followers yet</div>
-          ) : (
-            followers.map((follower) => (
-              <div
-                key={follower.userId}
-                className={`follower-item ${selectedFollower?.userId === follower.userId ? "active" : ""}`}
-                onClick={() => handleFollowerClick(follower)}
-              >
-                <div className="follower-avatar"><FaUserCircle /></div>
-                <div className="follower-name">{follower.name}</div>
-              </div>
-            ))
-          )}
-        </div>
+       <div className="followers-list">
+       <h3>Followers</h3>
+       {followers.length === 0 ? (
+           <div className="no-followers">No followers yet</div>
+       ) : (
+        followers.map((follower) => (
+          <div
+          key={follower.userId}
+          className={`follower-item ${selectedFollower?.userId === follower.userId ? "active" : ""}`}
+          onClick={() => handleFollowerClick(follower)}
+      >
+          <img 
+              src={follower.profilePicture || "default-avatar.png"}  // ✅ Updated profile image
+              alt="Profile" 
+              className="follower-avatar"
+          />
+          <div className="follower-name">{follower.name}</div>
+      </div>
+      ))
+      
+       )}
+   </div>
+   
       )}
     </div>
 
@@ -777,6 +913,7 @@ const renderMessages = () => {
       </div>
   )}
 
+
   {/* Messages */}
   {renderMessages()}
   <div ref={messagesEndRef} />
@@ -811,7 +948,27 @@ const renderMessages = () => {
       </div>
     </div>
   </div>
+  {showProfilePopup && profileData && (
+  <div className="profile-popup">
+    <div className="profile-popup-content">
+      <span className="close-button" onClick={() => setShowProfilePopup(false)}>×</span>
+      <img
+        src={profileData.profilePicture || "default-avatar.png"}
+        alt="Profile"
+        className="profile-image"
+      />
+      <p><h3>{profileData.name || "No Name Available"}</h3></p>
+      <p><strong>Bio:</strong> {profileData.bio || "No bio available."}</p>
+      <p><strong>Skills:</strong> {(profileData.skills && profileData.skills.length > 0) ? profileData.skills.join(", ") : "No skills listed."}</p>
+      <p><strong>Followers:</strong> {profileData.followers ? profileData.followers.length : 0}</p>
+      <p><strong>Following:</strong> {profileData.following ? profileData.following.length : 0}</p>
+    </div>
+  </div>
+)}
+
+
 </div>
+
     );
 }
 

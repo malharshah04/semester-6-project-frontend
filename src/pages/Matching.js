@@ -21,7 +21,8 @@ const Matchmaking = () => {
     useEffect(() => {
         fetchUserDataAndMatches();
     }, []);
-
+const [profileData, setProfileData] = useState(null);
+const [profilePicture, setProfilePicture] = useState("default-avatar.png");
     const fetchUserDataAndMatches = async () => {
         const token = localStorage.getItem("token");
         const userData = JSON.parse(localStorage.getItem("userData"));
@@ -197,6 +198,43 @@ const Matchmaking = () => {
         iconAnchor: [16, 32],
         popupAnchor: [0, -32],
     });
+    const fetchUserProfileImage = async () => {
+        console.log("🚀 Fetching user profile image...");
+    
+        const token = localStorage.getItem("token");
+        const userId = localStorage.getItem("currentUserId");  // Get userId from localStorage
+    
+        if (!token || !userId) {
+            console.error("❌ No token or userId found.");
+            return;
+        }
+    
+        console.log(`📩 Fetching image for userId: ${userId}`);  // ✅ Debugging
+    
+        try {
+            const response = await axios.get(
+                `http://localhost:5000/api/users/profileImage/${userId}`,
+                { headers: { Authorization: `Bearer ${token}` } }
+            );
+    
+            if (response.data && response.data.profilePicture) {
+                console.log("✅ Profile Image:", response.data.profilePicture);
+                setProfilePicture(response.data.profilePicture);
+            } else {
+                console.warn("⚠️ No profile image found, using default.");
+                setProfilePicture("default-avatar.png");
+            }
+        } catch (error) {
+            console.error(`❌ Error fetching profile image for userId ${userId}:`, error);
+            setProfilePicture("default-avatar.png"); // Fallback image
+        }
+    };
+    
+    
+    useEffect(() => {
+        fetchUserProfileImage();
+    }, []);
+    
 
     function MyComponent() {
         const map = useMap();
@@ -220,13 +258,21 @@ const Matchmaking = () => {
                     <Link to="/createpost" className="nav-item">Create/Manage</Link>
                 </div>
                 <div className="profile-section navbar-link">
-                    <FaUserCircle className="profile-icon" />
-                   
-                    <button className="navbar-link logout-button" onClick={() => {
-                                localStorage.removeItem('userData');
-                                navigate('/login');
-                              }}> {userData?.name} | Logout</button>
-                  </div>
+    <img 
+        src={profilePicture} 
+        alt="Profile" 
+        className="navbar-profile-pic" 
+    />
+    <button 
+        className="navbar-link logout-button" 
+        onClick={() => {
+            localStorage.removeItem('userData');
+            navigate('/login');
+        }}
+    >
+        {userData?.name} | Logout
+    </button>
+</div>
             </nav>
 
             {loading ? (

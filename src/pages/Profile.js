@@ -759,13 +759,21 @@ const handleRemoveFollowRequest = async (requesterId) => {
                     <Link to="/matching" className="nav-item">Matchmaking</Link>
                     <Link to="/createpost" className="nav-item">Create/Manage</Link>
                     <div className="profile-section navbar-link">
-                        <FaUserCircle className="profile-icon" />
-                       
-                        <button className="navbar-link logout-button" onClick={() => {
-                                    localStorage.removeItem('userData');
-                                    navigate('/login');
-                                  }}> {user?.name} | Logout</button>
-                      </div>
+    <img 
+        src={user?.profilePicture || "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png"} 
+        alt="Profile" 
+        className="navbar-profile-pic" 
+    />
+    <button 
+        className="navbar-link logout-button" 
+        onClick={() => {
+            localStorage.removeItem('userData');
+            navigate('/login');
+        }}
+    >
+        {user?.name} | Logout
+    </button>
+</div>
                 </div>
                 </nav>}
 
