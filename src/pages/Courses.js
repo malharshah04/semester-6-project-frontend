@@ -107,7 +107,7 @@ function Courses() {
 
     try {
         const response = await axios.get(
-            `http://localhost:5000/api/users/profileImage/${userId}`,
+            `https://semester-6-project-backend.onrender.com/api/users/profileImage/${userId}`,
             { headers: { Authorization: `Bearer ${token}` } }
         );
 
