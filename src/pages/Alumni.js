@@ -95,22 +95,24 @@ const Alumni = () => {
                 </Link>
 
                 <div className="nav-links">
-                    <span className="nav-item" onClick={() => navigate("/profile")}>
-                        Profile
-                    </span>
+                    
                     <span className="nav-item" onClick={() => navigate("/chatrooms")}>
                         Chatrooms
                     </span>
                     <span className="nav-item" onClick={() => navigate("/courses")}>
                         Courses
                     </span>
-                    <span className="nav-item" onClick={() => navigate("/matching")}>
-                        Matchmaking
-                    </span>
+                   
                     <span className="nav-item" onClick={() => navigate("/createpost")}>
                         Create/Manage
                     </span>
-                </div>
+                 <span className="nav-item" onClick={() => navigate("/matching")}>
+                        Matchmaking
+                    </span>
+                    <span className="nav-item" onClick={() => navigate("/profile")}>
+                        Profile
+                    </span>
+                    </div>
 
                 <div className="profile-section navbar-link">
                     <img 
