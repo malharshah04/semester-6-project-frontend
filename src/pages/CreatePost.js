@@ -421,18 +421,21 @@ useEffect(() => {
             User Dashboard
           </Link>
           <div className="nav-links">
-            <span className="nav-item" onClick={() => handleNavClick("/profile")}>
-              Profile
-            </span>
-            <span className="nav-item" onClick={() => handleNavClick("/chatrooms")}>
-              Chatrooms
-            </span>
-            <span className="nav-item" onClick={() => handleNavClick("/courses")}>
-              Courses
-            </span>
-            <span className="nav-item" onClick={() => handleNavClick("/matching")}>
-              Matchmaking
-            </span>
+          <span className="nav-item" onClick={() => navigate("/alumni")}>
+            Alumni
+          </span>
+          <span className="nav-item" onClick={() => navigate("/chatrooms")}>
+            Chatrooms
+          </span>
+          <span className="nav-item" onClick={() => navigate("/courses")}>
+            Courses
+          </span>
+          <span className="nav-item" onClick={() => navigate("/matching")}>
+            Matchmaking
+          </span>
+           <span className="nav-item" onClick={() => navigate("/profile")}>
+            Profile
+          </span>
           </div>
           <div className="profile-section navbar-link">
     <img 

@@ -39,7 +39,7 @@ function Home() {
       </Link>
     </div>
     <div className="navbar-items">
-      <Link to="/" className="navbar-link">Home</Link>
+      
       <Link to="/about" className="navbar-link">About</Link>
       <Link to="/features" className="navbar-link">Features</Link>
     </div>

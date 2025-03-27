@@ -756,8 +756,10 @@ const handleRemoveFollowRequest = async (requesterId) => {
                     
                     <Link to="/chatrooms" className="nav-item">Chatrooms</Link>
                     <Link to="/courses" className="nav-item">Courses</Link>
-                    <Link to="/matching" className="nav-item">Matchmaking</Link>
+                   
                     <Link to="/createpost" className="nav-item">Create/Manage</Link>
+                    <Link to="/matching" className="nav-item">Matchmaking</Link>
+                    <Link to="/alumni" className="nav-item">Alumni</Link>
                     <div className="profile-section navbar-link">
     <img 
         src={user?.profilePicture || "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png"} 

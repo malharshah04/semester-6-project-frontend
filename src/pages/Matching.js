@@ -251,11 +251,13 @@ const [profilePicture, setProfilePicture] = useState("default-avatar.png");
             <nav className="navbar">
                 <Link to="/user" className="navbar-logo">User Dashboard</Link>
                 <div className="nav-links">
-                    <Link to="/profile" className="nav-item">Profile</Link>
+                    
                    
                     <Link to="/chatrooms" className="nav-item">Chatrooms</Link>
                     <Link to="/courses" className="nav-item">Courses</Link>
                     <Link to="/createpost" className="nav-item">Create/Manage</Link>
+                    <Link to="/alumni" className="nav-item">Alumni</Link>
+                    <Link to="/profile" className="nav-item">Profile</Link>
                 </div>
                 <div className="profile-section navbar-link">
     <img 

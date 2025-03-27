@@ -16,7 +16,7 @@ import NotFound from './pages/NotFound';
 import Matching from './pages/Matching';
 import Verified from './pages/Verified';
 import CreatePost from './pages/CreatePost';
-
+import Alumni from "./pages/Alumni";
 function App() {
   const location = useLocation();
   const [showLoading, setShowLoading] = useState(false);
@@ -62,6 +62,7 @@ function App() {
           <Route path="/chatrooms" element={<Chatroom />} />
           <Route path="/courses" element={<Courses />} />
           <Route path="/matching" element={<Matching />} />
+          <Route path='/alumni' element={<Alumni/>}/>
 
           {/* Admin Routes */}
           <Route path="/admin" element={<Admin />} />

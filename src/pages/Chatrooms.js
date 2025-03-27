@@ -350,6 +350,37 @@ const [profilePicture, setProfilePicture] = useState("default-avatar.png");
           alert("An error occurred while clearing chat.");
       }
   };
+  const handleConnect = async (otherUserId) => {
+    const token = localStorage.getItem("token");
+    const email = JSON.parse(localStorage.getItem("userData"))?.email;
+
+    if (!token || !email) {
+        console.error("No token or email found.");
+        navigate("/login");
+        return;
+    }
+
+    try {
+        const currentUserId = currentUserId;
+        if (!currentUserId) {
+            console.error("Logged-in user ID not found.");
+            return;
+        }
+
+        const response = await axios.post(
+            `https://semester-6-project-backend.onrender.com/api/users/send-follow-request`,
+            { currentUserId, otherUserId },
+            { headers: { Authorization: `Bearer ${token}` } }
+        );
+
+        console.log("Follow request sent:", response.data);
+        alert("Follow request sent successfully!");
+    } catch (error) {
+        console.error("Error sending follow request:", error);
+        alert("Failed to send follow request.");
+    }
+};
+
   const fetchProfileData = async (userId) => {
     try {
         const token = localStorage.getItem("token");
@@ -408,6 +439,16 @@ const [profilePicture, setProfilePicture] = useState("default-avatar.png");
   
       fetchInitialSkills(); // ✅ Fetch skills on mount
   }, []);
+
+  const handleUserClick = async (userId) => {
+    if (!userId) return;
+    const profile = await fetchProfileData(userId);
+    if (profile) {
+        setProfileData(profile);
+        setShowProfilePopup(true);
+    }
+};
+
   const fetchUserProfileImage = async () => {
     console.log("🚀 Fetching user profile image...");
 
@@ -736,15 +777,16 @@ const renderMessages = () => {
               }
             >
               <div className="message-header">
-                <span className="sender-name">{displayName}</span>
-                <span className="timestamp">
-    {message.timestamp && message.timestamp._seconds
-        ? formatTime(new Date(message.timestamp._seconds * 1000)) // Convert Firestore timestamp
-        : formatTime(new Date(message.timestamp)) // Handle regular timestamp
-    }
-</span>
+  <span 
+    className="sender-name" 
+    style={{ cursor: "pointer", textDecoration: "underline", color: "blue" }}
+    onClick={() => handleUserClick(message.senderId)}
+  >
+    {displayName}
+  </span>
+  <span className="timestamp">{formatTime(message.timestamp)}</span>
+</div>
 
-              </div>
               <div className="message-content">{message.text}</div>
             </div>
           );
@@ -762,10 +804,13 @@ const renderMessages = () => {
     <nav className="navbar">
       <Link to="/user" className="navbar-logo">User Dashboard</Link>
       <div className="nav-links">
-        <Link to="/profile" className={`nav-item ${location.pathname === "/profile" ? "active" : ""}`}>Profile</Link>
+        
+        <Link to="/alumni" className={`nav-item ${location.pathname === "/alumni" ? "active" : ""}`}>Alumni</Link> 
         <Link to="/courses" className={`nav-item ${location.pathname === "/courses" ? "active" : ""}`}>Courses</Link>
-        <Link to="/matching" className={`nav-item ${location.pathname === "/matching" ? "active" : ""}`}>Matching</Link>
         <Link to="/createpost" className={`nav-item ${location.pathname === "/createpost" ? "active" : ""}`}>Create/Manage</Link>
+        <Link to="/matching" className={`nav-item ${location.pathname === "/matching" ? "active" : ""}`}>Matching</Link>
+        <Link to="/profile" className={`nav-item ${location.pathname === "/profile" ? "active" : ""}`}>Profile</Link>
+        
         {/* Profile Dropdown */}
         <div className="profile-section navbar-link">
     <img 
@@ -952,19 +997,21 @@ const renderMessages = () => {
   <div className="profile-popup">
     <div className="profile-popup-content">
       <span className="close-button" onClick={() => setShowProfilePopup(false)}>×</span>
-      <img
-        src={profileData.profilePicture || "default-avatar.png"}
-        alt="Profile"
-        className="profile-image"
-      />
+      <img src={profileData.profilePicture || "default-avatar.png"} alt="Profile" className="profile-image" />
       <p><h3>{profileData.name || "No Name Available"}</h3></p>
       <p><strong>Bio:</strong> {profileData.bio || "No bio available."}</p>
       <p><strong>Skills:</strong> {(profileData.skills && profileData.skills.length > 0) ? profileData.skills.join(", ") : "No skills listed."}</p>
       <p><strong>Followers:</strong> {profileData.followers ? profileData.followers.length : 0}</p>
       <p><strong>Following:</strong> {profileData.following ? profileData.following.length : 0}</p>
+      
+      {/* Connect Button */}
+      <button className="connect-button" onClick={() => handleConnect(profileData.userId)}>
+        Connect
+      </button>
     </div>
   </div>
 )}
+
 
 
 </div>
