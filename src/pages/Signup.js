@@ -198,7 +198,7 @@ function Signup() {
 
           {success && (
             <p className="success-message">
-              {success} <span className="redirect-countdown">{countdown}s</span>
+              {success} <span className="redirect-countdown">{countdown}</span>seconds...
             </p>
           )}
           {error && <p className="error-message">{error}</p>}
