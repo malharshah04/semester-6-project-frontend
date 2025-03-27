@@ -211,7 +211,7 @@ function Login() {
           {error && <p className="error-message">{error}</p>}
           {countdown > 0 && (
             <p className="redirect-countdown">
-              Redirecting in <span>{countdown}</span><span></span> seconds...
+              Redirecting in <span>{countdown}</span> seconds...
             </p>
           )}
         </div>
