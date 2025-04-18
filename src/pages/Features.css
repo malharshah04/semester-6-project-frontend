@@ -132,7 +132,7 @@ body {
   text-transform: uppercase;
   letter-spacing: 3px;
   position: relative;
-  text-shadow: 0 0 10px rgba(0, 255, 255, 0.7);
+ 
 }
 
 .feature-section h2::after {
@@ -283,32 +283,14 @@ body {
     padding: 10px;
   }
   
-  .navbar-link::before {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 0;
-    height: 2px;
-    background: linear-gradient(to right, #ff00ff, #00ffff);
-    transition: width 0.3s ease;
-  }
   
-  .navbar-link:hover {
-    color: #00ffff;
-    text-shadow: 0 0 10px rgba(0, 255, 255, 0.7);
-    transform: scale(1.1);
-  }
+  
   
   .navbar-link:hover::before {
     width: 100%;
   }
   
-  .navbar-link.active {
-    color: #ff00ff;
-    text-shadow: 0 0 10px rgba(255, 0, 255, 0.7);
-    font-weight: bold;
-  }
+ 
   
   .navbar-link.active::before {
     width: 100%;
@@ -530,3 +512,4 @@ body {
   
   /* Add custom fonts */
   @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
+  * { font-family: sans-serif; }

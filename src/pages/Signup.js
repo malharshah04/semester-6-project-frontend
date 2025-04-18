@@ -119,7 +119,7 @@ function Signup() {
         </div>
         <div className="auth-buttons">
           <Link to="/login" className="login-btn">Login</Link>
-          <Link to="/signup" className="signup-btn active">Sign Up</Link>
+          <Link to="/signup" className="login-btn">Sign Up</Link>
         </div>
       </nav>
 

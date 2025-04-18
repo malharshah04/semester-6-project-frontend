@@ -91,16 +91,6 @@ body {
   position: relative;
 }
 
-.navbar-link:after {
-  content: '';
-  position: absolute;
-  width: 0;
-  height: 2px;
-  bottom: 0;
-  left: 0;
-  background-color: #4fd1c5;
-  transition: width 0.3s;
-}
 
 .navbar-link:hover:after {
   width: 100%;
@@ -460,3 +450,4 @@ body {
     margin-bottom: 10px;
   }
 }
+* { font-family: sans-serif; }

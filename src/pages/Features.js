@@ -14,11 +14,11 @@ function Features() {
         <div className="navbar-items">
           <Link to="/" className="navbar-link">Home</Link>
           <Link to="/about" className="navbar-link">About</Link>
-          <Link to="/features" className="navbar-link active">Features</Link>
+          
         </div>
         <div className="auth-buttons">
           <Link to="/login" className="login-btn">Login</Link>
-          <Link to="/signup" className="signup-btn">Sign Up</Link>
+          <Link to="/signup" className="login-btn">Sign Up</Link>
         </div>
       </nav>
 

@@ -78,16 +78,7 @@
   position: relative;
 }
 
-.navbar-link:after {
-  content: '';
-  position: absolute;
-  width: 0;
-  height: 2px;
-  bottom: 0;
-  left: 0;
-  background-color: #4fd1c5;
-  transition: width 0.3s;
-}
+
 
 .navbar-link:hover {
   color: var(--text-light);
@@ -103,17 +94,7 @@
   font-weight: 700;
 }
 
-.navbar-link.active::after {
-  content: '';
-  position: absolute;
-  width: 100%;
-  height: 3px;
-  bottom: 0;
-  left: 0;
-  background: var(--wild-gradient);
-  background-size: 200% 200%;
-  animation: gradient-shift 3s ease infinite;
-}
+
 
 /* Authentication Buttons */
 .auth-buttons {
@@ -545,3 +526,4 @@
     background: rgba(50, 50, 50, 0.95);
   }
 }
+* { font-family: sans-serif; }

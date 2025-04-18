@@ -8,6 +8,179 @@
   overflow: hidden; /* Change from auto to hidden to prevent outer scrolling */
   position: relative;
 }
+/* Call Controls */
+.call-controls {
+  display: flex;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.icon-button {
+  background: none;
+  border: none;
+  color: #333;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 5px;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.icon-button:hover {
+  background-color: #f0f0f0;
+}
+
+.icon-button.accept-call {
+  background-color: #4CAF50;
+  color: white;
+}
+
+.icon-button.decline-call {
+  background-color: #f44336;
+  color: white;
+}
+
+.icon-button.end-call {
+  background-color: #f44336;
+  color: white;
+}
+
+/* Call Overlay */
+.call-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.call-container {
+  background: white;
+  padding: 2rem;
+  border-radius: 10px;
+  text-align: center;
+  max-width: 500px;
+  width: 90%;
+}
+
+.call-status p {
+  margin-bottom: 1.5rem;
+  font-size: 1.2rem;
+}
+
+.call-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.call-buttons button {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 5px;
+  font-size: 1rem;
+  cursor: pointer;
+  min-width: 100px;
+}
+
+.call-buttons .accept {
+  background-color: #4CAF50;
+  color: white;
+}
+
+.call-buttons .decline {
+  background-color: #f44336;
+  color: white;
+}
+
+/* Active Call UI */
+.active-call {
+  width: 100%;
+}
+
+.video-container {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%; /* 16:9 aspect ratio */
+  background: #000;
+  margin-bottom: 1rem;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.remote-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.local-video {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  width: 25%;
+  max-width: 200px;
+  border: 2px solid white;
+  border-radius: 5px;
+}
+
+.audio-call-ui {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+.user-avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+
+.user-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.end-call-button {
+  background-color: #f44336;
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 5px;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 auto;
+}
+
+.end-call-button:hover {
+  background-color: #d32f2f;
+}
 /* Chat Navbar */
 .chat-navbar {
   position: sticky;
@@ -1008,3 +1181,4 @@ h3 {
 ::-webkit-scrollbar-thumb:hover {
   background: #a0a0a0;
 }
+* { font-family: sans-serif; }

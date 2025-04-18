@@ -24,7 +24,7 @@
 
 .navbar-items {
     display: flex;
-    gap: 20px;
+    gap: 50px;
 }
 
 .navbar-link {
@@ -35,7 +35,7 @@
     padding: 5px 0;
     font-weight: 600; /* Increased weight for better visibility */
     transition: all 0.3s ease;
-    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5); /* Dark text shadow for better contrast */
+   
 }
 .logout-button {
   background: none;
@@ -47,20 +47,11 @@
   display: inline;
 }
 .navbar-link:hover {
-    color: #00ffaa;
-    transform: translateY(-3px);
+    color: #Ffffff;
+    
 }
 
-.navbar-link::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 0;
-    height: 2px;
-    background-color: #00ffaa;
-    transition: width 0.3s ease;
-}
+
 
 .navbar-link:hover::after {
     width: 100%;
@@ -542,3 +533,4 @@
     from { opacity: 1; transform: translateY(0); }
     to { opacity: 0; transform: translateY(-15px); }
 }
+* { font-family: sans-serif; }
