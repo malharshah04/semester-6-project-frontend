@@ -65,45 +65,47 @@ const CreatePost = () => {
 
     fetchUserData();
   }, [navigate]);
-
-  // Fetch posts for the feed
   useEffect(() => {
     const fetchPosts = async () => {
       try {
-        // Get userData from localStorage and parse it
         const userData = JSON.parse(localStorage.getItem("userData"));
-        if (!userData || !userData.email) {
-          throw new Error("User data or email not found in localStorage.");
-        }
-  
-        const email = userData.email;
-        console.log("Extracted email:", email); // Debugging log
+        if (!userData?.email) return;
   
         const response = await axios.get(
-          `https://semester-6-project-backend.onrender.com/api/users/email/${email}/posts`
+          `https://semester-6-project-backend.onrender.com/api/users/email/${userData.email}/posts`
         );
   
-        // Ensure the response contains the `posts` array
-        if (response.data.success && Array.isArray(response.data.posts)) {
-          setPosts(response.data.posts);
-        } else {
-          console.error("Invalid posts data:", response.data);
-          setPosts([]); // Set posts to an empty array if the data is invalid
+        if (response.data.success) {
+          // Refresh URLs for each post
+          const postsWithRefreshedUrls = await Promise.all(
+            response.data.posts.map(async (post) => {
+              if (post.filePath) {
+                try {
+                  const refreshResponse = await axios.post(
+                    `https://semester-6-project-backend.onrender.com/api/users/email/${userData.email}/refresh-url`,
+                    { filePath: post.filePath }
+                  );
+                  return { ...post, url: refreshResponse.data.signedUrl };
+                } catch (error) {
+                  console.error("Error refreshing URL:", error);
+                  return post; // Return original post if refresh fails
+                }
+              }
+              return post;
+            })
+          );
+          setPosts(postsWithRefreshedUrls);
         }
       } catch (error) {
         console.error("Error fetching posts:", error);
-        setPosts([]); // Set posts to an empty array in case of an error
       }
     };
   
-    fetchPosts(); // Call the function inside useEffect
-    const interval = setInterval(fetchPosts, 10000);
+    fetchPosts();
+    const interval = setInterval(fetchPosts, 30 * 60 * 1000); // Refresh every 30 minutes
   
-    // Cleanup interval on unmount
     return () => clearInterval(interval);
-  
-  }, []); // Empty dependency array ensures it runs once on mount
-  
+  }, []);
     
   useEffect(() => {
     // Function to generate signed URL
@@ -119,8 +121,8 @@ const CreatePost = () => {
     // Generate the signed URL immediately
     generateSignedUrl();
   
-    // Set interval to update signed URL every 20 hours
-    const interval = setInterval(generateSignedUrl, 2);
+    const interval = setInterval(generateSignedUrl, 20 * 60 * 60 * 1000); // 20 hours
+
     return () => clearInterval(interval);
   }, [filePath]); 
     // Poll every 10 seconds
@@ -287,35 +289,63 @@ const CreatePost = () => {
     }
   };
 
-  const handlePreview = async () => {
-    if (!filePath) {
-      alert("Please upload the file first!");
-      return;
+const handlePreview = async () => {
+  if (!filePath) {
+    alert("Please upload the file first!");
+    return;
+  }
+
+  setFetchingPreview(true);
+  try {
+    const userData = JSON.parse(localStorage.getItem("userData"));
+    if (!userData?.email) {
+      throw new Error("User data or email not found in localStorage.");
     }
 
-    setFetchingPreview(true);
-    try {
-        const userData = JSON.parse(localStorage.getItem("userData"));
-        if (!userData || !userData.email) {
-          throw new Error("User data or email not found in localStorage.");
-        }
+    const email = userData.email;
+    const token = localStorage.getItem("token");
     
-        const email = userData.email;
-      const response = await axios.post(
-        `https://semester-6-project-backend.onrender.com/api/users/email/${email}/preview-post`,
-        {
-          filePath: filePath,
-        }
-      );
-
-      setSignedUrl(response.data.signedUrl);
-    } catch (error) {
-      console.error("Error fetching signed URL:", error);
-      alert("Failed to fetch signed URL.");
-    } finally {
-      setFetchingPreview(false);
+    if (!token) {
+      throw new Error("No authentication token found");
     }
-  };
+
+    const response = await axios.post(
+      `https://semester-6-project-backend.onrender.com/api/users/email/${email}/refresh-url`,
+      { filePath },
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+          'Content-Type': 'application/json'
+        }
+      }
+    );
+
+    if (!response.data?.signedUrl) {
+      throw new Error("No signed URL returned from server");
+    }
+
+    setSignedUrl(response.data.signedUrl);
+  } catch (error) {
+    console.error("Error fetching signed URL:", error);
+    
+    // More specific error messages
+    if (error.response) {
+      // The request was made and the server responded with a status code
+      console.error("Server responded with:", error.response.status);
+      alert(`Server error: ${error.response.status}`);
+    } else if (error.request) {
+      // The request was made but no response was received
+      console.error("No response received from server");
+      alert("No response from server. Check your connection.");
+    } else {
+      // Something happened in setting up the request
+      console.error("Request setup error:", error.message);
+      alert(`Request error: ${error.message}`);
+    }
+  } finally {
+    setFetchingPreview(false);
+  }
+};
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -515,8 +545,27 @@ useEffect(() => {
                   <span className="username">{post.email}</span>
                 </div>
                 <div className="post-media">
-                  <iframe src={post.url} className="post-iframe" title="Post Media"></iframe>
-                </div>
+  {post.url ? (
+    <iframe 
+      src={post.url} 
+      className="post-iframe" 
+      title="Post Media"
+      onError={(e) => {
+        // Handle iframe loading error
+        e.target.style.display = 'none';
+        const img = document.createElement('img');
+        img.src = 'fallback-image.png';
+        img.alt = 'Post content unavailable';
+        img.className = 'post-fallback-image';
+        e.target.parentNode.appendChild(img);
+      }}
+    />
+  ) : (
+    <div className="post-media-unavailable">
+      Media content unavailable
+    </div>
+  )}
+</div>
                 <div className="post-description">{post.description}</div>
                 <div className="post-hashtags">{post.hashtags}</div>
                 <div className="post-date">

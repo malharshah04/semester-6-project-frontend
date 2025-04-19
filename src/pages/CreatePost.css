@@ -704,4 +704,17 @@ body {
   color: #6c757d;
   font-style: italic;
 }
+.post-fallback-image {
+  max-width: 100%;
+  max-height: 400px;
+  object-fit: contain;
+  background: #f0f0f0;
+}
+
+.post-media-unavailable {
+  padding: 20px;
+  text-align: center;
+  background: #f0f0f0;
+  color: #666;
+}
 * { font-family: sans-serif; }
