@@ -11,10 +11,50 @@ function User() {
   const [error, setError] = useState(null);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [posts, setPosts] = useState([]);
-  const [followersPosts, setFollowersPosts] = useState([]); // New state for followers' posts
+  const [followersPosts, setFollowersPosts] = useState([]);
   const dropdownRef = useRef(null);
-const [profileData, setProfileData] = useState(null);
-const [profilePicture, setProfilePicture] = useState("default-avatar.png");
+  const [profileData, setProfileData] = useState(null);
+  const [profilePicture, setProfilePicture] = useState("default-avatar.png");
+
+  // Function to refresh URLs for posts
+  const refreshPostUrls = async (postList) => {
+    const token = localStorage.getItem("token");
+    const userData = JSON.parse(localStorage.getItem("userData"));
+    const email = userData ? userData.email : null;
+
+    if (!token || !email) return postList;
+
+    try {
+      const postsWithUrls = await Promise.all(
+        postList.map(async (post) => {
+          if (!post.filePath) return post;
+          
+          try {
+            const response = await axios.post(
+              `https://semester-6-project-backend.onrender.com/api/users/email/${email}/refresh-url`,
+              { filePath: post.filePath },
+              {
+                headers: {
+                  Authorization: `Bearer ${token}`,
+                  'Content-Type': 'application/json'
+                }
+              }
+            );
+
+            return { ...post, url: response.data.signedUrl };
+          } catch (error) {
+            console.error("Error refreshing URL:", error);
+            return post; // Return original post if refresh fails
+          }
+        })
+      );
+      return postsWithUrls;
+    } catch (error) {
+      console.error("Error refreshing URLs:", error);
+      return postList;
+    }
+  };
+
   // Fetch user data on mount
   useEffect(() => {
     const fetchUserData = async () => {
@@ -50,24 +90,26 @@ const [profilePicture, setProfilePicture] = useState("default-avatar.png");
         );
 
         if (postsResponse.data.posts && postsResponse.data.posts.length > 0) {
-          setPosts(postsResponse.data.posts);
+          const postsWithUrls = await refreshPostUrls(postsResponse.data.posts);
+          setPosts(postsWithUrls);
         } else {
           console.log("No posts available for this user.");
         }
 
         // Fetch followers
         const followersResponse = await axios.get(
-          `https://semester-6-project-backend.onrender.com/api/users/email/${email}/all`, // Assuming this endpoint returns followers
+          `https://semester-6-project-backend.onrender.com/api/users/email/${email}/all`,
           {
             headers: { Authorization: `Bearer ${token}` },
           }
         );
+        
         console.log("Followers Response", followersResponse);
         const followers = followersResponse.data.data.followers;
         console.log(followers);
-        // Extract user IDs
-        const followerIds = followers.map((follower) => follower); // Since it's already an array of IDs
-console.log(followerIds);
+        
+        const followerIds = followers.map((follower) => follower);
+        console.log(followerIds);
 
         // Fetch posts for each follower
         const fetchFollowersPosts = async () => {
@@ -91,21 +133,15 @@ console.log(followerIds);
                   }
                 );
 
-                if (
-                  followerPostsResponse.data &&
-                  followerPostsResponse.data.posts
-                ) {
-                  return followerPostsResponse.data.posts;
+                if (followerPostsResponse.data && followerPostsResponse.data.posts) {
+                  const postsWithUrls = await refreshPostUrls(followerPostsResponse.data.posts);
+                  return postsWithUrls;
                 } else {
-                  console.log(
-                    `No posts found for follower with email: ${followerEmail}`
-                  );
+                  console.log(`No posts found for follower with email: ${followerEmail}`);
                   return [];
                 }
               } else {
-                console.error(
-                  `Error: Email not found for user ID ${userId}`
-                );
+                console.error(`Error: Email not found for user ID ${userId}`);
                 return [];
               }
             } catch (error) {
@@ -114,10 +150,8 @@ console.log(followerIds);
             }
           });
 
-          // Wait for all promises to resolve and then set the state
           Promise.all(promises)
             .then((results) => {
-              // Flatten the array of arrays into a single array of posts
               const allFollowersPosts = results.flat();
               setFollowersPosts(allFollowersPosts);
             })
@@ -174,18 +208,19 @@ console.log(followerIds);
       console.error("Error liking post:", error);
     }
   };
+
   const fetchUserProfileImage = async () => {
     console.log("🚀 Fetching user profile image...");
 
     const token = localStorage.getItem("token");
-    const userId = localStorage.getItem("currentUserId");  // Get userId from localStorage
+    const userId = localStorage.getItem("currentUserId");
 
     if (!token || !userId) {
         console.error("❌ No token or userId found.");
         return;
     }
 
-    console.log(`📩 Fetching image for userId: ${userId}`);  // ✅ Debugging
+    console.log(`📩 Fetching image for userId: ${userId}`);
 
     try {
         const response = await axios.get(
@@ -202,14 +237,14 @@ console.log(followerIds);
         }
     } catch (error) {
         console.error(`❌ Error fetching profile image for userId ${userId}:`, error);
-        setProfilePicture("default-avatar.png"); // Fallback image
+        setProfilePicture("default-avatar.png");
     }
-};
+  };
 
-
-useEffect(() => {
+  useEffect(() => {
     fetchUserProfileImage();
-}, []);
+  }, []);
+
   // Handle adding a comment
   const handleComment = (postId) => {
     setPosts((prevPosts) =>
@@ -241,7 +276,6 @@ useEffect(() => {
         throw new Error("No comment to add.");
       }
 
-      // Add the comment to the post
       const response = await axios.post(
         `https://semester-6-project-backend.onrender.com/api/users/email/${email}/add-comment`,
         {
@@ -250,7 +284,6 @@ useEffect(() => {
         }
       );
 
-      // Update the posts state
       setPosts((prevPosts) =>
         prevPosts.map((post) =>
           post.id === postId
@@ -289,7 +322,7 @@ useEffect(() => {
   const handleLogout = () => {
     localStorage.removeItem("userData");
     localStorage.removeItem("token");
-    navigate("/login"); // Redirect to login page
+    navigate("/login");
   };
 
   return (
@@ -318,40 +351,31 @@ useEffect(() => {
            <span className="nav-item" onClick={() => navigate("/profile")}>
             Profile
           </span>
-          
         </div>
 
-        {/* Profile Dropdown */}
-      
-                <div className="profile-section navbar-link">
-    <img 
-        src={profilePicture} 
-        alt="Profile" 
-        className="navbar-profile-pic" 
-    />
-    <button 
-        className="navbar-link logout-button" 
-        onClick={() => {
-            localStorage.removeItem('userData');
-            navigate('/login');
-        }}
-    >
-        {userName} | Logout
-    </button>
-</div>
+        <div className="profile-section navbar-link">
+          <img 
+              src={profilePicture} 
+              alt="Profile" 
+              className="navbar-profile-pic" 
+          />
+          <button 
+              className="navbar-link logout-button" 
+              onClick={() => {
+                  localStorage.removeItem('userData');
+                  navigate('/login');
+              }}
+          >
+              {userName} | Logout
+          </button>
+        </div>
       </nav>
 
-      {/* Dashboard Content */}
       <div className="dashboard-content">
-        {/* Link to Matching Page */}
-       
-
-        {/* Posts Section */}
         <div className="matching-link">
           <Link to="/matching">Find new friends</Link>
         </div>
         <div className="posts-section">
-
           <h2>My Posts</h2>
           {Array.isArray(posts) && posts.length > 0 ? (
             posts.map((post) => (
@@ -361,30 +385,41 @@ useEffect(() => {
                   <span className="username">{post.email}</span>
                 </div>
                 <div className="post-media">
-                  <iframe
-                    src={post.url}
-                    className="post-iframe"
-                    title="Post Media"
-                  ></iframe>
+                  {post.url ? (
+                    <iframe 
+                      src={post.url} 
+                      className="post-iframe" 
+                      title="Post Media"
+                      onError={(e) => {
+                        e.target.style.display = 'none';
+                        const img = document.createElement('img');
+                        img.src = 'fallback-image.png';
+                        img.alt = 'Post content unavailable';
+                        img.className = 'post-fallback-image';
+                        e.target.parentNode.appendChild(img);
+                      }}
+                    />
+                  ) : (
+                    <div className="post-media-unavailable">
+                      Media content unavailable
+                    </div>
+                  )}
                 </div>
                 <div className="post-description">{post.description}</div>
                 <div className="post-hashtags">{post.hashtags}</div>
                 <div className="post-date">
                   {post.timestamp
                     ? new Date(
-                        post.timestamp._seconds
-                          ? post.timestamp._seconds * 1000
-                          : post.timestamp
+                        post.timestamp._seconds ? post.timestamp._seconds * 1000 : post.timestamp
                       ).toLocaleString()
                     : "No Date Available"}
                 </div>
 
-                {/* Like and Comment Buttons */}
                 <div className="post-actions">
                   <button
                     className="like-btn"
                     onClick={() => handleLike(post.id)}
-                    style={{ color: post.liked ? "red" : "black" }} // Change color if liked
+                    style={{ color: post.liked ? "red" : "black" }}
                   >
                     {post.likes ? post.likes.length : 0} Likes
                   </button>
@@ -396,7 +431,6 @@ useEffect(() => {
                   </button>
                 </div>
 
-                {/* Comment Popup */}
                 {post.showComments && (
                   <div className="comment-popup">
                     <div className="comment-popup-content">
@@ -430,7 +464,6 @@ useEffect(() => {
           )}
         </div>
 
-        {/* Followers' Posts Section */}
         <div className="followers-posts-section">
           <h2>Followers' Posts</h2>
           {Array.isArray(followersPosts) && followersPosts.length > 0 ? (
@@ -441,30 +474,41 @@ useEffect(() => {
                   <span className="username">{post.email}</span>
                 </div>
                 <div className="post-media">
-                  <iframe
-                    src={post.url}
-                    className="post-iframe"
-                    title="Post Media"
-                  ></iframe>
+                  {post.url ? (
+                    <iframe 
+                      src={post.url} 
+                      className="post-iframe" 
+                      title="Post Media"
+                      onError={(e) => {
+                        e.target.style.display = 'none';
+                        const img = document.createElement('img');
+                        img.src = 'fallback-image.png';
+                        img.alt = 'Post content unavailable';
+                        img.className = 'post-fallback-image';
+                        e.target.parentNode.appendChild(img);
+                      }}
+                    />
+                  ) : (
+                    <div className="post-media-unavailable">
+                      Media content unavailable
+                    </div>
+                  )}
                 </div>
                 <div className="post-description">{post.description}</div>
                 <div className="post-hashtags">{post.hashtags}</div>
                 <div className="post-date">
                   {post.timestamp
                     ? new Date(
-                        post.timestamp._seconds
-                          ? post.timestamp._seconds * 1000
-                          : post.timestamp
+                        post.timestamp._seconds ? post.timestamp._seconds * 1000 : post.timestamp
                       ).toLocaleString()
                     : "No Date Available"}
                 </div>
 
-                {/* Like and Comment Buttons */}
                 <div className="post-actions">
                   <button
                     className="like-btn"
                     onClick={() => handleLike(post.id)}
-                    style={{ color: post.liked ? "red" : "black" }} // Change color if liked
+                    style={{ color: post.liked ? "red" : "black" }}
                   >
                     {post.likes ? post.likes.length : 0} Likes
                   </button>
@@ -476,7 +520,6 @@ useEffect(() => {
                   </button>
                 </div>
 
-                {/* Comment Popup */}
                 {post.showComments && (
                   <div className="comment-popup">
                     <div className="comment-popup-content">
