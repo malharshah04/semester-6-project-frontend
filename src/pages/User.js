@@ -175,46 +175,81 @@ function User() {
 
     fetchUserData();
   }, [navigate]);
-// Update the handleLike function to handle both user posts and followers posts
-const handleLike = async (postId) => {
-  const token = localStorage.getItem("token");
-  const userData = JSON.parse(localStorage.getItem("userData"));
-  const email = userData ? userData.email : null;
-
-  if (!token || !email) {
-    console.error("No token or email found.");
-    return;
-  }
-
-  try {
-    const response = await axios.post(
-      `https://semester-6-project-backend.onrender.com/api/users/email/${email}/like-post`,
-      { postId },
-      {
-        headers: { Authorization: `Bearer ${token}` },
+  const handleLike = async (postId) => {
+    const token = localStorage.getItem("token");
+    const userData = JSON.parse(localStorage.getItem("userData"));
+    const email = userData ? userData.email : null;
+  
+    if (!token || !email) {
+      console.error("No token or email found.");
+      return;
+    }
+  
+    try {
+      // Find the post in either posts or followersPosts
+      const allPosts = [...posts, ...followersPosts];
+      const post = allPosts.find(p => p.id === postId);
+      
+      if (!post) {
+        console.error("Post not found in either user posts or followers posts");
+        return;
       }
-    );
-
-    // Update both posts and followersPosts states
-    setPosts(prevPosts =>
-      prevPosts.map(post =>
-        post.id === postId
-          ? { ...post, likes: response.data.likes, liked: !post.liked }
-          : post
-      )
-    );
-
-    setFollowersPosts(prevPosts =>
-      prevPosts.map(post =>
-        post.id === postId
-          ? { ...post, likes: response.data.likes, liked: !post.liked }
-          : post
-      )
-    );
-  } catch (error) {
-    console.error("Error liking post:", error);
-  }
-};
+  
+      // Determine if it's a user post or follower post
+      const isFollowerPost = followersPosts.some(p => p.id === postId);
+      const postOwnerEmail = isFollowerPost ? post.email : email;
+  
+      const response = await axios.post(
+        `https://semester-6-project-backend.onrender.com/api/users/email/${email}/like-post`,
+        { 
+          postId,
+          postOwnerEmail // Send the post owner's email
+        },
+        {
+          headers: { Authorization: `Bearer ${token}` },
+        }
+      );
+  
+      // Update the appropriate state
+      if (isFollowerPost) {
+        setFollowersPosts(prevPosts =>
+          prevPosts.map(p =>
+            p.id === postId
+              ? { 
+                  ...p, 
+                  likes: response.data.likes, 
+                  liked: response.data.liked 
+                }
+              : p
+          )
+        );
+      } else {
+        setPosts(prevPosts =>
+          prevPosts.map(p =>
+            p.id === postId
+              ? { 
+                  ...p, 
+                  likes: response.data.likes, 
+                  liked: response.data.liked 
+                }
+              : p
+          )
+        );
+      }
+    } catch (error) {
+      console.error("Error liking post:", error);
+      if (error.response) {
+        console.error("Response data:", error.response.data);
+        console.error("Response status:", error.response.status);
+        
+        if (error.response.status === 404) {
+          alert("The like action couldn't be completed. The post may have been deleted.");
+        }
+      } else {
+        alert("Failed to like post. Please check your connection and try again.");
+      }
+    }
+  };
   const fetchUserProfileImage = async () => {
     console.log("🚀 Fetching user profile image...");
 
