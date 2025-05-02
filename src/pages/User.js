@@ -175,40 +175,46 @@ function User() {
 
     fetchUserData();
   }, [navigate]);
+// Update the handleLike function to handle both user posts and followers posts
+const handleLike = async (postId) => {
+  const token = localStorage.getItem("token");
+  const userData = JSON.parse(localStorage.getItem("userData"));
+  const email = userData ? userData.email : null;
 
-  // Handle like a post
-  const handleLike = async (postId) => {
-    const token = localStorage.getItem("token");
-    const userData = JSON.parse(localStorage.getItem("userData"));
-    const email = userData ? userData.email : null;
+  if (!token || !email) {
+    console.error("No token or email found.");
+    return;
+  }
 
-    if (!token || !email) {
-      console.error("No token or email found.");
-      return;
-    }
+  try {
+    const response = await axios.post(
+      `https://semester-6-project-backend.onrender.com/api/users/email/${email}/like-post`,
+      { postId },
+      {
+        headers: { Authorization: `Bearer ${token}` },
+      }
+    );
 
-    try {
-      await axios.post(
-        `https://semester-6-project-backend.onrender.com/api/users/email/${email}/like-post`,
-        { postId },
-        {
-          headers: { Authorization: `Bearer ${token}` },
-        }
-      );
+    // Update both posts and followersPosts states
+    setPosts(prevPosts =>
+      prevPosts.map(post =>
+        post.id === postId
+          ? { ...post, likes: response.data.likes, liked: !post.liked }
+          : post
+      )
+    );
 
-      // Update the posts state to reflect the new like count
-      setPosts((prevPosts) =>
-        prevPosts.map((post) =>
-          post.id === postId
-            ? { ...post, likes: post.likes ? post.likes + 1 : 1 }
-            : post
-        )
-      );
-    } catch (error) {
-      console.error("Error liking post:", error);
-    }
-  };
-
+    setFollowersPosts(prevPosts =>
+      prevPosts.map(post =>
+        post.id === postId
+          ? { ...post, likes: response.data.likes, liked: !post.liked }
+          : post
+      )
+    );
+  } catch (error) {
+    console.error("Error liking post:", error);
+  }
+};
   const fetchUserProfileImage = async () => {
     console.log("🚀 Fetching user profile image...");
 
