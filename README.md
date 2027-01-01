@@ -96,6 +96,22 @@ The app and the backend must use the same Firebase project.
 2. Under Authentication > Sign-in method, turn on Email/Password and Google.
 3. Follow the database steps in the [backend README](https://github.com/malharshah04/semester-6-project-backend#database-setup). This app never talks to the database directly.
 
+### Where each value goes
+
+In the Firebase console, open Project settings > General > Your apps. Copy each value into `.env`, in the main project folder:
+
+| In Firebase | In `.env` |
+| --- | --- |
+| `apiKey` | `REACT_APP_FIREBASE_API_KEY` (required) |
+| `authDomain` | `REACT_APP_FIREBASE_AUTH_DOMAIN` |
+| `projectId` | `REACT_APP_FIREBASE_PROJECT_ID` |
+| `storageBucket` | `REACT_APP_FIREBASE_STORAGE_BUCKET` |
+| `messagingSenderId` | `REACT_APP_FIREBASE_MESSAGING_SENDER_ID` |
+| `appId` | `REACT_APP_FIREBASE_APP_ID` |
+| `measurementId` | `REACT_APP_FIREBASE_MEASUREMENT_ID` |
+
+Restart `npm start` after you change this file. If you host the site, add the same names under your host's environment variables and deploy again.
+
 ## Project structure
 
 ```

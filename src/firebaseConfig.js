@@ -13,7 +13,7 @@ import {
 // .env to use your own project. These values are public in every web build.
 // For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
-  apiKey: process.env.REACT_APP_FIREBASE_API_KEY || "REMOVED",
+  apiKey: process.env.REACT_APP_FIREBASE_API_KEY || "missing-api-key",
   authDomain: process.env.REACT_APP_FIREBASE_AUTH_DOMAIN || "skillex-990d4.firebaseapp.com",
   projectId: process.env.REACT_APP_FIREBASE_PROJECT_ID || "skillex-990d4",
   storageBucket: process.env.REACT_APP_FIREBASE_STORAGE_BUCKET || "skillex-990d4.firebasestorage.app",
