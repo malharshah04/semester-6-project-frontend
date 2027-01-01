@@ -2,7 +2,7 @@
 
 Skillex helps people nearby trade skills. You list what you can teach and what you want to learn, find matches on a map, send a follow request, and then talk in chat rooms, share posts and watch short courses.
 
-This is the React app. The server is in [semester-6-project-backend](https://github.com/malharshah04/semester-6-project-backend).
+This is the React app. The server is in [skillex-backend](https://github.com/malharshah04/skillex-backend).
 
 ## Features
 
@@ -66,13 +66,13 @@ They are all in `package.json`, so `npm install` gets them. There is no `require
 
 You need [Node.js](https://nodejs.org) 20 or newer.
 
-1. Start the [backend](https://github.com/malharshah04/semester-6-project-backend) first. Its README covers the database.
+1. Start the [backend](https://github.com/malharshah04/skillex-backend) first. Its README covers the database.
 
 2. Get this project and install the libraries:
 
    ```bash
-   git clone https://github.com/malharshah04/semester-6-project-frontend.git
-   cd semester-6-project-frontend
+   git clone https://github.com/malharshah04/skillex-web.git
+   cd skillex-web
    npm install
    ```
 
@@ -94,7 +94,7 @@ The app and the backend must use the same Firebase project.
 
 1. Create a project in the [Firebase console](https://console.firebase.google.com) and add a web app to it.
 2. Under Authentication > Sign-in method, turn on Email/Password and Google.
-3. Follow the database steps in the [backend README](https://github.com/malharshah04/semester-6-project-backend#database-setup). This app never talks to the database directly.
+3. Follow the database steps in the [backend README](https://github.com/malharshah04/skillex-backend#database-setup). This app never talks to the database directly.
 
 ### Where each value goes
 
