@@ -68,7 +68,7 @@ export default function Enter({ joining = false }) {
     <div className="enter">
       <SlowNotice />
       <aside>
-        <Link to="/" className="brand"><Mark /><span>Skillex</span></Link>
+        <Link to="/" state={{ intro: true }} className="brand"><Mark /><span>Skillex</span></Link>
         <div ref={pieces}><Swap give={teaches[0] || (joining ? "" : "Your skill")} get={learns[0] || (joining ? "" : "Their skill")} locked={joining ? Boolean(teaches.length && learns.length) : Boolean(form.email && form.password)} /></div>
         <p>{joining ? teaches.length && learns.length ? "That's a trade. Now make your account." : "Add one skill on each side to lock the pieces." : "Good to see you again."}</p>
       </aside>

@@ -8,6 +8,7 @@ This is the website. The server is in the private repository `skillex-backend`.
 
 ## Features
 
+- An opening where the logo locks together as SkillXchange, and the same logo while pages load
 - A start page with two halves you can drag, where the words stretch to fill their side
 - Trades drawn as two pieces that lock together when both people agree
 - Find people as cards you swipe, a list or a map, with filters for skill, area and distance

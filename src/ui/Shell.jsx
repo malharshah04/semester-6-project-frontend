@@ -6,6 +6,7 @@ import { api, onSlow, post } from "../lib/api.js";
 import { LiveProvider, useEvent } from "../lib/live.jsx";
 import { ago, useLoad } from "../lib/load.js";
 import { useSession } from "../lib/session.jsx";
+import { Loading } from "./Intro.jsx";
 import { Avatar, Failed, Mark, spring, useNotices, Waiting } from "./bits.jsx";
 
 const Calls = lazy(() => import("./Calls.jsx"));
@@ -90,7 +91,7 @@ function Frame({ links, member }) {
     <div className="shell">
       <a className="skip" href="#main">Skip to the page</a>
       <nav className="rail" aria-label="Main">
-        <Link to={links[0][0]} className="brand"><Mark /><span>Skillex</span></Link>
+        <Link to="/" state={{ intro: true }} className="brand" aria-label="Skillex start page"><Mark /><span>Skillex</span></Link>
         <ul>
           {links.map(([to, name, Icon]) => (
             <li key={to}><NavLink to={to}>
@@ -117,7 +118,7 @@ function Frame({ links, member }) {
 export function Shell({ admin = false }) {
   const { user, state, error, check } = useSession();
   const { pathname, search } = useLocation();
-  if (state === "checking") return <div className="gate"><SlowNotice /><motion.div animate={{ scale: [1, 1.12, 1] }} transition={{ repeat: Infinity, duration: 1.2 }}><Mark size={72} /></motion.div><p>Signing you in</p></div>;
+  if (state === "checking") return <><SlowNotice /><Loading>Signing you in</Loading></>;
   if (state === "failed") return <div className="gate"><Failed error={error} retry={check} /></div>;
   if (!user) return <Navigate to="/login" state={{ next: pathname + search }} replace />;
   if (admin && user.role !== "admin") return <Navigate to="/user" replace />;
@@ -125,7 +126,7 @@ export function Shell({ admin = false }) {
   return (
     <LiveProvider>
       <SlowNotice />
-      <Suspense fallback={null}>{admin ? <Frame links={adminLinks} /> : <Calls><Frame links={memberLinks} member /></Calls>}</Suspense>
+      <Suspense fallback={<Loading />}>{admin ? <Frame links={adminLinks} /> : <Calls><Frame links={memberLinks} member /></Calls>}</Suspense>
     </LiveProvider>
   );
 }

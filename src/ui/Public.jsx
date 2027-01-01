@@ -9,8 +9,8 @@ export function PublicNav({ over = false }) {
   const { user } = useSession();
   return (
     <header className={`public-nav${over ? " over" : ""}`}>
-      <Link to="/" className="brand"><Mark /><span>Skillex</span></Link>
-      <nav aria-label="Main"><NavLink to="/features">Features</NavLink><NavLink to="/about">About</NavLink>{user ? <Link to="/user" className="nav-cta">Open Skillex</Link> : <><NavLink to="/login">Sign in</NavLink><Link to="/signup" className="nav-cta">Join</Link></>}</nav>
+      <Link to="/" state={{ intro: true }} className="brand"><Mark /><span>Skillex</span></Link>
+      <nav aria-label="Main"><NavLink to="/features">Features</NavLink><NavLink to="/about">About</NavLink>{user ? <Link to={user.role === "admin" ? "/admin" : "/user"} className="nav-cta">Open Skillex</Link> : <><NavLink to="/login">Sign in</NavLink><Link to="/signup" className="nav-cta">Join</Link></>}</nav>
     </header>
   );
 }

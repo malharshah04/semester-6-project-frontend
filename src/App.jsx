@@ -1,6 +1,7 @@
 import { Component, lazy, Suspense, useEffect } from "react";
 import { Link, Route, Routes, useLocation } from "react-router-dom";
 import { Mark } from "./ui/bits.jsx";
+import { Loading } from "./ui/Intro.jsx";
 import Landing from "./pages/Landing.jsx";
 
 const Shell = lazy(() => import("./ui/Shell.jsx").then((file) => ({ default: file.Shell })));
@@ -35,7 +36,7 @@ export default function App() {
   useEffect(() => { document.title = pathname === "/" ? `Skillex: ${titles["/"].toLowerCase()}` : `${titles[pathname] || "Not found"} | Skillex`; }, [pathname]);
   return (
     <Safety>
-      <Suspense fallback={<div className="gate"><Mark size={64} /></div>}>
+      <Suspense fallback={<Loading />}>
         <Routes>
           <Route path="/" element={<Landing />} />
           <Route path="/about" element={<About />} />

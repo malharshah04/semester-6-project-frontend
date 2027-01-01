@@ -1,13 +1,15 @@
 import { animate, motion, useMotionValue, useSpring } from "framer-motion";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { PiArrowsHorizontal, PiArrowsVertical } from "react-icons/pi";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { wake } from "../lib/api.js";
 import { SKILLS } from "../lib/words.js";
 import { Button, burst } from "../ui/bits.jsx";
+import { Intro } from "../ui/Intro.jsx";
 import { PublicFooter, PublicNav, Scenes, steps, Swap } from "../ui/Public.jsx";
 
 const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const examples = { teach: ["Guitar", "Marathi", "Excel", "Yoga"], learn: ["Python", "Baking", "Chess", "Spanish"] };
 
 function Ask({ label, kind, value, onChange }) {
@@ -17,7 +19,7 @@ function Ask({ label, kind, value, onChange }) {
 }
 
 /** Two halves of one trade. Drag the edge and the words stretch to fill their side. */
-function Hero() {
+function Hero({ covered }) {
   const navigate = useNavigate();
   const box = useRef(null), teach = useRef(null), learn = useRef(null), sizes = useRef(null), dragging = useRef(false);
   const target = useMotionValue(0.5);
@@ -55,9 +57,9 @@ function Hero() {
   // One small nudge shows that the edge moves.
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
-    const show = animate(target, [0.5, 0.64, 0.38, 0.5], { duration: 2.6, delay: 0.5, ease: "easeInOut" });
+    const show = animate(target, [0.5, 0.64, 0.38, 0.5], { duration: 2.6, delay: covered ? 2.2 : 0.5, ease: "easeInOut" });
     return () => show.stop();
-  }, [target]);
+  }, [target]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const move = (event) => {
     if (!dragging.current) return;
@@ -103,11 +105,17 @@ function Steps() {
 
 export default function Landing() {
   const navigate = useNavigate();
+  const { key, state } = useLocation();
+  // Plays on the first visit, and each time someone clicks the logo.
+  const [played, setPlayed] = useState(() => calm || (!state?.intro && sessionStorage.getItem("intro") === "seen") ? key : "");
+  const playing = !calm && played !== key;
   useEffect(() => { wake(); }, []);
+  useEffect(() => { sessionStorage.setItem("intro", "seen"); window.scrollTo(0, 0); }, [key]);
   return (
     <div className="public">
+      {playing && <Intro key={key} onDone={() => setPlayed(key)} />}
       <main><h1 className="sr">Skillex. Teach what you know, learn what you don't.</h1>
-        <Hero />
+        <Hero covered={playing} />
         <Steps />
         <section className="wrap"><h2>Everything around the trade</h2><Scenes /></section>
         <section className="last"><h2>No money. Just skills.</h2><Button kind="ink" onClick={() => navigate("/signup")}>Join Skillex</Button></section>
