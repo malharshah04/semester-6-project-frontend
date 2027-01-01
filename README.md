@@ -366,6 +366,10 @@ This protects the name "Skillex" and the logo, not the code. It only makes sense
 2. File **Form TM-A** online. Likely classes are 41 (education) and 42 (software as a service), and each class is charged separately.
 3. Pay [Rs 4,500 for each class](https://ipindia.gov.in/pages/trade-marks/learn/forms-and-official-fees) as a person, startup or small business, or Rs 9,000 as a larger company.
 
+## Credits
+
+**Designed and built by [Malhar Shah](https://github.com/malharshah04).**
+
 ---
 
 <p align="center">Made with love ❤️ by <a href="https://github.com/malharshah04">Malhar Shah</a></p>
