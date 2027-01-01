@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { getAuth, signInWithPopup, GoogleAuthProvider } from "firebase/auth";
 import './Login.css';
+import { API_URL } from "../config";
 
 function Login() {
   const [email, setEmail] = useState('');
@@ -70,7 +71,7 @@ function Login() {
     e.preventDefault();
   
     try {
-      const response = await axios.post('https://semester-6-project-backend.onrender.com/api/login', { email, password });
+      const response = await axios.post(`${API_URL}/api/login`, { email, password });
   
       if (response.data.success) {
         setSuccess(response.data.message);
@@ -107,7 +108,7 @@ function Login() {
       const user = result.user;
       const idToken = await user.getIdToken();
 
-      const response = await axios.post('https://semester-6-project-backend.onrender.com/api/google-login', { token: idToken });
+      const response = await axios.post(`${API_URL}/api/google-login`, { token: idToken });
 
       if (response.data.success) {
         console.log("🔐 Google Token Received:", response.data.token);
@@ -220,4 +221,4 @@ function Login() {
   );
 }
 
-export default Login;
+export default Login;

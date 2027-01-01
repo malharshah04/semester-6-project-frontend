@@ -3,6 +3,7 @@ import axios from "axios";
 import { Link, useNavigate } from "react-router-dom";
 import { FaUserCircle } from "react-icons/fa";
 import "./Admin.css";
+import { API_URL } from "../config";
 
 function Verified() {
   const [documents, setDocuments] = useState([]);
@@ -39,7 +40,7 @@ function Verified() {
 
   const fetchDocuments = async () => {
     try {
-      const response = await axios.get("https://semester-6-project-backend.onrender.com/api/admin/fetch-documents");
+      const response = await axios.get(`${API_URL}/api/admin/fetch-documents`);
       if (response.data.success) {
         setDocuments(response.data.documents);
       }
@@ -50,7 +51,7 @@ function Verified() {
 
   const handleVerify = async (email) => {
     try {
-      const response = await axios.post("https://semester-6-project-backend.onrender.com/api/admin/verify-document", { email });
+      const response = await axios.post(`${API_URL}/api/admin/verify-document`, { email });
 
       if (response.data.success) {
         alert("✅ Document Verified!");

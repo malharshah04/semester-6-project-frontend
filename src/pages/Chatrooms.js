@@ -4,6 +4,7 @@ import { FaUserCircle, FaGlobe, FaUserFriends } from "react-icons/fa";
 import axios from "axios";
 import "./Chatrooms.css";
 import { FaPhone, FaVideo, FaTimes } from "react-icons/fa";
+import { API_URL } from "../config";
 function Chatrooms() {
     const isInIframe = window.self !== window.top;
     const navigate = useNavigate();
@@ -43,9 +44,9 @@ const [profilePicture, setProfilePicture] = useState("default-avatar.png");
         }
 
         try {
-            console.log(`🌍 Sending request to API: https://semester-6-project-backend.onrender.com/api/users/email/${email}`);
+            console.log(`🌍 Sending request to API: ${API_URL}/api/users/email/${email}`);
             const response = await axios.get(
-                `https://semester-6-project-backend.onrender.com/api/users/email/${email}`,
+                `${API_URL}/api/users/email/${email}`,
                 { headers: { Authorization: `Bearer ${token}` } }
             );
 
@@ -82,9 +83,9 @@ const [profilePicture, setProfilePicture] = useState("default-avatar.png");
         }
     
         try {
-            console.log(`🌍 Sending request to API: https://semester-6-project-backend.onrender.com/api/users/userId/${email}`);
+            console.log(`🌍 Sending request to API: ${API_URL}/api/users/userId/${email}`);
             const response = await axios.get(
-                `https://semester-6-project-backend.onrender.com/api/users/userId/${email}`,
+                `${API_URL}/api/users/userId/${email}`,
                 { headers: { Authorization: `Bearer ${token}` } }
             );
     
@@ -121,7 +122,7 @@ const [profilePicture, setProfilePicture] = useState("default-avatar.png");
       try {
           // Step 1: Fetch the followers list
           const response = await axios.get(
-              `https://semester-6-project-backend.onrender.com/api/users/email/${email}/followers`,
+              `${API_URL}/api/users/email/${email}/followers`,
               { headers: { Authorization: `Bearer ${token}` } }
           );
   
@@ -133,7 +134,7 @@ const [profilePicture, setProfilePicture] = useState("default-avatar.png");
               followersList.map(async (follower) => {
                   try {
                       const imgResponse = await axios.get(
-                          `https://semester-6-project-backend.onrender.com/api/users/profileImage/${follower.userId}`
+                          `${API_URL}/api/users/profileImage/${follower.userId}`
                       );
                       return { ...follower, profilePicture: imgResponse.data.profilePicture || "default-avatar.png" };
                   } catch (err) {
@@ -175,7 +176,7 @@ const [profilePicture, setProfilePicture] = useState("default-avatar.png");
     
         try {
             console.log(`🌍 Fetching messages between ${currentUserId} and ${idToUse}`);
-            const response = await axios.get(`https://semester-6-project-backend.onrender.com/api/chat/messages`, {
+            const response = await axios.get(`${API_URL}/api/chat/messages`, {
                 params: { userId1: idToUse, userId2: currentUserId },
             });
     
@@ -204,7 +205,7 @@ const [profilePicture, setProfilePicture] = useState("default-avatar.png");
             console.log(`🌍 Fetching messages for skill: ${selectedSkill}`);
             const token = localStorage.getItem("token");
             const response = await axios.get(
-                `https://semester-6-project-backend.onrender.com/api/global/messages/${selectedSkill}`,
+                `${API_URL}/api/global/messages/${selectedSkill}`,
                 { headers: { Authorization: `Bearer ${token}` } }
             );
     
@@ -232,7 +233,7 @@ const [profilePicture, setProfilePicture] = useState("default-avatar.png");
     
             try {
                 console.log("📩 Sending direct message:", message);
-                await axios.post(`https://semester-6-project-backend.onrender.com/api/chat/messages`, message);
+                await axios.post(`${API_URL}/api/chat/messages`, message);
                 setNewMessage("");
                 fetchDirectMessages(); // Fetch messages immediately after sending
             } catch (error) {
@@ -255,7 +256,7 @@ const [profilePicture, setProfilePicture] = useState("default-avatar.png");
             try {
                 console.log(`📩 Sending message to skill: ${selectedSkill}`, message);
                 const token = localStorage.getItem("token");
-                await axios.post(`https://semester-6-project-backend.onrender.com/api/global/messages/${selectedSkill}`, message, {
+                await axios.post(`${API_URL}/api/global/messages/${selectedSkill}`, message, {
                     headers: { Authorization: `Bearer ${token}` }
                 });
                 setNewMessage("");
@@ -334,7 +335,7 @@ const [profilePicture, setProfilePicture] = useState("default-avatar.png");
     const clearChat = async () => {
       if (!selectedFollowerId || !currentUserId) return;
       try {
-          const response = await axios.delete("https://semester-6-project-backend.onrender.com/api/chat/clear", {
+          const response = await axios.delete(`${API_URL}/api/chat/clear`, {
               data: { userId1: currentUserId, userId2: selectedFollowerId },
               headers: { Authorization: `Bearer ${localStorage.getItem("token")}` }
           });
@@ -368,7 +369,7 @@ const [profilePicture, setProfilePicture] = useState("default-avatar.png");
         }
 
         const response = await axios.post(
-            `https://semester-6-project-backend.onrender.com/api/users/send-follow-request`,
+            `${API_URL}/api/users/send-follow-request`,
             { currentUserId, otherUserId },
             { headers: { Authorization: `Bearer ${token}` } }
         );
@@ -391,7 +392,7 @@ const [profilePicture, setProfilePicture] = useState("default-avatar.png");
         }
 
         const response = await axios.get(
-            `https://semester-6-project-backend.onrender.com/api/users/profile/${userId}`,
+            `${API_URL}/api/users/profile/${userId}`,
             { headers: { Authorization: `Bearer ${token}` } }
         );
 
@@ -424,7 +425,7 @@ const [profilePicture, setProfilePicture] = useState("default-avatar.png");
           try {
               console.log("🌍 Fetching skills...");
               const token = localStorage.getItem("token");
-              const response = await axios.get("https://semester-6-project-backend.onrender.com/api/skills", {
+              const response = await axios.get(`${API_URL}/api/skills`, {
                   headers: { Authorization: `Bearer ${token}` },
               });
   
@@ -464,7 +465,7 @@ const [profilePicture, setProfilePicture] = useState("default-avatar.png");
 
     try {
         const response = await axios.get(
-            `https://semester-6-project-backend.onrender.com/api/users/profileImage/${userId}`,
+            `${API_URL}/api/users/profileImage/${userId}`,
             { headers: { Authorization: `Bearer ${token}` } }
         );
 
@@ -628,7 +629,7 @@ useEffect(() => {
         try {
             console.log("🌍 Fetching skills...");
             const token = localStorage.getItem("token");
-            const response = await axios.get("https://semester-6-project-backend.onrender.com/api/skills", {
+            const response = await axios.get(`${API_URL}/api/skills`, {
                 headers: { Authorization: `Bearer ${token}` },
             });
     
@@ -1019,4 +1020,4 @@ const renderMessages = () => {
     );
 }
 
-export default Chatrooms;
+export default Chatrooms;

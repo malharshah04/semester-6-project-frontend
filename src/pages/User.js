@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { FaUserCircle } from "react-icons/fa";
 import axios from "axios";
 import "./User.css";
+import { API_URL } from "../config";
 
 function User() {
   const navigate = useNavigate();
@@ -31,7 +32,7 @@ function User() {
           
           try {
             const response = await axios.post(
-              `https://semester-6-project-backend.onrender.com/api/users/email/${email}/refresh-url`,
+              `${API_URL}/api/users/email/${email}/refresh-url`,
               { filePath: post.filePath },
               {
                 headers: {
@@ -71,7 +72,7 @@ function User() {
       try {
         // Fetch user details by email
         const userResponse = await axios.get(
-          `https://semester-6-project-backend.onrender.com/api/users/email/${email}`,
+          `${API_URL}/api/users/email/${email}`,
           {
             headers: { Authorization: `Bearer ${token}` },
           }
@@ -83,7 +84,7 @@ function User() {
 
         // Fetch posts for the user
         const postsResponse = await axios.get(
-          `https://semester-6-project-backend.onrender.com/api/users/email/${email}/posts`,
+          `${API_URL}/api/users/email/${email}/posts`,
           {
             headers: { Authorization: `Bearer ${token}` },
           }
@@ -98,7 +99,7 @@ function User() {
 
         // Fetch followers
         const followersResponse = await axios.get(
-          `https://semester-6-project-backend.onrender.com/api/users/email/${email}/all`,
+          `${API_URL}/api/users/email/${email}/all`,
           {
             headers: { Authorization: `Bearer ${token}` },
           }
@@ -116,7 +117,7 @@ function User() {
           const promises = followerIds.map(async (userId) => {
             try {
               const userResponse = await axios.get(
-                `https://semester-6-project-backend.onrender.com/api/users/${userId}`,
+                `${API_URL}/api/users/${userId}`,
                 {
                   headers: { Authorization: `Bearer ${token}` },
                 }
@@ -127,7 +128,7 @@ function User() {
 
                 // Fetch posts for the follower using the email
                 const followerPostsResponse = await axios.get(
-                  `https://semester-6-project-backend.onrender.com/api/users/email/${followerEmail}/posts`,
+                  `${API_URL}/api/users/email/${followerEmail}/posts`,
                   {
                     headers: { Authorization: `Bearer ${token}` },
                   }
@@ -200,7 +201,7 @@ function User() {
       const postOwnerEmail = isFollowerPost ? post.email : email;
   
       const response = await axios.post(
-        `https://semester-6-project-backend.onrender.com/api/users/email/${email}/like-post`,
+        `${API_URL}/api/users/email/${email}/like-post`,
         { 
           postId,
           postOwnerEmail // Send the post owner's email
@@ -265,7 +266,7 @@ function User() {
 
     try {
         const response = await axios.get(
-            `https://semester-6-project-backend.onrender.com/api/users/profileImage/${userId}`,
+            `${API_URL}/api/users/profileImage/${userId}`,
             { headers: { Authorization: `Bearer ${token}` } }
         );
 
@@ -318,7 +319,7 @@ function User() {
       }
 
       const response = await axios.post(
-        `https://semester-6-project-backend.onrender.com/api/users/email/${email}/add-comment`,
+        `${API_URL}/api/users/email/${email}/add-comment`,
         {
           postId: postId,
           comment: post.newComment,
@@ -598,4 +599,4 @@ function User() {
   );
 }
 
-export default User;
+export default User;

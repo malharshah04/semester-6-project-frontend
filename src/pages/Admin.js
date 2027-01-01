@@ -3,9 +3,10 @@ import { Link, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { FaUserCircle } from 'react-icons/fa';
 import io from 'socket.io-client';
+import { API_URL } from "../config";
 import './Admin.css'; // Import the separate CSS file
 
-const socket = io('https://semester-6-project-backend.onrender.com/');
+const socket = io(`${API_URL}/`);
 
 function Admin() {
   const [users, setUsers] = useState([]);
@@ -56,7 +57,7 @@ function Admin() {
         return;
       }
   
-      const response = await axios.get("https://semester-6-project-backend.onrender.com/api/admin", {
+      const response = await axios.get(`${API_URL}/api/admin`, {
         headers: { Authorization: `Bearer ${token}` },
       });
   

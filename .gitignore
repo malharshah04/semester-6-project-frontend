@@ -1,0 +1,15 @@
+node_modules/
+build/
+coverage/
+
+# Secrets
+.env
+.env.local
+.env.*.local
+
+*.log
+*.zip
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

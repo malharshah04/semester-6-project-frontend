@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { FaUserCircle } from "react-icons/fa";
 import axios from "axios";
 import "./CreatePost.css";
+import { API_URL } from "../config";
 
 
 const CreatePost = () => {
@@ -41,7 +42,7 @@ const CreatePost = () => {
 
       try {
         const response = await axios.get(
-          `https://semester-6-project-backend.onrender.com/api/users/email/${email}`,
+          `${API_URL}/api/users/email/${email}`,
           {
             headers: { Authorization: `Bearer ${token}` },
           }
@@ -72,7 +73,7 @@ const CreatePost = () => {
         if (!userData?.email) return;
   
         const response = await axios.get(
-          `https://semester-6-project-backend.onrender.com/api/users/email/${userData.email}/posts`
+          `${API_URL}/api/users/email/${userData.email}/posts`
         );
   
         if (response.data.success) {
@@ -82,7 +83,7 @@ const CreatePost = () => {
               if (post.filePath) {
                 try {
                   const refreshResponse = await axios.post(
-                    `https://semester-6-project-backend.onrender.com/api/users/email/${userData.email}/refresh-url`,
+                    `${API_URL}/api/users/email/${userData.email}/refresh-url`,
                     { filePath: post.filePath }
                   );
                   return { ...post, url: refreshResponse.data.signedUrl };
@@ -174,7 +175,7 @@ const CreatePost = () => {
   
       // Toggle like for the post
       const response = await axios.post(
-        `https://semester-6-project-backend.onrender.com/api/users/email/${email}/like-post`,
+        `${API_URL}/api/users/email/${email}/like-post`,
         {
           postId: postId,
         }
@@ -225,7 +226,7 @@ const CreatePost = () => {
   
       // Add the comment to the post
       const response = await axios.post(
-        `https://semester-6-project-backend.onrender.com/api/users/email/${email}/add-comment`,
+        `${API_URL}/api/users/email/${email}/add-comment`,
         {
           postId: postId,
           comment: post.newComment,
@@ -272,7 +273,7 @@ const CreatePost = () => {
       const email = userData.email;
   
       const response = await axios.post(
-        `https://semester-6-project-backend.onrender.com/api/users/email/${email}/upload-file`,
+        `${API_URL}/api/users/email/${email}/upload-file`,
         {
           file: file.file, // Base64-encoded file
           fileName: file.fileName, // File name
@@ -310,7 +311,7 @@ const handlePreview = async () => {
     }
 
     const response = await axios.post(
-      `https://semester-6-project-backend.onrender.com/api/users/email/${email}/refresh-url`,
+      `${API_URL}/api/users/email/${email}/refresh-url`,
       { filePath },
       {
         headers: {
@@ -384,7 +385,7 @@ const handlePreview = async () => {
   
     try {
       await axios.post(
-        `https://semester-6-project-backend.onrender.com/api/users/email/${email}/create-post`,
+        `${API_URL}/api/users/email/${email}/create-post`,
         {
           filePath: filePath,
           description: description,
@@ -395,7 +396,7 @@ const handlePreview = async () => {
       alert("Post created successfully!");
       // Refresh the feed after posting
       const response = await axios.get(
-        `https://semester-6-project-backend.onrender.com/api/users/email/${email}/posts`
+        `${API_URL}/api/users/email/${email}/posts`
       );
       setPosts(response.data);
     } catch (error) {
@@ -419,7 +420,7 @@ const handlePreview = async () => {
 
     try {
         const response = await axios.get(
-            `https://semester-6-project-backend.onrender.com/api/users/profileImage/${userId}`,
+            `${API_URL}/api/users/profileImage/${userId}`,
             { headers: { Authorization: `Bearer ${token}` } }
         );
 
@@ -624,4 +625,4 @@ useEffect(() => {
   );
 };
 
-export default CreatePost;
+export default CreatePost;

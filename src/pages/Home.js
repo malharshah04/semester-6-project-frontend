@@ -4,12 +4,13 @@ import axios from 'axios';
 import { motion } from 'framer-motion';
 import { FaCheckCircle, FaUsers, FaBook, FaComments, FaHandshake, FaFacebook, FaTwitter, FaInstagram, FaLinkedin } from 'react-icons/fa';
 import './Home.css';
+import { API_URL } from "../config";
 
 function Home() {
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
-    axios.get('https://semester-6-project-backend.onrender.com/')
+    axios.get(`${API_URL}/`)
       .then(response => {
         console.log(response.data);
       })
@@ -201,4 +202,4 @@ function HomeContent() {
   );
 }
 
-export default Home;
+export default Home;

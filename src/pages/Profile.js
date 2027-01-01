@@ -3,6 +3,7 @@ import { useNavigate, Link } from "react-router-dom";
 import axios from "axios";
 import { FaUserCircle } from "react-icons/fa";
 import "./Profile.css";
+import { API_URL } from "../config";
 
 function Profile() {
     const isInIframe = window.self !== window.top;
@@ -121,7 +122,7 @@ function Profile() {
 
         try {
             console.log("📩 Fetching user data...");
-            const response = await axios.get(`https://semester-6-project-backend.onrender.com/api/users/email/${email}/all`, {
+            const response = await axios.get(`${API_URL}/api/users/email/${email}/all`, {
                 headers: { Authorization: `Bearer ${token}` },
             });
 
@@ -153,7 +154,7 @@ function Profile() {
                 try {
                     const token = localStorage.getItem("token");
                     console.log(`Token used for request: ${token}`);
-                    const response = await axios.get(`https://semester-6-project-backend.onrender.com/api/users/id/${userId}`, {
+                    const response = await axios.get(`${API_URL}/api/users/id/${userId}`, {
                         headers: { Authorization: `Bearer ${token}` },
                     });
     
@@ -252,7 +253,7 @@ function Profile() {
             console.log("📤 Payload for Update:", updates);
 
             const response = await axios.put(
-                `https://semester-6-project-backend.onrender.com/api/users/email/${email}`,
+                `${API_URL}/api/users/email/${email}`,
                 updates,
                 { headers: { Authorization: `Bearer ${token}` } }
             );
@@ -363,7 +364,7 @@ function Profile() {
             console.log(`🚀 Sending request to upload document for ${email}...`);
     
             const response = await axios.post(
-                `https://semester-6-project-backend.onrender.com/api/users/email/${email}/upload`,
+                `${API_URL}/api/users/email/${email}/upload`,
                 requestBody,
                 {
                     headers: {
@@ -408,7 +409,7 @@ function Profile() {
             console.log(`🚀 Removing follower with ID: ${followerId} for user: ${email}...`);
     
             const response = await axios.post(
-                `https://semester-6-project-backend.onrender.com/api/users/remove-follower`,
+                `${API_URL}/api/users/remove-follower`,
                 {
                     userEmail: email,
                     followerId: followerId,  // 🔥 Fix: Use "followerId" instead of "otherUserId"
@@ -457,7 +458,7 @@ const handleRemoveFollowing = async (followingId) => {
         console.log(`🚀 Removing following with ID: ${followingId}...`);
 
         const response = await axios.post(
-            `https://semester-6-project-backend.onrender.com/api/users/remove-following`,
+            `${API_URL}/api/users/remove-following`,
             {
                 userEmail: email,
                 followingId: followingId,
@@ -504,7 +505,7 @@ const handleRemoveFollowRequest = async (requesterId) => {
         console.log(`🚀 Removing follow request from user ID: ${requesterId}...`);
 
         const response = await axios.post(
-            `https://semester-6-project-backend.onrender.com/api/users/remove-follow-request`,
+            `${API_URL}/api/users/remove-follow-request`,
             {
                 userEmail: email,
                 requesterId: requesterId,
@@ -554,7 +555,7 @@ const handleRemoveFollowRequest = async (requesterId) => {
             console.log(`🚀 Accepting follow request from user ID: ${requesterId}...`);
 
             const response = await axios.post(
-                `https://semester-6-project-backend.onrender.com/api/users/accept-follow-request`,
+                `${API_URL}/api/users/accept-follow-request`,
                 {
                     userEmail: userEmail,
                     requesterId: requesterId,
@@ -632,7 +633,7 @@ const handleRemoveFollowRequest = async (requesterId) => {
             console.log(`🚀 Sending request to upload image for ${email}...`);
 
             const response = await axios.post(
-                `https://semester-6-project-backend.onrender.com/api/users/email/${email}/upload-image`,
+                `${API_URL}/api/users/email/${email}/upload-image`,
                 requestBody,
                 {
                     headers: {
@@ -672,7 +673,7 @@ const handleRemoveFollowRequest = async (requesterId) => {
             return;
           }
     
-          const response = await axios.get(`https://semester-6-project-backend.onrender.com/api/users/email/${email}/get-profile-picture`);
+          const response = await axios.get(`${API_URL}/api/users/email/${email}/get-profile-picture`);
           
           if (response.data.success) {
             setProfilePicture(response.data.fileUrl);
@@ -710,7 +711,7 @@ const handleRemoveFollowRequest = async (requesterId) => {
         try {
             console.log("📩 Fetching verification status...");
             const response = await axios.get(
-                `https://semester-6-project-backend.onrender.com/api/users/verification-status/${email}`,
+                `${API_URL}/api/users/verification-status/${email}`,
                 {
                     headers: { Authorization: `Bearer ${token}` },
                 }
@@ -1035,4 +1036,4 @@ const handleRemoveFollowRequest = async (requesterId) => {
     );
 }
     
-export default Profile;
+export default Profile;

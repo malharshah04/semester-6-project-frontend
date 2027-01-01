@@ -6,6 +6,7 @@ import { MapContainer, TileLayer, Marker, Popup, Circle, useMap } from "react-le
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import "./Matchmaking.css";
+import { API_URL } from "../config";
 
 const Matchmaking = () => {
     const navigate = useNavigate();
@@ -35,7 +36,7 @@ const [profilePicture, setProfilePicture] = useState("default-avatar.png");
         }
     
         console.log("Fetching data for email:", email);
-        console.log("API URL:", `https://semester-6-project-backend.onrender.com/api/users/matchmaking/${email}`);
+        console.log("API URL:", `${API_URL}/api/users/matchmaking/${email}`);
         console.log("Authorization Header:", `Bearer ${token}`);
     
         // 🌍 Fetch user's location first
@@ -62,7 +63,7 @@ const [profilePicture, setProfilePicture] = useState("default-avatar.png");
     
                 // 🔹 Update backend with location
                 await axios.put(
-                    `https://semester-6-project-backend.onrender.com/api/users/email/${email}`,
+                    `${API_URL}/api/users/email/${email}`,
                     { location: userCoords },
                     { headers: { Authorization: `Bearer ${token}` } }
                 );
@@ -78,7 +79,7 @@ const [profilePicture, setProfilePicture] = useState("default-avatar.png");
         // 🔹 Now fetch matchmaking data
         try {
             const response = await axios.get(
-                `https://semester-6-project-backend.onrender.com/api/users/matchmaking/${email}`,
+                `${API_URL}/api/users/matchmaking/${email}`,
                 { headers: { Authorization: `Bearer ${token}` } }
             );
     
@@ -111,7 +112,7 @@ const [profilePicture, setProfilePicture] = useState("default-avatar.png");
     
         try {
             const response = await axios.get(
-                `https://semester-6-project-backend.onrender.com/api/users/search?area=${encodeURIComponent(searchArea)}&skill=${encodeURIComponent(searchSkill)}`,
+                `${API_URL}/api/users/search?area=${encodeURIComponent(searchArea)}&skill=${encodeURIComponent(searchSkill)}`,
                 { headers: { Authorization: `Bearer ${token}` } }
             );
     
@@ -151,7 +152,7 @@ const [profilePicture, setProfilePicture] = useState("default-avatar.png");
 
             // Send the follow request
             const response = await axios.post(
-                `https://semester-6-project-backend.onrender.com/api/users/send-follow-request`,
+                `${API_URL}/api/users/send-follow-request`,
                 {
                     currentUserId,
                     otherUserId,
@@ -213,7 +214,7 @@ const [profilePicture, setProfilePicture] = useState("default-avatar.png");
     
         try {
             const response = await axios.get(
-                `https://semester-6-project-backend.onrender.com/api/users/profileImage/${userId}`,
+                `${API_URL}/api/users/profileImage/${userId}`,
                 { headers: { Authorization: `Bearer ${token}` } }
             );
     

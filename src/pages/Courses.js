@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
 import { FaUserCircle } from "react-icons/fa";
 import axios from "axios";
+import { API_URL } from "../config";
 import "./User.css"; // Import CSS for styling
 
 function Courses() {
@@ -35,7 +36,7 @@ function Courses() {
     }
 
     try {
-      const response = await axios.get(`https://semester-6-project-backend.onrender.com/api/users/email/${email}`, {
+      const response = await axios.get(`${API_URL}/api/users/email/${email}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
 
@@ -55,7 +56,7 @@ function Courses() {
   const fetchVideos = async () => {
     try {
       console.log("📡 Fetching videos from server...");
-      const response = await axios.get("https://semester-6-project-backend.onrender.com/api/videos");
+      const response = await axios.get(`${API_URL}/api/videos`);
 
       if (response.data.success) {
         setVideos(response.data.videos);
@@ -107,7 +108,7 @@ function Courses() {
 
     try {
         const response = await axios.get(
-            `https://semester-6-project-backend.onrender.com/api/users/profileImage/${userId}`,
+            `${API_URL}/api/users/profileImage/${userId}`,
             { headers: { Authorization: `Bearer ${token}` } }
         );
 
@@ -218,4 +219,4 @@ useEffect(() => {
   );
 }
 
-export default Courses;
+export default Courses;

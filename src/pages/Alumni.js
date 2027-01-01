@@ -6,6 +6,7 @@ import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import axios from "axios";
 import './User.css';
+import { API_URL } from "../config";
 
 const Alumni = () => {
     const [alumniData, setAlumniData] = useState([]);
@@ -27,7 +28,7 @@ const Alumni = () => {
             try {
                 // Fetch user details by email
                 const userResponse = await axios.get(
-                    `https://semester-6-project-backend.onrender.com/api/users/email/${email}`,
+                    `${API_URL}/api/users/email/${email}`,
                     {
                         headers: { Authorization: `Bearer ${token}` },
                     }
@@ -41,7 +42,7 @@ const Alumni = () => {
                 const userId = userResponse.data?._id || localStorage.getItem("currentUserId");
                 if (userId) {
                     const profileResponse = await axios.get(
-                        `https://semester-6-project-backend.onrender.com/api/users/profileImage/${userId}`,
+                        `${API_URL}/api/users/profileImage/${userId}`,
                         { headers: { Authorization: `Bearer ${token}` } }
                     );
                     if (profileResponse.data?.profilePicture) {
@@ -56,7 +57,7 @@ const Alumni = () => {
         const fetchAlumni = async () => {
             try {
                 const response = await axios.get(
-                    "https://semester-6-project-backend.onrender.com/api/alumni", 
+                    `${API_URL}/api/alumni`, 
                     {
                         headers: { Authorization: `Bearer ${token}` },
                     }
@@ -172,4 +173,4 @@ const Alumni = () => {
     );
 };
 
-export default Alumni;
+export default Alumni;

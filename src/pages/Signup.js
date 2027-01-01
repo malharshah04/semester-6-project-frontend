@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { auth, googleProvider, signInWithPopup, createUserWithEmailAndPassword } from "../firebaseConfig";
 import "./Signup.css";
+import { API_URL } from "../config";
 
 function Signup() {
   const [name, setName] = useState("");
@@ -55,7 +56,7 @@ function Signup() {
         role: "user", // Always send "user" as the role
       };
 
-      const response = await axios.post("https://semester-6-project-backend.onrender.com/api/signup", signupData);
+      const response = await axios.post(`${API_URL}/api/signup`, signupData);
 
       if (response.data.success) {
         setSuccess("Signup successful! Redirecting to login...");
@@ -83,7 +84,7 @@ function Signup() {
         role: "user", // Always send "user" as the role
       };
 
-      const response = await axios.post("https://semester-6-project-backend.onrender.com/api/google-signup", googleSignupData);
+      const response = await axios.post(`${API_URL}/api/google-signup`, googleSignupData);
 
       if (response.data.success) {
         setSuccess("Google Signup successful!");
@@ -208,4 +209,4 @@ function Signup() {
   );
 }
 
-export default Signup;
+export default Signup;

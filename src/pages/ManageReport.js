@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { FaUserCircle } from 'react-icons/fa';
 import './Admin.css';
+import { API_URL } from "../config";
 
 function ManageReports() {
   const [users, setUsers] = useState([]);
@@ -33,7 +34,7 @@ function ManageReports() {
         return;
       }
 
-      const response = await axios.get("https://semester-6-project-backend.onrender.com/api/admin", {
+      const response = await axios.get(`${API_URL}/api/admin`, {
         headers: { Authorization: `Bearer ${token}` },
       });
 
@@ -57,7 +58,7 @@ function ManageReports() {
         return;
       }
 
-      await axios.delete(`https://semester-6-project-backend.onrender.com/api/reports/${userToDelete.userId}`, {  // <-- Fix: Ensure correct API endpoint
+      await axios.delete(`${API_URL}/api/reports/${userToDelete.userId}`, {  // <-- Fix: Ensure correct API endpoint
         headers: { Authorization: `Bearer ${token}` },
       });
 
@@ -82,7 +83,7 @@ function ManageReports() {
         return;
       }
 
-      const response = await axios.put(`https://semester-6-project-backend.onrender.com/api/reports/${userId}/complete`, {}, {
+      const response = await axios.put(`${API_URL}/api/reports/${userId}/complete`, {}, {
         headers: { Authorization: `Bearer ${token}` },
       });
 

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Routes, Route, Navigates, useLocation } from 'react-router-dom';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import LoadingScreen from './pages/LoadingScreen';
 import Home from './pages/Home';
 import About from './pages/About';
